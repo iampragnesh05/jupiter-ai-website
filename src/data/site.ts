@@ -27,7 +27,7 @@ export const chapters: ChapterMeta[] = [
   { id: 'hero', number: 1, label: 'Hero', theme: 'cobalt' },
   { id: 'leak', number: 2, label: 'The Leak', theme: 'paper', nav: 'The Leak' },
   { id: 'shelf', number: 3, label: 'The Shelf', theme: 'cobalt' },
-  { id: 'plan', number: 4, label: 'The Plan', theme: 'blue', nav: 'The Plan' },
+  { id: 'how-it-works', number: 4, label: 'How it works', theme: 'blue', nav: 'How it works' },
   { id: 'proof', number: 5, label: 'The Proof', theme: 'yellow', nav: 'The Proof' },
   { id: 'pricing', number: 6, label: 'Pricing and FAQ', theme: 'paper', nav: 'Pricing' },
   { id: 'final-cta', number: 7, label: 'Final CTA', theme: 'cobalt' },

@@ -287,7 +287,7 @@ export const navigationConfig: {
             {
               label: 'How it works',
               description: 'Three steps, from idea to first fans.',
-              href: '#',
+              href: '#how-it-works',
               icon: navIcons.route,
             },
             {

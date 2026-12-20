@@ -1,11 +1,528 @@
 ---
-import Chapter from '../components/Chapter.astro';
-import Placeholder from '../components/Placeholder.astro';
-import { getChapter } from '../data/site';
-
-const chapter = getChapter('plan');
+/**
+ * Section 4: How it works (#how-it-works).
+ * Replaces the light-blue placeholder on --c1 with --ink typography (all in
+ * Bricolage Grotesque, except italic serif "works"), 5 illustrated steps, and
+ * a full-bleed bottom CTA block.
+ */
+import SquareStop from '../components/SquareStop.astro';
+import step1Svg from '../assets/how-it-works-drawings-final/step-1-talk.svg?raw';
+import step2Svg from '../assets/how-it-works-drawings-final/step-2-known-for.svg?raw';
+import step3Svg from '../assets/how-it-works-drawings-final/step-3-look.svg?raw';
+import step4Svg from '../assets/how-it-works-drawings-final/step-4-make.svg?raw';
+import step5Svg from '../assets/how-it-works-drawings-final/step-5-easy-to-find.svg?raw';
 ---
 
-<Chapter {...chapter}>
-  <Placeholder />
-</Chapter>
+<section
+  id="how-it-works"
+  class="hiw surface"
+  data-theme="blue"
+  data-surface
+  aria-labelledby="how-it-works-heading"
+  tabindex="-1"
+>
+  <div class="grid hiw__inner">
+    <h2 id="how-it-works-heading" class="hiw__h2">
+      How it <SquareStop tone="ink"><em class="serif">works</em></SquareStop>
+    </h2>
+
+    <ol class="hiw__list">
+      <!-- Step 1 -->
+      <li class="hiw__step hiw-reveal" data-hiw-reveal>
+        <div class="hiw__art" aria-hidden="true" set:html={step1Svg} />
+
+        <div class="hiw__main">
+          <h3 class="hiw__step-title">1 We talk</h3>
+          <div class="hiw__copy">
+            <p class="hiw__sent">Tell us about your product and who&#160;buys&#160;it.</p>
+            <p class="hiw__sent">We check what people find when they search&#160;for&#160;you.</p>
+          </div>
+        </div>
+
+        <div class="hiw__get">
+          <p class="hiw__get-title">You get:</p>
+          <ul class="hiw__get-list" role="list">
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>A clear list of what to&#160;fix&#160;first</span>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Step 2 -->
+      <li class="hiw__step hiw-reveal" data-hiw-reveal>
+        <div class="hiw__art" aria-hidden="true" set:html={step2Svg} />
+
+        <div class="hiw__main">
+          <h3 class="hiw__step-title">2 We choose what you’re&#160;known&#160;for</h3>
+          <div class="hiw__copy">
+            <p class="hiw__sent">When people hear your name, what should&#160;they&#160;think?</p>
+            <p class="hiw__sent">We pick one clear thing that is true&#160;about&#160;you.</p>
+            <p class="hiw__sent">Example: “The masala that tastes&#160;like&#160;home.”</p>
+          </div>
+        </div>
+
+        <div class="hiw__get">
+          <p class="hiw__get-title">You get:</p>
+          <ul class="hiw__get-list" role="list">
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>One line that says why you’re&#160;different</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Your brand story</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Words to use, and words to&#160;avoid</span>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Step 3 -->
+      <li class="hiw__step hiw-reveal" data-hiw-reveal>
+        <div class="hiw__art" aria-hidden="true" set:html={step3Svg} />
+
+        <div class="hiw__main">
+          <h3 class="hiw__step-title">3 We plan your look</h3>
+          <div class="hiw__copy">
+            <p class="hiw__sent">We choose your logo, colours, fonts&#160;and&#160;style.</p>
+            <p class="hiw__sent">They match what you want to be&#160;known&#160;for.</p>
+            <p class="hiw__sent">You say yes before we make&#160;your&#160;packs.</p>
+          </div>
+        </div>
+
+        <div class="hiw__get">
+          <p class="hiw__get-title">You get:</p>
+          <ul class="hiw__get-list" role="list">
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Logo, colours and style</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>A file to share with printers and&#160;your&#160;team</span>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Step 4 -->
+      <li class="hiw__step hiw-reveal" data-hiw-reveal>
+        <div class="hiw__art" aria-hidden="true" set:html={step4Svg} />
+
+        <div class="hiw__main">
+          <h3 class="hiw__step-title">4 We make it</h3>
+          <div class="hiw__copy">
+            <p class="hiw__sent">We design your packs and build&#160;your&#160;store.</p>
+            <p class="hiw__sent">We make your Instagram posts&#160;too.</p>
+            <p class="hiw__sent">It all looks like one&#160;brand.</p>
+          </div>
+        </div>
+
+        <div class="hiw__get">
+          <p class="hiw__get-title">You get:</p>
+          <ul class="hiw__get-list" role="list">
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Pack and label design</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Shopify store or website</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Instagram posts and reel&#160;ideas</span>
+            </li>
+          </ul>
+        </div>
+      </li>
+
+      <!-- Step 5 -->
+      <li class="hiw__step hiw-reveal" data-hiw-reveal>
+        <div class="hiw__art" aria-hidden="true" set:html={step5Svg} />
+
+        <div class="hiw__main">
+          <h3 class="hiw__step-title">5 We make you easy&#160;to&#160;find</h3>
+          <div class="hiw__copy">
+            <p class="hiw__sent">We help people find you on Google&#160;and&#160;ChatGPT.</p>
+            <p class="hiw__sent">Your pack, store and Instagram all say the&#160;same&#160;thing.</p>
+            <p class="hiw__sent">We help you ask real buyers&#160;for&#160;reviews.</p>
+          </div>
+        </div>
+
+        <div class="hiw__get">
+          <p class="hiw__get-title">You get:</p>
+          <ul class="hiw__get-list" role="list">
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Your brand details set up&#160;on&#160;Google</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>An easy way to ask&#160;for&#160;reviews</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>A list of what to&#160;do&#160;next</span>
+            </li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+
+    <div class="hiw__closing hiw-reveal" data-hiw-reveal>
+      <p class="hiw__closing-line">
+        Don’t know where to begin? Show us your product. We’ll tell you what to&#160;do&#160;first.
+      </p>
+      <a class="hiw__cta" href="#">Book a free call</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hiw {
+    position: relative;
+    z-index: 2;
+    background-color: var(--c1);
+    color: var(--ink);
+    scroll-margin-top: 80px;
+    padding-block: clamp(44px, 7svh, 96px);
+    font-family: var(--f-body);
+  }
+
+  .hiw__inner {
+    row-gap: 0;
+  }
+
+  .hiw__h2 {
+    margin: 0 0 clamp(20px, 3svh, 36px);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(52px, 6.4vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .hiw__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .hiw__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ink);
+  }
+
+  /* Phones (< 768px): drawing, text, then "You get", tight spacing */
+  .hiw__step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-block: clamp(22px, 5vw, 32px);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .hiw__art {
+    width: min(270px, 82%);
+    justify-self: center;
+  }
+
+  .hiw__art :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .hiw__main {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .hiw__step-title {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(29px, 2.92vw, 42px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .hiw__copy {
+    display: grid;
+    gap: 6px;
+  }
+
+  .hiw__sent {
+    margin: 0;
+    font-family: var(--f-body);
+    font-weight: 500;
+    font-size: clamp(17px, 1.53vw, 22px);
+    line-height: 1.38;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .hiw__get {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    margin-top: 2px;
+  }
+
+  .hiw__get-title {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(19px, 1.67vw, 24px);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .hiw__get-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+  }
+
+  .hiw__get-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: var(--f-body);
+    font-weight: 500;
+    font-size: clamp(17px, 1.53vw, 22px);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .hiw__tick {
+    flex: none;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  /* Closing block */
+  .hiw__closing {
+    display: grid;
+    gap: clamp(18px, 2.6svh, 24px);
+    justify-items: stretch;
+    padding-top: clamp(28px, 4.5svh, 48px);
+  }
+
+  .hiw__closing-line {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(22px, 2.2vw, 32px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .hiw__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 28px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background-color: var(--accent);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .hiw__cta:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .hiw__cta:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* Tablet (768px - 1023px): drawing on left; text + "You get" below it on right */
+  @media (min-width: 768px) {
+    .hiw__step {
+      grid-template-columns: minmax(200px, 34%) minmax(0, 1fr);
+      column-gap: clamp(24px, 4vw, 48px);
+      row-gap: 18px;
+      padding-block: clamp(28px, 4vw, 40px);
+    }
+
+    .hiw__art {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      width: 100%;
+      max-width: 280px;
+      justify-self: start;
+      align-self: center;
+    }
+
+    .hiw__main {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .hiw__get {
+      grid-column: 2;
+      grid-row: 2;
+      margin-top: 4px;
+    }
+
+    .hiw__closing {
+      justify-items: start;
+    }
+
+    .hiw__cta {
+      width: auto;
+      min-height: 54px;
+    }
+  }
+
+  /* Desktop (1024px+): drawing | text | 1px divider + "You get" in three columns */
+  @media (min-width: 1024px) {
+    .hiw__step {
+      grid-template-columns: minmax(210px, 26%) minmax(0, 1.24fr) minmax(250px, 0.88fr);
+      column-gap: 0;
+      row-gap: 0;
+      padding-block: 0;
+      align-items: stretch;
+    }
+
+    .hiw__art {
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+      max-width: 290px;
+      padding: clamp(28px, 3vw, 40px) clamp(20px, 2.5vw, 36px) clamp(28px, 3vw, 40px) 0;
+      align-self: center;
+    }
+
+    .hiw__main {
+      grid-column: 2;
+      grid-row: 1;
+      padding: clamp(28px, 3vw, 40px) clamp(24px, 3vw, 44px);
+    }
+
+    .hiw__get {
+      grid-column: 3;
+      grid-row: 1;
+      margin-top: 0;
+      padding: clamp(28px, 3vw, 40px) 0 clamp(28px, 3vw, 40px) clamp(24px, 3vw, 40px);
+      border-left: 1px solid var(--ink);
+    }
+
+    .hiw__sent {
+      font-size: clamp(18px, 1.53vw, 22px);
+    }
+
+    .hiw__get-item {
+      font-size: clamp(18px, 1.53vw, 22px);
+    }
+  }
+
+  /* Calm one-shot step reveal (disabled cleanly under reduced-motion or no JS) */
+  :global(html.js) .hiw.is-anim-ready .hiw-reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.45s var(--ease),
+      transform 0.45s var(--ease);
+  }
+
+  :global(html.js) .hiw.is-anim-ready .hiw-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .hiw.is-anim-ready .hiw-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const section = document.getElementById('how-it-works');
+  if (section) {
+    const items = Array.from(section.querySelectorAll<HTMLElement>('[data-hiw-reveal]'));
+    const cta = section.querySelector<HTMLAnchorElement>('.hiw__cta');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    cta?.addEventListener('click', (e) => {
+      if (cta.getAttribute('href') === '#') e.preventDefault();
+    });
+
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      section.classList.add('is-anim-ready');
+
+      const show = (el: HTMLElement) => {
+        el.classList.add('is-visible');
+        io.unobserve(el);
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const cutoff = (window.innerHeight || 850) * 0.94;
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top < cutoff) {
+              show(entry.target as HTMLElement);
+            }
+          }
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -4% 0px' },
+      );
+
+      const cutoff = (window.innerHeight || 850) * 0.94;
+      for (const el of items) {
+        if (el.getBoundingClientRect().top < cutoff) {
+          el.classList.add('is-visible');
+        } else {
+          io.observe(el);
+        }
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          const limit = (window.innerHeight || 850) * 0.94;
+          for (const el of items) {
+            if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < limit) {
+              show(el);
+            }
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>
