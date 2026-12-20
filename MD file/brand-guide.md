@@ -152,13 +152,15 @@ Use these as full-width backgrounds to mark a change in the story.
 
 | Section | Label | Background | Content |
 | --- | --- | --- | --- |
-| 1 | 01 / 07: Be known | `--c2` | Headline, main button, proof strip |
-| 2 | What buyers find | `--paper` | Two friends chatting ("A chat you'll never see") and "You never saw this chat. You just didn't get the order." |
-| 3 | 03 / 07: One example | `--paper` | The masala brand, before and after |
-| 4 | 04 / 07: The plan | `--c5` | 3 steps and 6 services |
-| 5 | 05 / 07: The proof | `--c10` | Psylish, other case studies, quotes, client logos |
-| 6 | 06 / 07: Get found | `--c1` | Google, AI search, reviews and first 100 customers |
-| 7 | 07 / 07: Your turn | `--c2` | Final call to book |
+| 1 | Be known | `--c2` (purple) | Statue banner, headline, two-line strip statement |
+| 2 | What buyers find | `--paper` (paper) | Two friends chatting ("A chat you'll never see") and "You never saw this chat. You just didn't get the order." |
+| 3 | The shelf | `--c2` (purple) | "Would a buyer pick your pack?" with five kraft packs on a paper shelf; middle pouch turns `--accent` orange with bold "Your brand" |
+| 4 | The plan | `--c1` (light blue) | 3 steps and 6 services |
+| 5 | The proof | `--c10` (yellow) | Psylish, other case studies, quotes, client logos |
+| 6 | Pricing and FAQ | `--paper` (paper) | Packages and common questions |
+| 7 | Your turn | `--c2` (purple) | Final call to book |
+
+Colour order down the homepage: `purple, paper, purple, light blue, yellow, paper, purple`.
 
 Questions and the footer follow on `--paper`, without a section number.
 

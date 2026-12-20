@@ -1,0 +1,542 @@
+---
+/**
+ * Section 3: The shelf (#shelf).
+ * Background --c2 purple with a --paper shelf band across the bottom.
+ * Desktop: 5 packs centered on the pouch (bottle 98%, jewellery-box 50%,
+ * pouch 100%, jar 41%, carton 80%).
+ * Phones: bottle, pouch, jar only (pouch unclipped in center; bottle/jar may bleed).
+ */
+---
+
+<section
+  id="shelf"
+  class="shelf surface"
+  data-theme="cobalt"
+  data-surface
+  aria-labelledby="shelf-heading"
+  tabindex="-1"
+>
+  <div class="shelf__body">
+    <div class="grid shelf__head">
+      <h2 id="shelf-heading" class="shelf__h2" data-shelf-h2>
+        Would a buyer pick{' '}
+        <span class="shelf__no-break">
+          <em class="serif">your pack</em><span class="shelf__q">?</span>
+        </span>
+      </h2>
+
+      <p class="shelf__sub" data-shelf-sub>
+        <span class="shelf__sub-line">Many packs look the same.</span>{' '}
+        <span class="shelf__sub-line">We make yours easy to spot.</span>
+      </p>
+    </div>
+
+    <div class="shelf__stage">
+      <div class="shelf__row">
+        <!-- Left track: bottle (98%) + jewellery box (50%, desktop/tablet only) -->
+        <div class="shelf__side shelf__side--left">
+          <img
+            src="/pack-img/web/bottle.webp"
+            alt="Tall plain brown kraft bottle with a blank cream label"
+            width="228"
+            height="1000"
+            loading="eager"
+            decoding="sync"
+            class="shelf__pack shelf__pack--bottle"
+          />
+          <img
+            src="/pack-img/web/jewellery-box.webp"
+            alt="Plain brown kraft jewellery box with a blank cream label"
+            width="677"
+            height="650"
+            loading="eager"
+            decoding="sync"
+            class="shelf__pack shelf__pack--box"
+          />
+        </div>
+
+        <!-- Exact center: middle pouch (100%), brown turning orange top-to-bottom -->
+        <div class="shelf__center">
+          <div class="shelf__pouch" data-shelf-pouch>
+            <img
+              src="/pack-img/web/pack-blank.webp"
+              alt="Brown kraft stand-up pouch labeled Your brand"
+              width="649"
+              height="1000"
+              loading="eager"
+              decoding="sync"
+              class="shelf__pouch-img shelf__pouch-img--blank"
+              data-pouch-blank
+            />
+            <img
+              src="/pack-img/web/pack-brand.webp"
+              alt=""
+              aria-hidden="true"
+              width="649"
+              height="1000"
+              loading="eager"
+              decoding="sync"
+              class="shelf__pouch-img shelf__pouch-img--brand"
+              data-pouch-brand
+            />
+
+            <div class="shelf__pouch-label" aria-hidden="true">
+              <span class="shelf__pouch-text shelf__pouch-text--small" data-pouch-small>
+                <span>Your</span>
+                <span>brand</span>
+              </span>
+              <span class="shelf__pouch-text shelf__pouch-text--bold" data-pouch-bold>
+                <span>Your</span>
+                <span>brand</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right track: jar (41%) + carton (80%, desktop/tablet only) -->
+        <div class="shelf__side shelf__side--right">
+          <img
+            src="/pack-img/web/jar.webp"
+            alt="Plain brown kraft jar with a blank cream label"
+            width="721"
+            height="550"
+            loading="eager"
+            decoding="sync"
+            class="shelf__pack shelf__pack--jar"
+          />
+          <img
+            src="/pack-img/web/carton.webp"
+            alt="Plain brown kraft carton with a blank cream label"
+            width="486"
+            height="900"
+            loading="eager"
+            decoding="sync"
+            class="shelf__pack shelf__pack--carton"
+          />
+        </div>
+      </div>
+
+      <div class="shelf__band" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .shelf {
+    --shelf-h: clamp(32px, 5.2svh, 56px);
+    --shelf-h2-fs: clamp(34px, 8.6vw, 44px);
+    --pouch-h: min(clamp(260px, 54svh, 460px), calc(100svh - 80px - 236px));
+    position: relative;
+    z-index: 5;
+    background-color: var(--c2);
+    color: var(--paper);
+    overflow-x: clip;
+  }
+
+  .shelf__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100svh - 80px);
+    padding-top: clamp(24px, 4.5svh, 44px);
+  }
+
+  .shelf__head {
+    row-gap: clamp(10px, 1.8svh, 16px);
+    align-content: start;
+  }
+
+  .shelf__h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: var(--shelf-h2-fs);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+  }
+
+  .shelf__no-break {
+    white-space: nowrap;
+  }
+
+  .shelf__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+  }
+
+  .shelf__q {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .shelf__sub {
+    margin: 0;
+    font-family: var(--f-body);
+    font-weight: 500;
+    font-size: clamp(21px, 5.4vw, 24px);
+    line-height: 1.2;
+    color: var(--paper);
+  }
+
+  .shelf__sub-line {
+    display: block;
+  }
+
+  /* Initial hidden-reserved state when JS animates */
+  :global(html.js) .shelf.is-anim-ready .shelf__sub {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* -------- Shelf & Packs -------- */
+  .shelf__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-top: max(40px, clamp(40px, 5svh, 56px));
+  }
+
+  .shelf__row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    width: 100%;
+    padding-inline: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .shelf__side {
+    display: flex;
+    align-items: flex-end;
+    min-width: 0;
+  }
+
+  /* Phones: bottle hugs left of pouch and bleeds left; jar hugs right and bleeds right */
+  .shelf__side--left {
+    justify-content: flex-end;
+    padding-right: clamp(8px, 3vw, 18px);
+  }
+
+  .shelf__side--right {
+    justify-content: flex-start;
+    padding-left: clamp(8px, 3vw, 18px);
+  }
+
+  .shelf__center {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .shelf__pack {
+    display: block;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    flex: none;
+    pointer-events: none;
+  }
+
+  .shelf__pack--box,
+  .shelf__pack--carton {
+    display: none;
+  }
+
+  .shelf__pack--bottle {
+    height: calc(var(--pouch-h) * 0.98);
+    aspect-ratio: 228 / 1000;
+  }
+
+  .shelf__pack--box {
+    height: calc(var(--pouch-h) * 0.50);
+    aspect-ratio: 677 / 650;
+  }
+
+  .shelf__pack--jar {
+    height: calc(var(--pouch-h) * 0.41);
+    aspect-ratio: 721 / 550;
+  }
+
+  .shelf__pack--carton {
+    height: calc(var(--pouch-h) * 0.80);
+    aspect-ratio: 486 / 900;
+  }
+
+  /* Pouch exact center */
+  .shelf__pouch {
+    position: relative;
+    height: var(--pouch-h);
+    aspect-ratio: 649 / 1000;
+    max-width: 66vw;
+    container-type: inline-size;
+    flex: none;
+  }
+
+  .shelf__pouch-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .shelf__pouch-img--blank {
+    z-index: 1;
+  }
+
+  .shelf__pouch-img--brand {
+    z-index: 2;
+  }
+
+  :global(html.js) .shelf.is-anim-ready .shelf__pouch-img--brand {
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  /* Cream label text overlay (% measured from cropped pouch) */
+  .shelf__pouch-label {
+    position: absolute;
+    left: 17.88%;
+    top: 25.61%;
+    width: 64.24%;
+    height: 54.67%;
+    padding: 8% 6%;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .shelf__pouch-text {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--f-display);
+    mix-blend-mode: multiply;
+    user-select: none;
+  }
+
+  .shelf__pouch-text--small {
+    font-weight: 400;
+    font-size: 5.4cqw;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: #6b6560;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .shelf__pouch-text--bold {
+    font-weight: 800;
+    font-size: 13.8cqw;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--c2);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  :global(html.js) .shelf.is-anim-ready .shelf__pouch-text--small {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  :global(html.js) .shelf.is-anim-ready .shelf__pouch-text--bold {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .shelf__band {
+    width: 100%;
+    height: var(--shelf-h);
+    background-color: var(--paper);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* -------- Tablet & Desktop (>= 768px): all 5 packs, 1 screen below header -------- */
+  @media (min-width: 768px) {
+    .shelf {
+      --shelf-h: clamp(46px, 6.5svh, 70px);
+      --shelf-h2-fs: clamp(36px, 4.15vw, 60px);
+      --pouch-h: min(62svh, calc(100svh - 80px - 196px), 62vw);
+    }
+
+    .shelf__body {
+      height: calc(100svh - 80px);
+      min-height: 560px;
+      padding-top: clamp(22px, 3.6svh, 46px);
+    }
+
+    .shelf__h2 {
+      white-space: nowrap;
+    }
+
+    .shelf__sub {
+      font-size: calc(var(--shelf-h2-fs) * 0.5);
+      line-height: 1.2;
+    }
+
+    .shelf__sub-line {
+      display: inline;
+    }
+
+    .shelf__stage {
+      margin-top: max(40px, clamp(40px, 4.5svh, 64px));
+    }
+
+    .shelf__row {
+      padding-inline: clamp(16px, 2vw, 32px);
+    }
+
+    .shelf__pack--box,
+    .shelf__pack--carton {
+      display: block;
+    }
+
+    .shelf__side {
+      justify-content: space-evenly;
+      gap: clamp(10px, 1.4vw, 24px);
+    }
+
+    .shelf__side--left {
+      padding-right: clamp(10px, 1.4vw, 24px);
+    }
+
+    .shelf__side--right {
+      padding-left: clamp(10px, 1.4vw, 24px);
+    }
+
+    .shelf__pouch {
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shelf {
+      --shelf-h2-fs: clamp(42px, 4.1vw, 62px);
+      --pouch-h: min(calc((100svh - 80px) * 0.62), calc(100svh - 80px - 196px), 33.5vw);
+    }
+  }
+
+  /* Reduced motion or no JS: always final branded version */
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .shelf.is-anim-ready .shelf__sub,
+    :global(html.js) .shelf.is-anim-ready .shelf__pouch-text--bold {
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    :global(html.js) .shelf.is-anim-ready .shelf__pouch-text--small {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+
+    :global(html.js) .shelf.is-anim-ready .shelf__pouch-img--brand {
+      clip-path: inset(0% 0% 0% 0%) !important;
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  const section = document.getElementById('shelf');
+  if (section) {
+    const h2 = section.querySelector<HTMLElement>('[data-shelf-h2]');
+    const pouch = section.querySelector<HTMLElement>('[data-shelf-pouch]');
+    const brandImg = section.querySelector<HTMLElement>('[data-pouch-brand]');
+    const smallLabel = section.querySelector<HTMLElement>('[data-pouch-small]');
+    const boldLabel = section.querySelector<HTMLElement>('[data-pouch-bold]');
+    const subLine = section.querySelector<HTMLElement>('[data-shelf-sub]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reducedMotion && h2 && pouch && brandImg && smallLabel && boldLabel && subLine) {
+      section.classList.add('is-anim-ready');
+
+      let holdTimer: number | undefined;
+      let hasPlayed = false;
+
+      const isFullyVisible = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect();
+        const hdr = document.querySelector<HTMLElement>('header')?.getBoundingClientRect().bottom ?? 80;
+        const vh = window.innerHeight || 900;
+        return r.top >= hdr - 6 && r.bottom <= vh + 6;
+      };
+
+      const playChange = () => {
+        if (hasPlayed) return;
+        hasPlayed = true;
+        cleanup();
+
+        const tl = gsap.timeline();
+        // 0.00 -> 0.90s: orange pouch wipes top-to-bottom + second line fades in at the same time
+        tl.to(
+          brandImg,
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power2.inOut' },
+          0,
+        )
+          .fromTo(
+            subLine,
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: 0.9, ease: 'power2.out' },
+            0,
+          )
+          // Small & bold never overlap: small clears cleanly by 0.25s, bold enters 0.28 -> 0.90s
+          .to(smallLabel, { autoAlpha: 0, duration: 0.25, ease: 'power1.in' }, 0)
+          .fromTo(
+            boldLabel,
+            { autoAlpha: 0, scale: 0.94 },
+            { autoAlpha: 1, scale: 1, duration: 0.62, ease: 'power3.out' },
+            0.28,
+          );
+      };
+
+      const checkVisibility = () => {
+        if (hasPlayed) return;
+        if (isFullyVisible(h2) && isFullyVisible(pouch)) {
+          if (holdTimer === undefined) {
+            holdTimer = window.setTimeout(() => {
+              holdTimer = undefined;
+              if (isFullyVisible(h2) || isFullyVisible(pouch)) {
+                playChange();
+              }
+            }, 600);
+          }
+        } else if (holdTimer !== undefined) {
+          window.clearTimeout(holdTimer);
+          holdTimer = undefined;
+        }
+      };
+
+      const onScrollOrResize = () => requestAnimationFrame(checkVisibility);
+
+      const io = new IntersectionObserver(() => checkVisibility(), {
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      });
+      io.observe(h2);
+      io.observe(pouch);
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+      function cleanup() {
+        io.disconnect();
+        window.removeEventListener('scroll', onScrollOrResize);
+        window.removeEventListener('resize', onScrollOrResize);
+      }
+
+      checkVisibility();
+    }
+  }
+</script>

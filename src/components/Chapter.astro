@@ -1,27 +1,22 @@
 ---
 /**
- * Chapter: a full-width, flat-colour section on the shared grid.
- * Shows a mono label such as "02 / 07 — THE LEAK".
+ * Chapter: a full-width, flat-colour placeholder section on the shared grid.
  * Content goes in the slot and sits on the same grid (full width unless placed).
  */
-import { chapters, type Theme } from '../data/site';
+import type { Theme } from '../data/site';
 
 interface Props {
   id: string;
   number: number;
   label: string;
   theme: Theme;
-  /** Heading level of the label. The hero uses 'p' because its h1 follows. */
+  /** Deprecated: kept only for signature compatibility; labels are hidden on placeholders. */
   labelAs?: 'h2' | 'p';
-  /** id of the element that names the section. Defaults to the label. */
   labelledby?: string;
   class?: string;
 }
 
-const { id, number, label, theme, labelAs = 'h2', labelledby, class: className } = Astro.props;
-const Label = labelAs;
-const pad = (n: number) => String(n).padStart(2, '0');
-const labelId = `${id}-label`;
+const { id, label, theme, labelledby, class: className } = Astro.props;
 ---
 
 <section
@@ -29,13 +24,11 @@ const labelId = `${id}-label`;
   class:list={['chapter', 'surface', className]}
   data-theme={theme}
   data-surface
-  aria-labelledby={labelledby ?? labelId}
+  aria-labelledby={labelledby}
+  aria-label={!labelledby ? label : undefined}
   tabindex="-1"
 >
   <div class="grid chapter__inner">
-    <Label id={labelId} class="chapter__label mono">
-      {pad(number)} / {pad(chapters.length)} — {label}
-    </Label>
     <slot />
   </div>
 </section>
@@ -52,10 +45,5 @@ const labelId = `${id}-label`;
   .chapter__inner {
     align-content: start;
     row-gap: var(--gap-m);
-  }
-
-  .chapter__label {
-    font-weight: 400;
-    text-transform: uppercase;
   }
 </style>

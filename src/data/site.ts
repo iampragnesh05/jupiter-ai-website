@@ -26,10 +26,10 @@ export interface ChapterMeta {
 export const chapters: ChapterMeta[] = [
   { id: 'hero', number: 1, label: 'Hero', theme: 'cobalt' },
   { id: 'leak', number: 2, label: 'The Leak', theme: 'paper', nav: 'The Leak' },
-  { id: 'proof', number: 3, label: 'The Proof', theme: 'yellow', nav: 'The Proof' },
-  { id: 'plan', number: 4, label: 'The Plan', theme: 'green', nav: 'The Plan' },
-  { id: 'pricing', number: 5, label: 'Pricing and FAQ', theme: 'paper', nav: 'Pricing' },
-  { id: 'autopilot', number: 6, label: 'Autopilot', theme: 'blue', nav: 'Autopilot' },
+  { id: 'shelf', number: 3, label: 'The Shelf', theme: 'cobalt' },
+  { id: 'plan', number: 4, label: 'The Plan', theme: 'blue', nav: 'The Plan' },
+  { id: 'proof', number: 5, label: 'The Proof', theme: 'yellow', nav: 'The Proof' },
+  { id: 'pricing', number: 6, label: 'Pricing and FAQ', theme: 'paper', nav: 'Pricing' },
   { id: 'final-cta', number: 7, label: 'Final CTA', theme: 'cobalt' },
 ];
 
