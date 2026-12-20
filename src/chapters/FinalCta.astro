@@ -1,0 +1,11 @@
+---
+import Chapter from '../components/Chapter.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { getChapter } from '../data/site';
+
+const chapter = getChapter('final-cta');
+---
+
+<Chapter {...chapter}>
+  <Placeholder />
+</Chapter>

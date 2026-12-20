@@ -1,0 +1,17 @@
+/*
+  One shared grid: 12 columns on desktop (>=768px), 4 on mobile.
+  --pad is the outer margin, so column 1 starts on the shared left line.
+  Children span the full width unless a component places them.
+*/
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--pad);
+  width: 100%;
+}
+
+.grid > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}

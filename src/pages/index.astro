@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Preloader from '../components/Preloader.astro';
+import Hero from '../chapters/Hero.astro';
+import Leak from '../chapters/Leak.astro';
+import Proof from '../chapters/Proof.astro';
+import Plan from '../chapters/Plan.astro';
+import Pricing from '../chapters/Pricing.astro';
+import Autopilot from '../chapters/Autopilot.astro';
+import FinalCta from '../chapters/FinalCta.astro';
+---
+
+<Base
+  title="Jupiter AI"
+  description="Your ads bring visitors. We find where your Shopify store lets them leave, then fix it, at a fixed price agreed before we start."
+>
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/banner-img/web/rough-1600.webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/banner-img/web/rough-900.webp"
+      media="(max-width: 767.98px)"
+      fetchpriority="high"
+    />
+  </Fragment>
+  <Preloader />
+  <main id="main" tabindex="-1" data-inert-when-menu>
+    <Hero />
+    <Leak />
+    <Proof />
+    <Plan />
+    <Pricing />
+    <Autopilot />
+    <FinalCta />
+  </main>
+  <Footer />
+</Base>

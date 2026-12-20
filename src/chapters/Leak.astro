@@ -1,0 +1,47 @@
+---
+import Chapter from '../components/Chapter.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { getChapter } from '../data/site';
+
+const chapter = getChapter('leak');
+---
+
+<Chapter {...chapter} class="leak">
+  <div id="what-buyers-find" class="leak__anchor" tabindex="-1"></div>
+  <Placeholder />
+</Chapter>
+
+<style>
+  :global(.leak) {
+    position: relative;
+    z-index: 5;
+    background-color: var(--paper);
+    border-top: 1px solid var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    :global(.leak) {
+      margin-top: calc(-1 * max(560px, calc(100svh - 80px)));
+    }
+  }
+
+  :global(html:not(.js) .leak) {
+    margin-top: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.leak) {
+      margin-top: 0;
+    }
+  }
+
+  .leak__anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 0;
+    width: 0;
+    pointer-events: none;
+    scroll-margin-top: 96px;
+  }
+</style>

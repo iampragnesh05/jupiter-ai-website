@@ -1,0 +1,4 @@
+/* Self-hosted fonts. Only the styles the site uses. */
+@import '@fontsource-variable/bricolage-grotesque/wght.css'; /* one variable file, weights 200 to 800 */
+@import '@fontsource/instrument-serif/400-italic.css'; /* italic accents only */
+@import '@fontsource/cutive-mono/400.css'; /* labels */

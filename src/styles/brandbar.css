@@ -1,0 +1,47 @@
+/*
+  Brand bar: the top row shared by the header and the intro.
+  Both use these classes, so the intro logo sits exactly where the header logo sits.
+*/
+.brandbar {
+  position: relative;
+  align-items: center;
+  padding-block: var(--gap-s);
+}
+
+.brandbar__logo {
+  grid-column: 1 / span 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  /* As tall as the header buttons (2.2em of --fs-mono + borders), so the row height,
+     and with it the logo position, is the same in the header and the intro. */
+  min-height: max(var(--tap), calc(var(--fs-mono) * 2.2 + 2px));
+}
+
+.brandbar__mark {
+  height: 32px;
+  width: auto;
+  aspect-ratio: 765 / 188;
+}
+
+.brandbar__end {
+  grid-column: 3 / -1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
+}
+
+@media (min-width: 768px) {
+  .brandbar__logo {
+    grid-column: 1 / span 3;
+  }
+
+  .brandbar__end {
+    grid-column: 4 / -1;
+  }
+
+  .brandbar__mark {
+    height: 40px;
+  }
+}

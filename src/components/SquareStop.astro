@@ -1,0 +1,48 @@
+---
+/**
+ * SquareStop: replaces a main heading's trailing full stop with a crisp
+ * baseline-aligned square (0.14em) while keeping a real "." for screen
+ * readers and clipboard copy. Adapts colour automatically per surface theme.
+ */
+interface Props {
+  tone?: 'accent' | 'ink';
+  class?: string;
+}
+
+const { tone, class: className } = Astro.props;
+---
+
+<span class:list={['sq-wrap', tone && `sq-wrap--${tone}`, className]}>
+  <slot /><span class="visually-hidden">.</span><span class="sq-dot" aria-hidden="true" data-square-stop></span>
+</span>
+
+<style>
+  .sq-wrap {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .sq-dot {
+    display: inline-block;
+    width: 0.14em;
+    height: 0.14em;
+    margin-left: 0.06em;
+    vertical-align: baseline;
+    border-radius: 0;
+    background-color: var(--sq-color, var(--accent));
+    transform-origin: left bottom;
+  }
+
+  :global([data-theme='yellow']) .sq-dot,
+  :global([data-theme='blue']) .sq-dot,
+  .sq-wrap--ink .sq-dot {
+    --sq-color: var(--ink);
+  }
+
+  :global([data-theme='paper']) .sq-dot,
+  :global([data-theme='cobalt']) .sq-dot,
+  :global([data-theme='green']) .sq-dot,
+  .sq-wrap--accent .sq-dot {
+    --sq-color: var(--accent);
+  }
+</style>

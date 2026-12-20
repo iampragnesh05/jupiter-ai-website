@@ -1,0 +1,97 @@
+---
+import { contact } from '../data/site';
+---
+
+<footer class="site-footer surface" data-theme="green" data-surface data-inert-when-menu>
+  <div class="grid site-footer__inner">
+    <h2 class="site-footer__title">Let’s find what’s costing you sales.</h2>
+
+    <div class="site-footer__info">
+      <address>
+        <ul role="list" class="site-footer__contacts">
+          <li>
+            <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer">
+              WhatsApp {contact.whatsapp.display}<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href={contact.email.href}>{contact.email.display}</a>
+          </li>
+        </ul>
+      </address>
+      <p>Supported by Google for Startups and iStart Rajasthan</p>
+      <p class="mono">© 2026 Jupiter AI</p>
+    </div>
+
+    <img
+      class="site-footer__mark"
+      src="/logo/svg/footer-watermark-green.svg"
+      alt=""
+      width="762"
+      height="137"
+      loading="lazy"
+    />
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-top: var(--top);
+  }
+
+  .site-footer__inner {
+    row-gap: var(--gap-m);
+  }
+
+  .site-footer__title {
+    font-family: var(--f-display);
+    font-size: var(--fs-head);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .site-footer__info {
+    display: grid;
+    gap: var(--gap-s);
+    align-content: start;
+    font-style: normal;
+  }
+
+  .site-footer__info address {
+    font-style: normal;
+  }
+
+  .site-footer__contacts {
+    display: grid;
+    margin: 0;
+  }
+
+  .site-footer__contacts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    text-underline-offset: 0.2em;
+  }
+
+  /* Full content width, sitting on the footer's bottom edge */
+  .site-footer__mark {
+    width: 100%;
+    height: auto;
+    margin-top: var(--gap-l);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__title {
+      grid-column: 1 / span 7;
+    }
+
+    .site-footer__info {
+      grid-column: 9 / -1;
+    }
+
+    .site-footer__mark {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

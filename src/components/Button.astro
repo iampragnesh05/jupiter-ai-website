@@ -1,0 +1,28 @@
+---
+/**
+ * Link button.
+ * primary: --accent background, --ink text. secondary: transparent with an arrow.
+ * external: opens in a new tab and says so to screen readers.
+ */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+  class?: string;
+}
+
+const { href, variant = 'primary', external = false, class: className } = Astro.props;
+const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a href={href} class:list={['btn', `btn--${variant}`, className]} {...externalAttrs}>
+  <span><slot /></span>
+  {external && <span class="visually-hidden"> (opens in a new tab)</span>}
+  {
+    variant === 'secondary' && (
+      <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    )
+  }
+</a>

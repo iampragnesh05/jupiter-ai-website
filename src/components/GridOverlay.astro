@@ -1,0 +1,42 @@
+---
+/** Development only. Shift+G shows the 12/4-column grid. Rendered only when import.meta.env.DEV. */
+---
+
+<div class="grid grid-overlay" data-grid-overlay hidden aria-hidden="true">
+  {Array.from({ length: 12 }, () => <span />)}
+</div>
+
+<style>
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  .grid-overlay[hidden] {
+    display: none;
+  }
+
+  .grid-overlay > span {
+    grid-column: auto;
+    background: rgb(232 55 41 / 0.12);
+    outline: 1px solid rgb(232 55 41 / 0.35);
+  }
+
+  @media (max-width: 767.98px) {
+    .grid-overlay > span:nth-child(n + 5) {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const overlay = document.querySelector<HTMLElement>('[data-grid-overlay]');
+  document.addEventListener('keydown', (event) => {
+    if (!overlay || !event.shiftKey || event.key.toLowerCase() !== 'g') return;
+    const el = event.target as HTMLElement;
+    if (el.isContentEditable || el.matches('input, textarea, select')) return;
+    overlay.hidden = !overlay.hidden;
+  });
+</script>

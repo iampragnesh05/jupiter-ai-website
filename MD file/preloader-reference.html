@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter AI preloader</title>
+<meta name="claude:search" content="An animated website preloader for Jupiter AI. On a black screen, sunlight moves across a large live-rendered planet Jupiter while four short story lines appear and a button fills up. Pressing the button flies into the Great Red Spot and opens the site. Also called an intro screen, loading screen or splash page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{color-scheme:dark;--black:#050404;--cream:#f6e8cf;--dim:#b3a48f;--red:#c73d22}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--black);color:var(--cream);font:500 16px/1.5 "Inter Tight",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+.big{font-family:Anybody,"Arial Black",sans-serif;font-stretch:125%;font-weight:600;letter-spacing:-.035em;line-height:1.04;margin:0;text-wrap:balance}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<style>
+#site{position:fixed;inset:0;background:var(--red);display:grid;align-content:center;padding:clamp(20px,5vw,72px)}
+#site .big{font-size:clamp(38px,7.4vw,112px);max-width:11ch;color:#fff6e6}
+#site p{margin:28px 0 0;max-width:44ch;font-size:17px;color:#fff6e6}
+#again{margin-top:28px;justify-self:start;min-height:48px;padding:0 24px;border-radius:99px;background:#fff6e6;color:#2a0d06;font-weight:600}
+#site.in>*{animation:up .9s cubic-bezier(.16,1,.3,1) both}
+#site.in>:nth-child(2){animation-delay:.1s}#site.in>:nth-child(3){animation-delay:.18s}
+@keyframes up{from{opacity:0;transform:translateY(48px)}}
+</style>
+<main id="site" inert>
+  <h1 class="big">Turn your ad spend into actual orders.</h1>
+  <p>Your website's first section opens here. This screen is only a placeholder, so you can feel the handover.</p>
+  <button id="again">Replay the preloader</button>
+</main>
+
+<style>
+#pre{position:fixed;inset:0;background:var(--black);overflow:hidden}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pre header{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(20px,5vw,72px);transition:opacity .3s}
+#pre header b{font-family:Anybody,sans-serif;font-stretch:125%;font-weight:600;font-size:18px;letter-spacing:-.02em}
+#act{display:flex;align-items:center;gap:20px}
+#skip{min-height:44px;padding:0 4px;color:var(--dim);transition:opacity .3s}#pre.ready #skip{opacity:0;pointer-events:none}#skip:hover{color:var(--cream)}
+#tale{position:absolute;left:clamp(20px,5vw,72px);top:0;bottom:0;width:min(41vw,680px);display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,44px)}
+#line{font-size:clamp(34px,4.7vw,80px);min-height:3.12em;display:flex;flex-direction:column;justify-content:flex-end}
+#line span{display:inline-block;will-change:transform,opacity}
+#go{position:relative;flex:none;width:224px;height:58px;border-radius:99px;font-weight:600;font-size:17px;box-shadow:inset 0 0 0 1.5px #f6e8cf59;overflow:hidden;font-variant-numeric:tabular-nums;transition:opacity .3s,transform .25s}
+#go i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal}
+#go i+i{background:var(--cream);color:#1a0f08;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0)}
+#go:disabled{cursor:progress}
+#go:not(:disabled):hover{transform:scale(1.04)}
+#go:not(:disabled):active{transform:scale(.97)}
+#pre.narrow #tale{right:clamp(20px,5vw,72px);width:auto;top:68px;bottom:auto;height:calc(50% - 68px);justify-content:center;gap:clamp(16px,3vh,32px)}
+#pre.narrow #line{font-size:clamp(32px,min(8.6vw,8.4vh),64px);min-height:2.08em}
+#pre.leave #act,#pre.leave header{opacity:0;pointer-events:none}
+</style>
+<section id="pre" aria-label="Loading Jupiter AI">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header><b>Jupiter AI</b></header>
+  <div id="tale">
+    <p class="big" id="line" aria-live="polite"></p>
+    <div id="act"><button id="go" disabled aria-label="Loading"><i>Loading</i><i aria-hidden="true">Loading</i></button><button id="skip">Skip intro</button></div>
+  </div>
+</section>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 res,cen;uniform float R,roll,rot,t,zoom,px;uniform vec3 sun;uniform vec4 moon[4];
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+ mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
+void st(inout vec3 c,float l,float at,float w,vec3 k){c=mix(c,k,smoothstep(at-w,at+w,l));}
+vec3 bands(float l){
+ vec3 c=vec3(.40,.37,.38);
+ st(c,l,-.92,.10,vec3(.60,.50,.42));
+ st(c,l,-.72,.04,vec3(.84,.74,.60));
+ st(c,l,-.60,.03,vec3(.62,.40,.27));
+ st(c,l,-.52,.03,vec3(.93,.84,.70));
+ st(c,l,-.31,.02,vec3(.55,.25,.14));
+ st(c,l,-.22,.03,vec3(.74,.42,.25));
+ st(c,l,-.13,.02,vec3(.96,.88,.75));
+ st(c,l,.02,.05,vec3(.95,.80,.60));
+ st(c,l,.11,.02,vec3(.60,.27,.14));
+ st(c,l,.25,.025,vec3(.86,.70,.53));
+ st(c,l,.36,.02,vec3(.94,.86,.74));
+ st(c,l,.47,.02,vec3(.68,.47,.34));
+ st(c,l,.56,.04,vec3(.82,.72,.60));
+ st(c,l,.80,.10,vec3(.50,.46,.45));
+ return c;}
+vec3 surf(vec3 n){
+ float lat=asin(clamp(n.y,-1.,1.)),lon=atan(n.x,n.z)+rot;
+ lon=mod(lon+3.14159,6.28318)-3.14159;
+ vec2 d=vec2(lon/.27,(lat+.385)/.135);float r=length(d);
+ float near=exp(-r*r*.42);
+ float l=lat+sign(lat+.385)*near*.035;
+ float sh=lon+t*.012*sin(lat*16.);
+ vec3 q=vec3(cos(sh)*3.2,lat*15.,sin(sh)*3.2);
+ float w=fbm(q+vec3(0,t*.02,0));
+ float w2=fbm(vec3(q.x*2.2+w*3.2,q.y*1.5+w*2.4,q.z*2.2));
+ float curl=.018+.05*smoothstep(.05,.2,abs(lat))*(1.-smoothstep(.3,.7,abs(lat)));
+ vec3 c=bands(l+(w-.48)*curl*1.5+(w2-.48)*curl);
+ c*=.72+.58*w2;
+ float fine=fbm(vec3(q.x*1.4,q.y*5.+w2*5.,q.z*1.4));
+ c*=.82+.36*fine;
+ float wake=smoothstep(.25,.9,lon)*smoothstep(1.9,.9,lon)*exp(-pow((lat+.29)/.07,2.));
+ c=mix(c,vec3(.95,.85,.72)*(.6+.7*w2),wake*.55*smoothstep(.42,.6,w2));
+ float a=1.9*(1.-min(r,1.6))-t*.2+(w2-.5)*1.1;vec2 e=mat2(cos(a),-sin(a),sin(a),cos(a))*d;
+ float s=fbm(vec3(e*2.2,3.)+r*1.5);
+ vec3 red=mix(vec3(.80,.36,.23),vec3(.66,.20,.11),smoothstep(.9,.1,r))*(.72+.56*s);
+ red=mix(red,vec3(.78,.24,.133),zoom);
+ c=mix(c,vec3(.95,.84,.70)*(.75+.4*s),smoothstep(1.55,1.2,r+s*.2)*.85);
+ c=mix(c,red,smoothstep(1.08,.93,r+(s-.5)*.12));
+ return c;}
+void main(){
+ vec2 f=gl_FragCoord.xy;vec2 p=(f-cen)/R;
+ vec3 col=vec3(.0004,.0003,.0003);
+ vec2 g=f/(px*3.);vec2 ci=floor(g);float s=h2(ci);
+ if(s>.9972){float b=fract(s*7919.);col+=vec3(1.,.93,.82)*b*b*(.6+.4*sin(t*(.5+b)+s*900.))*smoothstep(.5,.1,length(fract(g)-.5))*.9;}
+ float cr=cos(roll),sr=sin(roll);vec2 u=vec2(cr*p.x+sr*p.y,-sr*p.x+cr*p.y);
+ u.y/=.936;float r2=dot(u,u),r=sqrt(r2);
+ vec3 S=normalize(vec3(cr*sun.x+sr*sun.y,-sr*sun.x+cr*sun.y,sun.z));
+ float aa=1.5/R;
+ vec2 ru=u/max(r,.001);float lit=smoothstep(-.75,.75,dot(vec3(ru,0.),S));
+ float back=smoothstep(.2,-1.,S.z);
+ if(r>1.-aa)col+=vec3(1.,.62,.36)*lit*(exp(-(r-1.)*26.)*(.35+.5*back)+exp(-(r-1.)*6.)*(.012+.05*back))*(1.-zoom);
+ if(r<1.+aa){
+  float z=sqrt(max(1.-r2,0.));vec3 n=vec3(u,z);
+  vec3 c=surf(n);c=pow(c,vec3(2.1))*.80;
+  float nl=dot(n,S),day=smoothstep(-.14,1.,nl);day*=day;
+  float sh=1.;
+  for(int i=0;i<4;i++){vec3 m=moon[i].xyz-n;float k=dot(m,S);if(k>0.){float q=length(m-S*k);sh*=1.-.92*smoothstep(moon[i].w*1.15,moon[i].w*.7,q);}}
+  vec3 v=c*(day*sh*1.3*pow(max(z,.02),.28)+.0012);
+  v+=vec3(1.,.50,.26)*pow(1.-z,4.)*smoothstep(-.35,.5,nl)*(.12+.55*back);
+  v=mix(v,c*1.1,zoom);
+  col=mix(col,v,smoothstep(1.+aa,1.-aa,r));
+ }
+ for(int i=0;i<4;i++){vec4 m=moon[i];vec2 q=(u-m.xy)/max(m.w,.0001);float k=length(q);
+  if(k<1.1&&m.w>.001&&(m.z>0.||r>1.)){vec3 n=vec3(q,sqrt(max(1.-k*k,0.)));
+   vec3 b=i==0?vec3(.93,.78,.38):i==1?vec3(.90,.86,.78):i==2?vec3(.66,.59,.51):vec3(.45,.39,.34);
+   b*=.7+.5*fbm(n*4.+float(i)*9.);
+   col=mix(col,b*b*(smoothstep(-.05,.8,dot(n,S))*1.3+.012),smoothstep(1.,1.-2.5/(R*m.w),k)*(1.-zoom));}}
+ col=mix(pow(max(col,0.),vec3(1./2.1)),vec3(.780,.239,.133),smoothstep(.55,1.,zoom));
+ gl_FragColor=vec4(col+(h2(f)-.5)/200.,1.);}
+</script>
+
+<script>
+{
+/* ---------- edit these ---------- */
+const LINES = ["Your ads bring visitors.", "Your store lets them leave.", "We find the leak.", "Then we fix it."];
+const BUTTON = "Enter Jupiter AI";
+const SECONDS = 7.2;            // full intro length
+/* -------------------------------- */
+
+const $ = i => document.getElementById(i), pre = $("pre"), cv = $("sky"), line = $("line"), go = $("go"), site = $("site");
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const gl = cv.getContext("webgl", {antialias:false, alpha:false, powerPreference:"high-performance"});
+const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(2 - 2*x, 3)/2, mix = (a,b,k) => a + (b-a)*k, cl = x => Math.max(0, Math.min(1, x));
+let U = {}, q = 1, W = 1, H = 1, narrow = false, p = 0, loaded = 0, stage = -1, state = "load", exit = 0, T = 0, last = 0, slow = 0, mx = 0, my = 0, sx = 0, sy = 0, raf = 0;
+
+if (gl) {
+  const pr = gl.createProgram(), add = (k, s) => { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(pr, o); };
+  add(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"); add(gl.FRAGMENT_SHADER, $("fs").textContent);
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  for (const n of ["res","cen","R","roll","rot","t","zoom","px","sun","moon"]) U[n] = gl.getUniformLocation(pr, n);
+} else pre.style.background = "radial-gradient(circle at 85% 60%,#d9a679 0 12%,#8a4326 30%,#050404 46%)";
+
+const size = () => {
+  W = innerWidth; H = innerHeight; narrow = W / H < 1.36; pre.classList.toggle("narrow", narrow);
+  const d = Math.min(devicePixelRatio || 1, 1.5) * q; cv.width = Math.round(W*d); cv.height = Math.round(H*d);
+};
+addEventListener("resize", size); size();
+addEventListener("pointermove", e => { mx = e.clientX/W - .5; my = e.clientY/H - .5; });
+
+/* words fall towards the planet when a line leaves */
+const pull = () => {
+  const b = line.getBoundingClientRect(), old = line.cloneNode(true);
+  old.removeAttribute("id"); old.removeAttribute("aria-live"); old.setAttribute("aria-hidden", "true");
+  const cs = getComputedStyle(line);
+  Object.assign(old.style, {position:"fixed", left:b.left+"px", top:b.top+"px", width:b.width+"px", height:b.height+"px", fontSize:cs.fontSize, display:"flex", flexDirection:"column", justifyContent:"flex-end", pointerEvents:"none"});
+  pre.append(old);
+  const tx = narrow ? W*.5 : W*.8, ty = narrow ? H*.95 : H*.5;
+  const ws = [...old.querySelectorAll("span")], rs = ws.map(w => w.getBoundingClientRect());
+  ws.forEach((w, i) => { w.style.display = "inline-block";
+    w.animate([{transform:"none", opacity:1}, {opacity:.9, offset:.45}, {transform: calm ? "none" : `translate(${(tx-rs[i].left)*.55}px,${(ty-rs[i].top)*.55}px) rotate(${narrow?10:16}deg) scale(.12)`, opacity:0}], {duration: calm ? 200 : 620, delay: calm ? 0 : (ws.length-1-i)*45, easing:"cubic-bezier(.6,0,.9,.4)", fill:"both"}); });
+  setTimeout(() => old.remove(), 950);
+};
+const say = s => {
+  if (line.textContent) pull();
+  const d = document.createElement("div");
+  s.split(" ").forEach((w, i) => { const e = document.createElement("span"); e.textContent = w; d.append(i ? " " : "", e);
+    e.animate([{opacity:0, transform: calm ? "none" : "translateY(.7em) scaleX(.72)"}, {opacity:1, transform:"none"}], {duration: calm ? 250 : 800, delay: calm ? 0 : 260 + i*85, easing:"cubic-bezier(.16,1,.3,1)", fill:"both"}); });
+  line.replaceChildren(d);
+};
+const label = s => go.querySelectorAll("i").forEach(i => { if (i.textContent !== s) i.textContent = s; });
+
+const draw = () => {
+  if (!gl) return;
+  const k = cv.width / W, x = ease(exit), lit = ease(cl(p));
+  let R = narrow ? Math.min(H*.5, W*.8) : Math.min(H*.57, W*.36), cx = narrow ? W*.5 : W*.8, cy = narrow ? H*.53 + R : H*.52;
+  const roll = narrow ? Math.PI + .22 : -.2;
+  const rot = mix(2.5, .22, 1 - Math.pow(1 - cl(p), 1.8)) + Math.sin(T*.12)*.05*(state === "load" ? 0 : 1)*(1-x);
+  /* where the Great Red Spot sits, in planet radii */
+  const a = -rot, la = -.385, px = Math.cos(la)*Math.sin(a), py = Math.sin(la)*.936, c = Math.cos(roll), s = Math.sin(roll);
+  const gx = c*px - s*py, gy = s*px + c*py;
+  if (x > 0) {
+    const bx = cx + gx*R, by = cy - gy*R, R2 = R * Math.pow(26, x), m = ease(cl(exit*1.5));
+    cx = mix(bx, W/2, m) - gx*R2; cy = mix(by, H/2, m) + gy*R2; R = R2;
+  }
+  sx += (mx-sx)*.05; sy += (my-sy)*.05;
+  const ang = mix(-2.72, narrow ? -.62 : -.72, lit) + sx*.35*lit;
+  const sun = narrow ? [Math.sin(ang)*.45, -Math.sin(ang)*.9 - sy*.2, Math.cos(ang)] : [Math.sin(ang), .34 - sy*.3, Math.cos(ang)];
+  const ms = [[1.16,.034,.50,.1],[1.24,.030,.36,1.9],[1.34,.048,.26,3.6],[1.46,.044,.19,5.2]].flatMap(([o,r,v,f], i) => {
+    const g = f + T*v, on = ease(cl((p - i*.25)*7)); return [Math.sin(g)*o, Math.cos(g)*o*-.16 + (i-1.5)*.06, Math.cos(g)*o, r*on]; });
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.cen, cx*k, (H-cy)*k); gl.uniform1f(U.R, R*k);
+  gl.uniform1f(U.roll, roll); gl.uniform1f(U.rot, rot); gl.uniform1f(U.t, T); gl.uniform1f(U.zoom, cl((exit-.3)/.62)); gl.uniform1f(U.px, k);
+  gl.uniform3f(U.sun, ...sun); gl.uniform4fv(U.moon, ms);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+};
+const open = () => {
+  state = "done"; cancelAnimationFrame(raf); pre.hidden = true; site.inert = false; site.classList.add("in");
+  dispatchEvent(new Event("jupiter:open"));
+};
+const leave = () => {
+  if (state !== "ready") return;
+  pull(); line.replaceChildren(); pre.classList.add("leave"); state = "exit"; go.disabled = true;
+  if (calm || !gl) pre.animate([{opacity:1},{opacity:0}], 350).onfinish = open;
+};
+const tick = now => {
+  const dt = Math.min((now - last)/1000 || 0, .1); last = now; T += calm ? 0 : dt;
+  /* slow device: draw fewer pixels */
+  slow = dt > .03 ? slow + 1 : Math.max(0, slow - .5);
+  if (slow > 12 && q > .4) { q *= .75; slow = 0; size(); }
+  if (state === "load") {
+    p = Math.min(p + dt/SECONDS, loaded, 1);
+    const n = Math.min(LINES.length - 1, Math.floor(p*LINES.length));
+    if (n > stage) { stage = n; say(LINES[n]); }
+    go.style.setProperty("--p", p); label(`Loading ${Math.round(p*100)}%`);
+    if (p >= 1) { state = "ready"; pre.classList.add("ready"); $("skip").tabIndex = -1; go.disabled = false; go.setAttribute("aria-label", BUTTON); label(BUTTON); }
+  }
+  if (state === "exit" && !calm && gl) { exit = Math.min(1, exit + dt/1.9); if (exit >= 1) { draw(); open(); return; } }
+  draw(); raf = requestAnimationFrame(tick);
+};
+const start = () => {
+  p = exit = T = 0; stage = -1; state = "load"; last = performance.now(); line.replaceChildren();
+  pre.hidden = false; pre.classList.remove("leave", "ready"); $("skip").tabIndex = 0; site.inert = true; site.classList.remove("in"); go.disabled = true; go.setAttribute("aria-label", "Loading"); size();
+  raf = requestAnimationFrame(tick);
+};
+go.onclick = leave; $("skip").onclick = open; $("again").onclick = start;
+addEventListener("keydown", e => { if (e.key === "Escape" && state !== "done") open(); });
+
+/* Real site: call JupiterLoader.loaded(0 to 1) as your images and fonts arrive. The bar never passes it. */
+self.JupiterLoader = {loaded: v => { loaded = cl(v); }, start, open};
+loaded = .3;
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(() => { loaded = 1; });
+start();
+}
+</script>
+</body>
+</html>

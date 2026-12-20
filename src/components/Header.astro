@@ -1,0 +1,1393 @@
+---
+import Wordmark from './Wordmark.astro';
+import { navigationConfig } from '../data/navigation';
+
+const visibleItems = navigationConfig.items.filter((item) => item.visible);
+const dropdownItems = visibleItems.filter((item) => item.kind === 'dropdown');
+---
+
+<header class="site-header" data-site-header data-mega-header>
+  <div class="mega-backdrop" data-mega-backdrop hidden></div>
+
+  <div class="site-header__bar" data-header-bar>
+    <div class="grid site-header__inner">
+      <div class="site-header__row">
+        <a class="site-header__logo" href={navigationConfig.logo.href} aria-label={navigationConfig.logo.label}>
+          <Wordmark class="site-header__wordmark" label={false} />
+        </a>
+
+        <nav class="site-header__nav" aria-label="Main">
+          <ul role="list" class="site-header__list">
+            {
+              visibleItems.map((item) => (
+                <li>
+                  {item.kind === 'link' ? (
+                    <a class="site-header__link" href={item.href}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      class="site-header__trigger"
+                      data-mega-trigger={item.id}
+                      aria-expanded="false"
+                      aria-controls={`mega-panel-${item.id}`}
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        class="site-header__chevron"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M4 6l4 4 4-4" />
+                      </svg>
+                    </button>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          {
+            navigationConfig.cta.visible && (
+              <a class="site-header__cta" href={navigationConfig.cta.href}>
+                <span>{navigationConfig.cta.label}</span>
+                <svg
+                  class="site-header__arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                </svg>
+              </a>
+            )
+          }
+
+          <button
+            type="button"
+            class="site-header__toggle"
+            data-mobile-toggle
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+          >
+            <span class="site-header__toggle-label" data-mobile-toggle-label>Menu</span>
+            <svg
+              class="site-header__toggle-icon"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path class="line-top" d="M2.5 6h13" />
+              <path class="line-bottom" d="M2.5 12h13" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    dropdownItems.map((menu) => (
+      <div
+        id={`mega-panel-${menu.id}`}
+        class="mega-panel"
+        data-mega-panel={menu.id}
+        hidden
+      >
+        <div class="grid mega-panel__grid">
+          <div class:list={['mega-panel__cols', menu.featured ? 'mega-panel__cols--3' : 'mega-panel__cols--2']}>
+            {menu.columns.map((col) => (
+              <div class="mega-col" data-mega-stagger>
+                <p class="mega-col__heading">{col.heading}</p>
+                <ul role="list" class="mega-col__list">
+                  {col.items.map((sub) => (
+                    <li class="mega-col__li">
+                      <a class="mega-item" href={sub.href}>
+                        <span class="mega-item__icon" aria-hidden="true">
+                          <svg
+                            class:list={['mega-icon', sub.icon.fullBleed && 'mega-icon--inset']}
+                            viewBox={sub.icon.viewBox}
+                            fill={sub.icon.fill}
+                            aria-hidden="true"
+                            focusable="false"
+                            set:html={sub.icon.inner}
+                          />
+                        </span>
+                        <span class="mega-item__body">
+                          <span class="mega-item__label">{sub.label}</span>
+                          <span class="mega-item__desc">{sub.description}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {menu.featured && (
+              <div class="mega-col mega-col--featured" data-mega-stagger>
+                <p class="mega-col__heading">{menu.featured.heading}</p>
+                <a class="mega-featured" href={menu.featured.href}>
+                  <div
+                    class:list={['mega-featured__media', `mega-featured__media--${menu.featured.variant}`]}
+                    aria-hidden="true"
+                  >
+                    {menu.featured.imageSrc ? (
+                      <img
+                        src={menu.featured.imageSrc}
+                        alt={menu.featured.imageAlt ?? ''}
+                        loading="lazy"
+                      />
+                    ) : menu.featured.variant === 'work' ? (
+                      <div class="mega-placeholder mega-placeholder--work">
+                        <span class="mega-placeholder__tag">Case study</span>
+                        <span class="mega-placeholder__stat">3.5×</span>
+                      </div>
+                    ) : (
+                      <div class="mega-placeholder mega-placeholder--guide">
+                        <span class="mega-placeholder__tag">Guide</span>
+                        <span class="mega-placeholder__bars">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <span class="mega-featured__title">
+                    <span>{menu.featured.title}</span>
+                    <svg
+                      class="mega-featured__arrow"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                    </svg>
+                  </span>
+                  <span class="mega-featured__desc">{menu.featured.description}</span>
+                </a>
+              </div>
+            )}
+          </div>
+
+          {menu.bottomStrip && (
+            <div class="mega-strip" data-mega-stagger>
+              <span class="mega-strip__text">{menu.bottomStrip.text}</span>
+              <a class="mega-strip__link" href={menu.bottomStrip.href}>
+                <span>{menu.bottomStrip.linkLabel}</span>
+                <svg
+                  class="mega-strip__arrow"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                </svg>
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    ))
+  }
+
+  <div id="mobile-menu" class="mobile-menu" data-mobile-menu data-lenis-prevent hidden>
+    <div class="grid mobile-menu__inner">
+      <nav aria-label="Mobile">
+        <ul role="list" class="mobile-menu__list">
+          {
+            visibleItems.map((item) => (
+              <li class="mobile-menu__row">
+                {item.kind === 'link' ? (
+                  <a class="mobile-menu__link" href={item.href}>
+                    <span>{item.label}</span>
+                  </a>
+                ) : (
+                  <div class="mobile-menu__acc-wrap">
+                    <button
+                      type="button"
+                      class="mobile-menu__trigger"
+                      data-mobile-accordion={item.id}
+                      aria-expanded="false"
+                      aria-controls={`mobile-acc-${item.id}`}
+                    >
+                      <span>{item.label}</span>
+                      <svg
+                        class="mobile-menu__chevron"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="M4 6l4 4 4-4" />
+                      </svg>
+                    </button>
+
+                    <div
+                      id={`mobile-acc-${item.id}`}
+                      class="mobile-acc"
+                      data-mobile-panel={item.id}
+                      hidden
+                    >
+                      {item.columns.map((col) => (
+                        <div class="mobile-acc__group">
+                          <p class="mega-col__heading">{col.heading}</p>
+                          <ul role="list" class="mobile-acc__items">
+                            {col.items.map((sub) => (
+                              <li class="mega-col__li">
+                                <a class="mega-item" href={sub.href}>
+                                  <span class="mega-item__icon" aria-hidden="true">
+                                    <svg
+                                      class:list={['mega-icon', sub.icon.fullBleed && 'mega-icon--inset']}
+                                      viewBox={sub.icon.viewBox}
+                                      fill={sub.icon.fill}
+                                      aria-hidden="true"
+                                      focusable="false"
+                                      set:html={sub.icon.inner}
+                                    />
+                                  </span>
+                                  <span class="mega-item__body">
+                                    <span class="mega-item__label">{sub.label}</span>
+                                    <span class="mega-item__desc">{sub.description}</span>
+                                  </span>
+                                </a>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+
+                      {item.featured && (
+                        <div class="mobile-acc__group">
+                          <p class="mega-col__heading">{item.featured.heading}</p>
+                          <a class="mobile-featured-link" href={item.featured.href}>
+                            <span class="mega-featured__title">
+                              <span>{item.featured.title}</span>
+                              <svg
+                                class="mega-featured__arrow"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                                focusable="false"
+                              >
+                                <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                              </svg>
+                            </span>
+                            <span class="mega-featured__desc">{item.featured.description}</span>
+                          </a>
+                        </div>
+                      )}
+
+                      {item.bottomStrip && (
+                        <div class="mobile-acc__strip">
+                          <span class="mega-strip__text">{item.bottomStrip.text}</span>
+                          <a class="mega-strip__link" href={item.bottomStrip.href}>
+                            <span>{item.bottomStrip.linkLabel}</span>
+                            <svg
+                              class="mega-strip__arrow"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.6"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                              focusable="false"
+                            >
+                              <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" />
+                            </svg>
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header,
+  .site-header[data-theme] {
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --line: var(--ink);
+    --muted: color-mix(in srgb, var(--ink) 72%, transparent);
+    --soft: color-mix(in srgb, var(--ink) 6%, transparent);
+    --wm-color: var(--ink);
+    --header-h: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    color: var(--ink);
+  }
+
+  .site-header :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .mega-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+
+  .mega-backdrop[hidden] {
+    display: none;
+  }
+
+  .site-header__bar {
+    position: relative;
+    z-index: 3;
+    background-color: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 80px;
+    padding-block: 12px;
+  }
+
+  .site-header__logo {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    text-decoration: none;
+  }
+
+  .site-header__logo :global(.site-header__wordmark) {
+    display: block;
+    flex: none;
+    height: 22px;
+    width: calc(22px * 765 / 188);
+    aspect-ratio: 765 / 188;
+  }
+
+  @media (min-width: 480px) {
+    .site-header__row {
+      gap: 12px;
+    }
+
+    .site-header__logo :global(.site-header__wordmark) {
+      height: 32px;
+      width: calc(32px * 765 / 188);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__logo :global(.site-header__wordmark) {
+      height: 36px;
+      width: calc(36px * 765 / 188);
+    }
+  }
+
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header__list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .site-header__link,
+  .site-header__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap);
+    padding: 0 12px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.18s var(--ease),
+      color 0.18s var(--ease);
+  }
+
+  .site-header__link:hover,
+  .site-header__link[aria-current='page'],
+  .site-header__trigger:hover,
+  .site-header__trigger[aria-expanded='true'] {
+    background-color: var(--soft);
+  }
+
+  .site-header__chevron {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--muted);
+    transition:
+      transform 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+
+  .site-header__trigger[aria-expanded='true'] .site-header__chevron {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: var(--tap);
+    padding: 0 9px;
+    border: 1px solid var(--ink);
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .site-header__cta:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .site-header__arrow {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+
+  .site-header__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.18s var(--ease);
+  }
+
+  .site-header__toggle:hover {
+    background-color: var(--soft);
+  }
+
+  .site-header__toggle-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  .site-header__toggle-icon path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .site-header__toggle[aria-expanded='true'] .line-top {
+    transform: translateY(3px) rotate(45deg);
+  }
+
+  .site-header__toggle[aria-expanded='true'] .line-bottom {
+    transform: translateY(-3px) rotate(-45deg);
+  }
+
+  :global(html:not(.js)) .site-header__toggle {
+    display: none;
+  }
+
+  @media (min-width: 480px) {
+    .site-header__actions {
+      gap: 8px;
+    }
+
+    .site-header__cta {
+      gap: 6px;
+      padding: 0 16px;
+      font-size: 15px;
+    }
+
+    .site-header__arrow {
+      width: 14px;
+      height: 14px;
+    }
+
+    .site-header__toggle {
+      gap: 6px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__bar {
+      height: 80px;
+    }
+
+    .site-header__inner {
+      height: 100%;
+    }
+
+    .site-header__row {
+      height: 100%;
+      min-height: 0;
+      padding-block: 0;
+      gap: 40px;
+    }
+
+    .site-header__nav {
+      display: block;
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    .site-header__list {
+      gap: 32px;
+    }
+
+    .site-header__cta {
+      height: 46px;
+      min-height: 46px;
+      gap: 8px;
+      padding: 0 20px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .site-header__arrow {
+      width: 18px;
+      height: 18px;
+    }
+
+    .site-header__toggle,
+    .mobile-menu {
+      display: none;
+    }
+  }
+
+  /* Desktop Mega Panel */
+  .mega-panel {
+    display: none;
+  }
+
+  .mega-panel[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .mega-panel {
+      display: block;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 2;
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mega-panel[hidden] {
+      display: none;
+    }
+  }
+
+  .mega-panel__grid {
+    padding-block: clamp(28px, 3vw, 44px);
+    row-gap: clamp(24px, 2.6vw, 36px);
+  }
+
+  .mega-panel__cols {
+    display: grid;
+    gap: clamp(28px, 3.2vw, 56px);
+    align-items: start;
+  }
+
+  .mega-panel__cols--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mega-panel__cols--3 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.88fr);
+  }
+
+  .mega-col {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .mega-col__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--f-mono);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .mega-col__heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--line);
+  }
+
+  .mega-col__list {
+    display: grid;
+    margin: 0;
+  }
+
+  .mega-col__li + .mega-col__li {
+    border-top: 1px solid var(--line);
+  }
+
+  .mega-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-height: var(--tap);
+    padding: 13px 10px;
+    margin-inline: -10px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.16s var(--ease);
+  }
+
+  .mega-item:hover {
+    background-color: var(--soft);
+  }
+
+  .mega-item__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    color: var(--accent);
+  }
+
+  .mega-icon {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .mega-icon--inset {
+    transform: scale(0.86);
+  }
+
+  .mega-item__body {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .mega-item__label {
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .mega-item__desc {
+    color: var(--muted);
+    font-family: var(--f-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  /* Featured Card */
+  .mega-featured {
+    display: grid;
+    gap: 10px;
+    padding: 12px;
+    margin: -12px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.16s var(--ease);
+  }
+
+  .mega-featured:hover {
+    background-color: var(--soft);
+  }
+
+  .mega-featured__media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+
+  .mega-featured__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mega-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+  }
+
+  .mega-placeholder--work {
+    background-color: var(--c2);
+    color: var(--paper);
+  }
+
+  .mega-placeholder--guide {
+    background-color: var(--c5);
+    color: var(--paper);
+  }
+
+  .mega-placeholder__tag {
+    font-family: var(--f-mono);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .mega-placeholder__stat {
+    align-self: flex-end;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 44px;
+    line-height: 0.9;
+    color: var(--c10);
+  }
+
+  .mega-placeholder__bars {
+    display: grid;
+    gap: 6px;
+    width: 65%;
+  }
+
+  .mega-placeholder__bars span {
+    display: block;
+    height: 6px;
+    border-radius: 2px;
+    background-color: var(--c10);
+  }
+
+  .mega-placeholder__bars span:nth-child(2) {
+    width: 80%;
+    background-color: var(--paper);
+    opacity: 0.85;
+  }
+
+  .mega-placeholder__bars span:nth-child(3) {
+    width: 55%;
+    background-color: var(--accent);
+  }
+
+  .mega-featured__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .mega-featured__arrow {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--accent);
+    transition: transform 0.18s var(--ease);
+  }
+
+  .mega-featured:hover .mega-featured__arrow,
+  .mobile-featured-link:hover .mega-featured__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .mega-featured__desc {
+    color: var(--muted);
+    font-family: var(--f-body);
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  /* Bottom strip */
+  .mega-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mega-strip__text {
+    color: var(--muted);
+    font-family: var(--f-body);
+    font-size: 15px;
+  }
+
+  .mega-strip__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--accent);
+  }
+
+  .mega-strip__arrow {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    color: var(--accent);
+    transition: transform 0.18s var(--ease);
+  }
+
+  .mega-strip__link:hover .mega-strip__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /* Mobile Full-Screen Menu */
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-h, 80px) 0 0 0;
+    z-index: 2;
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: 16px 48px;
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu__list {
+    margin: 0;
+  }
+
+  .mobile-menu__row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-menu__link,
+  .mobile-menu__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-menu__chevron {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--muted);
+    transition:
+      transform 0.2s var(--ease),
+      color 0.2s var(--ease);
+  }
+
+  .mobile-menu__trigger[aria-expanded='true'] .mobile-menu__chevron {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .mobile-acc {
+    display: grid;
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+
+  .mobile-acc[hidden] {
+    display: none;
+  }
+
+  .mobile-acc__group {
+    display: grid;
+    gap: 10px;
+  }
+
+  .mobile-acc__items {
+    margin: 0;
+  }
+
+  .mobile-featured-link {
+    display: grid;
+    gap: 4px;
+    min-height: var(--tap);
+    padding: 10px;
+    margin-inline: -10px;
+    border-radius: 4px;
+    text-decoration: none;
+  }
+
+  .mobile-featured-link:hover {
+    background-color: var(--soft);
+  }
+
+  .mobile-acc__strip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { lockScroll, prefersReducedMotion, unlockScroll } from '../scripts/motion';
+
+  const header = document.querySelector<HTMLElement>('[data-mega-header]');
+  if (header) {
+    const bar = header.querySelector<HTMLElement>('[data-header-bar]');
+    const backdrop = header.querySelector<HTMLElement>('[data-mega-backdrop]');
+    const triggers = Array.from(header.querySelectorAll<HTMLButtonElement>('[data-mega-trigger]'));
+    const panels = Array.from(header.querySelectorAll<HTMLElement>('[data-mega-panel]'));
+    const mobileToggle = header.querySelector<HTMLButtonElement>('[data-mobile-toggle]');
+    const mobileToggleLabel = header.querySelector<HTMLElement>('[data-mobile-toggle-label]');
+    const mobileMenu = header.querySelector<HTMLElement>('[data-mobile-menu]');
+    const accTriggers = Array.from(
+      header.querySelectorAll<HTMLButtonElement>('[data-mobile-accordion]'),
+    );
+    const accPanels = Array.from(header.querySelectorAll<HTMLElement>('[data-mobile-panel]'));
+    const outside = Array.from(document.querySelectorAll<HTMLElement>('[data-inert-when-menu]'));
+
+    const desktopMQ = window.matchMedia('(min-width: 1024px)');
+    const panelMap = new Map(panels.map((p) => [p.dataset.megaPanel!, p]));
+    const triggerMap = new Map(triggers.map((t) => [t.dataset.megaTrigger!, t]));
+
+    let openDesktopId: string | null = null;
+    let closeTimer: number | null = null;
+    let hoverOpenedId: string | null = null;
+    let hoverOpenedAt = 0;
+    let mobileOpen = false;
+    let openAccId: string | null = null;
+
+    const syncHeaderHeight = () => {
+      if (bar) header.style.setProperty('--header-h', `${bar.offsetHeight}px`);
+    };
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+
+    const clearCloseTimer = () => {
+      if (closeTimer !== null) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
+
+    const openDesktop = (id: string) => {
+      clearCloseTimer();
+      const nextPanel = panelMap.get(id);
+      const nextTrigger = triggerMap.get(id);
+      if (!nextPanel || !nextTrigger || openDesktopId === id) return;
+
+      const reduced = prefersReducedMotion();
+      const prevId = openDesktopId;
+      openDesktopId = id;
+
+      if (prevId) {
+        const prevPanel = panelMap.get(prevId);
+        const prevTrigger = triggerMap.get(prevId);
+        prevTrigger?.setAttribute('aria-expanded', 'false');
+        if (prevPanel) {
+          gsap.killTweensOf(prevPanel);
+          gsap.killTweensOf(prevPanel.querySelectorAll('[data-mega-stagger]'));
+          prevPanel.hidden = true;
+        }
+      }
+
+      nextTrigger.setAttribute('aria-expanded', 'true');
+      nextPanel.hidden = false;
+
+      if (backdrop) {
+        const wasHidden = backdrop.hidden;
+        backdrop.hidden = false;
+        gsap.killTweensOf(backdrop);
+        if (reduced) {
+          gsap.set(backdrop, { opacity: 1 });
+        } else if (wasHidden) {
+          gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out' });
+        } else {
+          gsap.to(backdrop, { opacity: 1, duration: 0.15, ease: 'power2.out' });
+        }
+      }
+
+      const staggers = nextPanel.querySelectorAll('[data-mega-stagger]');
+      gsap.killTweensOf(nextPanel);
+      gsap.killTweensOf(staggers);
+
+      if (reduced) {
+        gsap.set([nextPanel, ...staggers], { opacity: 1, y: 0 });
+      } else {
+        gsap.fromTo(
+          nextPanel,
+          { opacity: 0, y: -8 },
+          { opacity: 1, y: 0, duration: 0.2, ease: 'power3.out' },
+        );
+        gsap.fromTo(
+          staggers,
+          { opacity: 0, y: -4 },
+          { opacity: 1, y: 0, duration: 0.18, stagger: 0.025, delay: 0.02, ease: 'power3.out' },
+        );
+      }
+    };
+
+    const closeDesktop = (returnFocus = false) => {
+      clearCloseTimer();
+      const closingId = openDesktopId;
+      if (!closingId) return;
+
+      const trigger = triggerMap.get(closingId);
+      const panel = panelMap.get(closingId);
+      openDesktopId = null;
+      hoverOpenedId = null;
+
+      trigger?.setAttribute('aria-expanded', 'false');
+      const reduced = prefersReducedMotion();
+
+      if (panel) {
+        const staggers = panel.querySelectorAll('[data-mega-stagger]');
+        gsap.killTweensOf(panel);
+        gsap.killTweensOf(staggers);
+        if (reduced) {
+          panel.hidden = true;
+        } else {
+          gsap.to(panel, {
+            opacity: 0,
+            y: -6,
+            duration: 0.13,
+            ease: 'power2.in',
+            onComplete: () => {
+              if (openDesktopId !== closingId) panel.hidden = true;
+            },
+          });
+        }
+      }
+
+      if (backdrop) {
+        gsap.killTweensOf(backdrop);
+        if (reduced) {
+          backdrop.hidden = true;
+        } else {
+          gsap.to(backdrop, {
+            opacity: 0,
+            duration: 0.13,
+            ease: 'power2.in',
+            onComplete: () => {
+              if (openDesktopId === null) backdrop.hidden = true;
+            },
+          });
+        }
+      }
+
+      if (returnFocus) trigger?.focus();
+    };
+
+    const scheduleClose = () => {
+      clearCloseTimer();
+      closeTimer = window.setTimeout(() => {
+        closeDesktop(false);
+      }, 150);
+    };
+
+    for (const trigger of triggers) {
+      const id = trigger.dataset.megaTrigger!;
+
+      trigger.addEventListener('pointerenter', (e) => {
+        if (!desktopMQ.matches || e.pointerType === 'touch') return;
+        clearCloseTimer();
+        if (openDesktopId !== id) {
+          hoverOpenedId = id;
+          hoverOpenedAt = performance.now();
+          openDesktop(id);
+        }
+      });
+
+      trigger.addEventListener('pointerleave', (e) => {
+        if (!desktopMQ.matches || e.pointerType === 'touch') return;
+        scheduleClose();
+      });
+
+      trigger.addEventListener('click', () => {
+        if (!desktopMQ.matches) return;
+        if (openDesktopId === id) {
+          // A click right after hover opened this panel must keep it open.
+          if (hoverOpenedId === id && performance.now() - hoverOpenedAt < 450) {
+            hoverOpenedId = null;
+            return;
+          }
+          closeDesktop(false);
+        } else {
+          hoverOpenedId = null;
+          openDesktop(id);
+        }
+      });
+    }
+
+    for (const panel of panels) {
+      panel.addEventListener('pointerenter', (e) => {
+        if (!desktopMQ.matches || e.pointerType === 'touch') return;
+        clearCloseTimer();
+      });
+
+      panel.addEventListener('pointerleave', (e) => {
+        if (!desktopMQ.matches || e.pointerType === 'touch') return;
+        scheduleClose();
+      });
+    }
+
+    backdrop?.addEventListener('click', () => closeDesktop(false));
+
+    // Close desktop menu on outside click or when keyboard focus leaves the header.
+    document.addEventListener('pointerdown', (e) => {
+      if (openDesktopId && !header.contains(e.target as Node)) {
+        closeDesktop(false);
+      }
+    });
+
+    document.addEventListener('focusin', (e) => {
+      if (openDesktopId && !header.contains(e.target as Node)) {
+        closeDesktop(false);
+      }
+    });
+
+    /* ---------- Mobile menu & accordions ---------- */
+    const setAccordion = (id: string | null) => {
+      const reduced = prefersReducedMotion();
+      openAccId = id;
+      for (const btn of accTriggers) {
+        const key = btn.dataset.mobileAccordion!;
+        const isTarget = key === id;
+        btn.setAttribute('aria-expanded', String(isTarget));
+        const acc = accPanels.find((p) => p.dataset.mobilePanel === key);
+        if (!acc) continue;
+        gsap.killTweensOf(acc);
+        if (isTarget) {
+          acc.hidden = false;
+          if (reduced) {
+            gsap.set(acc, { opacity: 1, y: 0 });
+          } else {
+            gsap.fromTo(
+              acc,
+              { opacity: 0, y: -6 },
+              { opacity: 1, y: 0, duration: 0.2, ease: 'power3.out' },
+            );
+          }
+        } else {
+          acc.hidden = true;
+        }
+      }
+    };
+
+    const openMobile = () => {
+      if (!mobileMenu || !mobileToggle) return;
+      syncHeaderHeight();
+      mobileOpen = true;
+      mobileMenu.hidden = false;
+      mobileToggle.setAttribute('aria-expanded', 'true');
+      mobileToggle.setAttribute('aria-label', 'Close menu');
+      if (mobileToggleLabel) mobileToggleLabel.textContent = 'Close';
+      outside.forEach((el) => (el.inert = true));
+      lockScroll();
+      const reduced = prefersReducedMotion();
+      gsap.killTweensOf(mobileMenu);
+      if (reduced) {
+        gsap.set(mobileMenu, { opacity: 1, y: 0 });
+      } else {
+        gsap.fromTo(
+          mobileMenu,
+          { opacity: 0, y: -8 },
+          { opacity: 1, y: 0, duration: 0.2, ease: 'power3.out' },
+        );
+      }
+      mobileMenu.querySelector<HTMLElement>('a, button')?.focus();
+    };
+
+    const closeMobile = (returnFocus = true) => {
+      if (!mobileOpen || !mobileMenu || !mobileToggle) return;
+      mobileOpen = false;
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileToggle.setAttribute('aria-label', 'Open menu');
+      if (mobileToggleLabel) mobileToggleLabel.textContent = 'Menu';
+      outside.forEach((el) => (el.inert = false));
+      unlockScroll();
+      const reduced = prefersReducedMotion();
+      gsap.killTweensOf(mobileMenu);
+      if (reduced) {
+        mobileMenu.hidden = true;
+      } else {
+        gsap.to(mobileMenu, {
+          opacity: 0,
+          y: -6,
+          duration: 0.14,
+          ease: 'power2.in',
+          onComplete: () => {
+            if (!mobileOpen) mobileMenu.hidden = true;
+          },
+        });
+      }
+      if (returnFocus) mobileToggle.focus();
+    };
+
+    mobileToggle?.addEventListener('click', () => {
+      if (mobileOpen) closeMobile(true);
+      else openMobile();
+    });
+
+    for (const btn of accTriggers) {
+      const id = btn.dataset.mobileAccordion!;
+      btn.addEventListener('click', () => {
+        setAccordion(openAccId === id ? null : id);
+      });
+    }
+
+    // Prevent "#" links from jumping the page to the top; real URLs work normally.
+    header.addEventListener('click', (e) => {
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (href === '#') {
+        e.preventDefault();
+      }
+      if (mobileOpen && mobileMenu?.contains(link)) {
+        closeMobile(false);
+      }
+      if (openDesktopId && link.closest('[data-mega-panel]')) {
+        closeDesktop(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (openDesktopId) {
+        closeDesktop(true);
+      } else if (mobileOpen) {
+        closeMobile(true);
+      }
+    });
+
+    desktopMQ.addEventListener('change', (e) => {
+      syncHeaderHeight();
+      if (e.matches) closeMobile(false);
+      else closeDesktop(false);
+    });
+  }
+</script>

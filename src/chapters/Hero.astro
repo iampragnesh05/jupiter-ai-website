@@ -1,0 +1,1689 @@
+---
+/**
+ * Hero section (01 / 07: Be known).
+ * - Tablet & Desktop (>= 768px): scroll-only sticky runway (1.6svh extra scroll,
+ *   scrub: 0.3 with Lenis, slide-over parallax into Section 2).
+ * - Phones (< 768px): fits in 100svh minus header on --c2 plum matching mobile
+ *   mockup (single-line giant word, straight chest crop onto 4px bar, mono stage
+ *   name, h1 + square stop, 17px 2-line text, 52px full button, bottom row,
+ *   --paper recognition strip after), autoplaying right after the intro.
+ */
+import SquareStop from '../components/SquareStop.astro';
+import { getRecognitionFor } from '../data/recognition';
+
+const recItems = getRecognitionFor('first-screen');
+const supportItems = recItems.filter((item) => item.type === 'support');
+const pressItems = recItems.filter((item) => item.type === 'press');
+---
+
+<section
+  id="hero"
+  class="hero"
+  data-theme="cobalt"
+  data-surface
+  aria-labelledby="hero-heading"
+  tabindex="-1"
+>
+  <div class="hero__pin" data-hero-pin>
+    <div class="hero__sticky" data-hero-sticky>
+      <div class="hero__viewport">
+        <div class="hero__wall" aria-hidden="true"></div>
+
+        <!-- Giant words: desktop left/right of head; phone centered single line at top -->
+        <div class="hero__words" aria-hidden="true">
+          <div class="hero__word-enter hero__word-enter--left">
+            <div class="hero__word-scroll" data-scroll-left>
+              <div class="hero__word-slot hero__word-slot--left">
+                <span class="hero__word" data-word="un">UN</span>
+                <span class="hero__word" data-word="be">BE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__word-enter hero__word-enter--right">
+            <div class="hero__word-scroll" data-scroll-right>
+              <div class="hero__word-slot hero__word-slot--right">
+                <span class="hero__word" data-word="seen">SEEN</span>
+                <span class="hero__word" data-word="loved">LOVED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__phone-words" aria-hidden="true">
+          <span class="hero__phone-word hero__phone-word--1" data-phone-word="1">UNSEEN</span>
+          <span class="hero__phone-word hero__phone-word--2" data-phone-word="2">BE SEEN</span>
+          <span class="hero__phone-word hero__phone-word--3" data-phone-word="3">BE LOVED</span>
+        </div>
+
+        <!-- Copy + fixed buttons (h1 and main button never change or move) -->
+        <div class="hero__info">
+          <h1 id="hero-heading" class="hero__h1" data-hero-h1>
+            Become the brand you want to be{' '}
+            <span class="hero__no-break">
+              <SquareStop><em class="serif">known as</em></SquareStop>
+            </span>
+          </h1>
+
+          <div class="hero__text-stack">
+            <p class="hero__desc hero__stage-text hero__stage-text--1" data-stage-text="1">
+              You have a good product. We build how people see it<span
+                class="hero__desc-desktop-only"
+                >: your story, your store, and everything a buyer finds when they look you up</span
+              >.
+            </p>
+            <p class="hero__desc hero__stage-text hero__stage-text--2" data-stage-text="2">
+              Your story, look and store, all saying the same thing.
+            </p>
+            <p class="hero__desc hero__stage-text hero__stage-text--3" data-stage-text="3">
+              150+ brands served · 3× average revenue boost · 98% client satisfaction
+            </p>
+          </div>
+
+          <div class="hero__actions">
+            <a class="hero__btn hero__btn--main" href="#">
+              <span>Book a free perception call</span>
+            </a>
+            <a class="hero__btn hero__btn--second" href="#" data-work-link>
+              <span>See our work</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Scroll cue (step 8 right on phones, floor right column on >=768px) -->
+        <div class="hero__cue-wrap">
+          <a class="hero__cue" href="#what-buyers-find" data-scroll-cue>
+            <span class="hero__cue-labels">
+              <span class="hero__cue-label hero__cue-label--1" data-cue-stage="1">
+                Scroll to reveal
+              </span>
+              <span class="hero__cue-label hero__cue-label--2" data-cue-stage="2">
+                Keep scrolling
+              </span>
+              <span class="hero__cue-label hero__cue-label--3" data-cue-stage="3">
+                <span class="hero__cue-long">What do buyers see when they search you?</span>
+                <span class="hero__cue-short">See what buyers find</span>
+              </span>
+            </span>
+            <svg
+              class="hero__cue-arrow"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+              data-cue-arrow
+            >
+              <path d="M10 3.5v13M4.5 11.5 10 17l5.5-5.5" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Statue layers share an identical transparent canvas -->
+        <div class="hero__statue-pos">
+          <div class="hero__statue-scroll" data-scroll-statue>
+            <div class="hero__statue" data-hero-statue>
+              <picture>
+                <source media="(max-width: 767.98px)" srcset="/banner-img/web/rough-900.webp" />
+                <img
+                  class="hero__statue-layer hero__statue-layer--rough"
+                  src="/banner-img/web/rough-1600.webp"
+                  alt=""
+                  width="1279"
+                  height="1600"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  data-statue="rough"
+                />
+              </picture>
+              <picture>
+                <source media="(max-width: 767.98px)" srcset="/banner-img/web/half-900.webp" />
+                <img
+                  class="hero__statue-layer hero__statue-layer--half"
+                  src="/banner-img/web/half-1600.webp"
+                  alt=""
+                  width="1279"
+                  height="1600"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                  data-statue="half"
+                />
+              </picture>
+              <picture>
+                <source media="(max-width: 767.98px)" srcset="/banner-img/web/finished-900.webp" />
+                <img
+                  class="hero__statue-layer hero__statue-layer--finished"
+                  src="/banner-img/web/finished-1600.webp"
+                  alt="Marble bust of Jupiter"
+                  width="1279"
+                  height="1600"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                  data-statue="finished"
+                />
+              </picture>
+              <picture>
+                <source media="(max-width: 767.98px)" srcset="/banner-img/web/laurel-900.webp" />
+                <img
+                  class="hero__statue-layer hero__statue-layer--laurel"
+                  src="/banner-img/web/laurel-1600.webp"
+                  alt=""
+                  width="1279"
+                  height="1600"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                  data-laurel
+                />
+              </picture>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floor / Progress bar -->
+        <div class="hero__floor">
+          <div class="hero__floor-left">
+            <p class="hero__floor-label">01 / 07: Be known</p>
+          </div>
+
+          <div class="hero__progress" role="group" aria-label="Carving stage">
+            <button
+              type="button"
+              class="hero__prog-btn"
+              data-stage-btn="1"
+              aria-pressed="true"
+              aria-label="Stage 1: Unseen"
+            >
+              <span class="hero__prog-track" aria-hidden="true">
+                <span class="hero__prog-fill" data-prog-fill="1"></span>
+              </span>
+              <span class="hero__prog-label">Unseen</span>
+            </button>
+            <button
+              type="button"
+              class="hero__prog-btn"
+              data-stage-btn="2"
+              aria-pressed="false"
+              aria-label="Stage 2: Be seen"
+            >
+              <span class="hero__prog-track" aria-hidden="true">
+                <span class="hero__prog-fill" data-prog-fill="2"></span>
+              </span>
+              <span class="hero__prog-label">Be seen</span>
+            </button>
+            <button
+              type="button"
+              class="hero__prog-btn"
+              data-stage-btn="3"
+              aria-pressed="false"
+              aria-label="Stage 3: Be loved"
+            >
+              <span class="hero__prog-track" aria-hidden="true">
+                <span class="hero__prog-fill" data-prog-fill="3"></span>
+              </span>
+              <span class="hero__prog-label">Be loved</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4 on phones only: current stage name directly below progress bar -->
+        <div class="hero__phone-stage" aria-hidden="true">
+          <span class="hero__phone-stage-label hero__phone-stage-label--1" data-phone-stage="1"
+            >Unseen</span
+          >
+          <span class="hero__phone-stage-label hero__phone-stage-label--2" data-phone-stage="2"
+            >Be seen</span
+          >
+          <span class="hero__phone-stage-label hero__phone-stage-label--3" data-phone-stage="3"
+            >Be loved</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recognition strip: after the plum screen on phones, docked in sticky stage on >=768px -->
+  <div class="hero__rec-layer">
+    <div class="hero__recognition">
+      {
+        supportItems.length > 0 && (
+          <p class="hero__rec-line">
+            <span class="hero__rec-prefix">Supported by</span>{' '}
+            <span class="hero__rec-names">
+              {supportItems.map((item, idx) => (
+                <>
+                  {idx > 0 && <span class="hero__rec-dot" aria-hidden="true"> · </span>}
+                  {item.logo ? (
+                    item.href ? (
+                      <a href={item.href} class="hero__rec-link">
+                        <img
+                          class="hero__rec-logo"
+                          src={item.logo}
+                          alt={item.logoAlt ?? item.name}
+                          height="24"
+                        />
+                      </a>
+                    ) : (
+                      <img
+                        class="hero__rec-logo"
+                        src={item.logo}
+                        alt={item.logoAlt ?? item.name}
+                        height="24"
+                      />
+                    )
+                  ) : item.href ? (
+                    <a href={item.href} class="hero__rec-link">
+                      {item.name}
+                    </a>
+                  ) : (
+                    <span>{item.name}</span>
+                  )}
+                </>
+              ))}
+            </span>
+          </p>
+        )
+      }
+      {
+        pressItems.map((item) => (
+          <p class="hero__rec-line">
+            {item.detail && <span class="hero__rec-prefix">{item.detail}</span>}{' '}
+            <span class="hero__rec-names">
+              {item.logo ? (
+                item.href ? (
+                  <a href={item.href} class="hero__rec-link">
+                    <img
+                      class="hero__rec-logo"
+                      src={item.logo}
+                      alt={item.logoAlt ?? item.name}
+                      height="24"
+                    />
+                  </a>
+                ) : (
+                  <img
+                    class="hero__rec-logo"
+                    src={item.logo}
+                    alt={item.logoAlt ?? item.name}
+                    height="24"
+                  />
+                )
+              ) : item.href ? (
+                <a href={item.href} class="hero__rec-link">
+                  {item.name}
+                </a>
+              ) : (
+                <span>{item.name}</span>
+              )}
+            </span>
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ================= PHONES (< 768px): Match mobile-banner-mockup.png, scroll-only ================= */
+  .hero {
+    --stage-h: calc(100svh - 80px);
+    --runway-h: 130svh;
+    --giant-fs: clamp(58px, 19.6vw, 92px);
+    position: relative;
+    z-index: 1;
+    background-color: var(--c2);
+    color: var(--paper);
+  }
+
+  .hero__pin {
+    position: relative;
+    height: calc(var(--stage-h) + var(--runway-h));
+  }
+
+  .hero__sticky {
+    position: sticky;
+    top: 80px;
+    height: var(--stage-h);
+    z-index: 1;
+  }
+
+  .hero__viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 6px var(--pad) 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(105px, 1fr) auto auto auto auto auto auto;
+    align-content: stretch;
+    overflow: clip;
+    background-color: var(--c2);
+  }
+
+  .hero__wall,
+  .hero__words,
+  .hero__desc-desktop-only,
+  .hero__floor-left,
+  .hero__prog-label {
+    display: none;
+  }
+
+  /* 1. Single-line centered giant word at top */
+  .hero__phone-words {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    overflow: hidden;
+    padding-top: 2px;
+    pointer-events: none;
+  }
+
+  .hero__phone-word {
+    grid-area: 1 / 1;
+    display: block;
+    font-family: var(--f-display);
+    font-size: var(--giant-fs);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--c2-tint);
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .hero__phone-word--2,
+  .hero__phone-word--3 {
+    opacity: 0;
+  }
+
+  /* 2. Centered statue cropped by a straight horizontal line at upper chest */
+  .hero__statue-pos {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: relative;
+    z-index: 2;
+    min-height: 0;
+    margin-top: 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    clip-path: inset(-35% -15% 0% -15%);
+    pointer-events: none;
+  }
+
+  .hero__statue-scroll {
+    position: relative;
+    height: 100%;
+    max-height: min(100%, 340px);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  /* Show top 11%..56% (hair to widest upper chest) so head starts below word and chest crops flat on bar */
+  .hero__statue {
+    position: relative;
+    height: calc(100% / 0.45);
+    aspect-ratio: 1279 / 1600;
+    width: auto;
+    max-width: none;
+    transform: translateY(-11%);
+  }
+
+  .hero__statue-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .hero__statue-layer--rough {
+    z-index: 1;
+    clip-path: inset(0% 0% 0% 0%);
+  }
+
+  .hero__statue-layer--half {
+    z-index: 2;
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  .hero__statue-layer--finished {
+    z-index: 3;
+    clip-path: inset(0% 0% 100% 0%);
+  }
+
+  .hero__statue-layer--laurel {
+    z-index: 4;
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+
+  /* 3. Progress bar (4px) directly on bust crop edge, 44px tap area */
+  .hero__floor {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    position: relative;
+    z-index: 3;
+    margin-bottom: -30px;
+    pointer-events: auto;
+  }
+
+  .hero__progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hero__prog-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .hero__prog-track {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: color-mix(in srgb, var(--paper) 28%, transparent);
+    overflow: hidden;
+  }
+
+  .hero__prog-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  /* 4. Current stage name only (Cutive Mono 15px) */
+  .hero__phone-stage {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    position: relative;
+    z-index: 4;
+    display: grid;
+    margin-top: 6px;
+    pointer-events: none;
+  }
+
+  .hero__phone-stage-label {
+    grid-area: 1 / 1;
+    font-family: var(--f-mono);
+    font-size: 15px;
+    line-height: 1.2;
+    color: color-mix(in srgb, var(--paper) 82%, transparent);
+  }
+
+  .hero__phone-stage-label--2,
+  .hero__phone-stage-label--3 {
+    opacity: 0;
+  }
+
+  /* Steps 5, 6, 7 & 8 left share grid rows seamlessly via display: contents on phones */
+  .hero__info,
+  .hero__actions {
+    display: contents;
+  }
+
+  /* 5. h1 (~33px), "known as." always together on one line */
+  .hero__h1 {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    margin: 4px 0 6px;
+    font-family: var(--f-display);
+    font-size: clamp(29px, 8.6vw, 35px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+  }
+
+  .hero__no-break {
+    white-space: nowrap;
+  }
+
+  .hero__h1 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+  }
+
+  /* 6. Small text, 17px, 2 lines reserved so nothing jumps */
+  .hero__text-stack {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    display: grid;
+    width: 100%;
+    min-height: calc(17px * 1.28 * 2);
+    margin-bottom: 10px;
+  }
+
+  .hero__desc {
+    grid-area: 1 / 1;
+    margin: 0;
+    max-width: 44ch;
+    font-family: var(--f-body);
+    font-size: 17px;
+    line-height: 1.28;
+    color: var(--paper);
+  }
+
+  .hero__stage-text--2,
+  .hero__stage-text--3 {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 7. Main button, full width, 52px tall */
+  .hero__btn--main {
+    grid-column: 1 / -1;
+    grid-row: 7;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--paper);
+    border-radius: var(--radius);
+    background-color: var(--accent);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .hero__btn--main:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* 8. One row: text link left ("See our work ->") + cue right ("See what buyers find ↓") */
+  .hero__btn--second {
+    grid-column: 1;
+    grid-row: 8;
+    justify-self: start;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    font-family: var(--f-body);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .hero__btn--second:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .hero__cue-wrap {
+    grid-column: 2;
+    grid-row: 8;
+    justify-self: end;
+    align-self: center;
+  }
+
+  .hero__cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap);
+    font-family: var(--f-body);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .hero__cue-labels {
+    display: inline-grid;
+    align-items: center;
+  }
+
+  .hero__cue-label {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+  }
+
+  .hero__cue-label--2,
+  .hero__cue-label--3 {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .hero__cue-long {
+    display: none;
+  }
+
+  .hero__cue-short {
+    display: inline;
+  }
+
+  .hero__cue-arrow {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--accent);
+  }
+
+  .hero :focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+  }
+
+  .hero__rec-layer :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  /* Recognition strip sits below the fixed plum block on a --paper strip */
+  .hero__rec-layer {
+    position: relative;
+    z-index: 2;
+    background-color: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid var(--ink);
+  }
+
+  .hero__recognition {
+    padding: 14px var(--pad) 18px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .hero__rec-line {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    color: inherit;
+  }
+
+  .hero__rec-prefix {
+    font-family: var(--f-mono);
+    font-size: 15px;
+  }
+
+  .hero__rec-names {
+    font-family: var(--f-body);
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .hero__rec-logo {
+    display: inline-block;
+    height: 24px;
+    width: auto;
+    vertical-align: middle;
+  }
+
+  .hero__rec-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ================= TABLET & DESKTOP (>= 768px): UNCHANGED SCROLL-ONLY DESIGN ================= */
+  @media (min-width: 768px) {
+    .hero {
+      --stage-h: max(560px, calc(100svh - 80px));
+      --runway-h: 160svh;
+      --statue-x: 32%;
+      --right-x: 51%;
+      --statue-h: min(calc(var(--stage-h) * 0.68), 72vw);
+      --statue-w: calc(var(--statue-h) * 1279 / 1600);
+      --giant-fs: clamp(56px, min(14vw, 22svh), 120px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__phone-words,
+    .hero__phone-stage {
+      display: none;
+    }
+
+    .hero__words,
+    .hero__floor-left,
+    .hero__prog-label,
+    .hero__cue-label--1,
+    .hero__cue-label--2 {
+      display: block;
+    }
+
+    .hero__desc-desktop-only {
+      display: inline;
+    }
+
+    .hero__pin {
+      grid-area: 1 / 1;
+      height: calc(2 * var(--stage-h) + var(--runway-h));
+    }
+
+    .hero__sticky {
+      position: sticky;
+      top: 80px;
+      height: var(--stage-h);
+      z-index: 1;
+    }
+
+    .hero__viewport {
+      display: block;
+      padding: 0;
+      height: 100%;
+      min-height: 560px;
+    }
+
+    .hero__wall {
+      display: block;
+      position: absolute;
+      inset: 0 0 18% 0;
+      background-color: var(--c2);
+      z-index: 0;
+    }
+
+    .hero__words {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero__word-enter {
+      position: absolute;
+      top: clamp(28px, 26svh, 270px);
+      left: auto;
+      right: min(
+        calc(100% - var(--pad) - 1.38 * var(--giant-fs)),
+        calc(100% - var(--statue-x) + 0.19 * var(--statue-w))
+      );
+    }
+
+    .hero__word-enter--right {
+      left: var(--right-x);
+      right: auto;
+    }
+
+    .hero__word-slot {
+      display: grid;
+      overflow: hidden;
+      padding-block: 0.04em;
+    }
+
+    .hero__word {
+      grid-area: 1 / 1;
+      display: block;
+      font-family: var(--f-display);
+      font-size: var(--giant-fs);
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--c2-tint);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .hero__word-slot--left .hero__word {
+      text-align: right;
+    }
+
+    .hero__word-slot--right .hero__word {
+      text-align: left;
+    }
+
+    [data-word='be'],
+    [data-word='loved'] {
+      opacity: 0;
+    }
+
+    .hero__statue-pos {
+      position: absolute;
+      left: var(--statue-x);
+      bottom: 3%;
+      display: block;
+      margin: 0;
+      margin-top: 0;
+      clip-path: none;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .hero__statue-scroll {
+      height: auto;
+      max-height: none;
+      display: block;
+    }
+
+    .hero__statue {
+      height: var(--statue-h);
+      width: var(--statue-w);
+      aspect-ratio: auto;
+      margin-top: 0;
+      transform: none;
+    }
+
+    .hero__statue-layer--laurel {
+      transform: translateY(-40px);
+    }
+
+    .hero__info {
+      display: grid;
+      position: absolute;
+      top: calc(clamp(28px, 26svh, 270px) + var(--giant-fs) * 0.86 + 18px);
+      left: var(--right-x);
+      right: var(--pad);
+      bottom: 20%;
+      padding: 0;
+      justify-items: start;
+      align-content: start;
+      gap: clamp(12px, 1.8svh, 22px);
+      z-index: 3;
+    }
+
+    .hero__no-break {
+      white-space: normal;
+    }
+
+    .hero__h1 {
+      grid-column: auto;
+      grid-row: auto;
+      margin: 0;
+      font-size: clamp(26px, 2.75vw, 46px);
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    .hero__text-stack {
+      grid-column: auto;
+      grid-row: auto;
+      min-height: 0;
+      margin-bottom: 0;
+    }
+
+    .hero__desc {
+      font-size: clamp(15px, 1.25vw, 20px);
+      line-height: 1.42;
+    }
+
+    .hero__actions {
+      grid-column: auto;
+      grid-row: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero__btn--main,
+    .hero__btn--second {
+      grid-column: auto;
+      grid-row: auto;
+      width: auto;
+      justify-self: auto;
+      align-self: auto;
+    }
+
+    .hero__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: auto;
+      min-height: var(--tap);
+      padding: 0 18px;
+      border: 1px solid var(--paper);
+      border-radius: var(--radius);
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-fast) var(--ease),
+        color var(--dur-fast) var(--ease);
+    }
+
+    .hero__btn--second {
+      background-color: transparent;
+      color: var(--paper);
+      font-weight: 700;
+    }
+
+    .hero__btn--second:hover {
+      background-color: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* Floor: 18% height, label left, progress bar on top edge of right column */
+    .hero__floor {
+      position: absolute;
+      inset: 82% 0 0 0;
+      margin-bottom: 0;
+      padding: 0;
+      display: block;
+      background-color: var(--paper);
+      color: var(--ink);
+      border-top: 1px solid var(--ink);
+      z-index: 1;
+    }
+
+    .hero__floor :focus-visible {
+      outline-color: var(--ink);
+    }
+
+    .hero__floor-left {
+      position: absolute;
+      left: var(--pad);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .hero__floor-label {
+      margin: 0;
+      font-family: var(--f-mono);
+      font-size: clamp(14px, 1.1vw, 16px);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .hero__progress {
+      position: absolute;
+      top: 0;
+      left: var(--right-x);
+      right: var(--pad);
+      width: auto;
+      gap: 16px;
+    }
+
+    .hero__prog-btn {
+      padding: 0 0 8px;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .hero__prog-track {
+      height: 3px;
+      background-color: color-mix(in srgb, var(--ink) 16%, transparent);
+    }
+
+    .hero__prog-label {
+      padding-top: 8px;
+      font-family: var(--f-mono);
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    /* Scroll cue sits in floor right column below progress bar labels */
+    .hero__cue-wrap {
+      grid-column: auto;
+      grid-row: auto;
+      justify-self: auto;
+      align-self: auto;
+      position: absolute;
+      top: calc(82% + 46px);
+      left: var(--right-x);
+      padding: 0;
+      z-index: 3;
+    }
+
+    .hero__cue {
+      font-size: 16px;
+      line-height: 1.25;
+      color: var(--ink);
+      gap: 8px;
+    }
+
+    .hero__cue-arrow {
+      width: 20px;
+      height: 20px;
+    }
+
+    .hero__cue-label--2,
+    .hero__cue-label--3 {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* Sticky recognition layer overlays stage in sync */
+    .hero__rec-layer {
+      grid-area: 1 / 1;
+      align-self: start;
+      position: sticky;
+      top: 80px;
+      height: var(--stage-h);
+      z-index: 4;
+      pointer-events: none;
+      background: transparent;
+      border-top: 0;
+      color: var(--paper);
+    }
+
+    .hero__rec-layer :focus-visible {
+      outline-color: var(--paper);
+    }
+
+    /* 768-1199px: recognition sits under buttons on plum wall, aligned left */
+    .hero__recognition {
+      position: absolute;
+      top: calc(clamp(28px, 26svh, 270px) + var(--giant-fs) * 0.86 + 332px);
+      left: var(--right-x);
+      right: var(--pad);
+      padding: 0;
+      pointer-events: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      --statue-x: 30%;
+      --right-x: 44.5%;
+      --statue-h: min(calc(var(--stage-h) * 0.92), 52vw);
+      --giant-fs: clamp(64px, min(15.6vw, 25.5svh), 248px);
+    }
+
+    .hero__word-enter {
+      top: clamp(18px, 3.4svh, 44px);
+    }
+
+    .hero__info {
+      top: calc(clamp(18px, 3.4svh, 44px) + var(--giant-fs) * 0.86 + clamp(14px, 2.2svh, 26px));
+    }
+
+    .hero__recognition {
+      top: auto;
+      bottom: 20.5%;
+    }
+
+    .hero__btn {
+      padding: 0 20px;
+      font-size: 16px;
+    }
+  }
+
+  /* >= 1200px: recognition moves onto floor right column on the same row as scroll cue */
+  @media (min-width: 1200px) {
+    .hero__rec-layer {
+      color: var(--ink);
+    }
+
+    .hero__rec-layer :focus-visible {
+      outline-color: var(--ink);
+    }
+
+    .hero__cue-wrap {
+      top: calc(82% + 48px);
+    }
+
+    .hero__recognition {
+      top: calc(82% + 48px);
+      bottom: auto;
+      left: auto;
+      right: var(--pad);
+      text-align: right;
+      gap: 2px;
+    }
+  }
+
+  /* >= 1400px: full scroll cue text */
+  @media (min-width: 1400px) {
+    .hero__cue-long {
+      display: inline;
+    }
+
+    .hero__cue-short {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .hero {
+      --statue-x: 31%;
+      --right-x: 46%;
+    }
+  }
+
+  /* ================= NO JAVASCRIPT OR REDUCED MOTION ================= */
+  :global(html:not(.js)) .hero,
+  :global(html:not(.js)) .hero__pin,
+  :global(html:not(.js)) .hero__sticky,
+  :global(html:not(.js)) .hero__rec-layer {
+    display: block;
+    position: static;
+    height: auto;
+  }
+
+  :global(html:not(.js)) .hero__statue-layer--rough,
+  :global(html:not(.js)) .hero__statue-layer--half,
+  :global(html:not(.js)) .hero__phone-word--1,
+  :global(html:not(.js)) .hero__phone-word--2,
+  :global(html:not(.js)) .hero__phone-stage-label--1,
+  :global(html:not(.js)) .hero__phone-stage-label--2,
+  :global(html:not(.js)) [data-word='un'],
+  :global(html:not(.js)) [data-word='seen'],
+  :global(html:not(.js)) [data-cue-stage='1'],
+  :global(html:not(.js)) [data-cue-stage='2'] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  :global(html:not(.js)) .hero__statue-layer--finished {
+    clip-path: none;
+    opacity: 1;
+  }
+
+  :global(html:not(.js)) .hero__statue-layer--laurel,
+  :global(html:not(.js)) .hero__phone-word--3,
+  :global(html:not(.js)) .hero__phone-stage-label--3,
+  :global(html:not(.js)) [data-word='be'],
+  :global(html:not(.js)) [data-word='loved'],
+  :global(html:not(.js)) [data-cue-stage='3'] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  :global(html:not(.js)) .hero__text-stack {
+    gap: 8px;
+  }
+
+  :global(html:not(.js)) .hero__stage-text {
+    grid-area: auto;
+    opacity: 1;
+  }
+
+  :global(html:not(.js)) .hero__stage-text--2 {
+    display: none;
+    opacity: 0;
+  }
+
+  :global(html:not(.js)) .hero__prog-fill {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero,
+    .hero__pin,
+    .hero__sticky,
+    .hero__rec-layer {
+      display: block;
+      position: static;
+      height: auto;
+    }
+
+    @media (min-width: 768px) {
+      .hero__sticky {
+        position: relative;
+        height: var(--stage-h);
+      }
+
+      .hero__rec-layer {
+        position: absolute;
+        inset: 0;
+        height: var(--stage-h);
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .hero__sticky {
+        height: var(--stage-h);
+      }
+    }
+
+    .hero__statue-layer--rough,
+    .hero__statue-layer--half,
+    .hero__phone-word--1,
+    .hero__phone-word--2,
+    .hero__phone-stage-label--1,
+    .hero__phone-stage-label--2,
+    [data-word='un'],
+    [data-word='seen'],
+    [data-cue-stage='1'],
+    [data-cue-stage='2'] {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .hero__statue-layer--finished {
+      clip-path: none;
+      opacity: 1;
+    }
+
+    .hero__statue-layer--laurel,
+    .hero__phone-word--3,
+    .hero__phone-stage-label--3,
+    [data-word='be'],
+    [data-word='loved'],
+    [data-cue-stage='3'] {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .hero__text-stack {
+      gap: 8px;
+    }
+
+    .hero__stage-text {
+      grid-area: auto;
+      opacity: 1;
+    }
+
+    .hero__stage-text--2 {
+      display: none;
+      opacity: 0;
+    }
+
+    .hero__prog-fill {
+      transform: scaleX(1);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { prefersReducedMotion, scrollToTarget, scrollToY } from '../scripts/motion';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const hero = document.getElementById('hero');
+  if (hero) {
+    const heroPin = hero.querySelector<HTMLElement>('[data-hero-pin]');
+    const heroSticky = hero.querySelector<HTMLElement>('[data-hero-sticky]');
+
+    const wordUn = hero.querySelector<HTMLElement>('[data-word="un"]');
+    const wordBe = hero.querySelector<HTMLElement>('[data-word="be"]');
+    const wordSeen = hero.querySelector<HTMLElement>('[data-word="seen"]');
+    const wordLoved = hero.querySelector<HTMLElement>('[data-word="loved"]');
+
+    const phoneWords = Array.from(hero.querySelectorAll<HTMLElement>('[data-phone-word]'));
+    const phoneStages = Array.from(hero.querySelectorAll<HTMLElement>('[data-phone-stage]'));
+    const workLink = hero.querySelector<HTMLAnchorElement>('[data-work-link]');
+
+    const scrollLeft = hero.querySelector<HTMLElement>('[data-scroll-left]');
+    const scrollRight = hero.querySelector<HTMLElement>('[data-scroll-right]');
+    const scrollStatue = hero.querySelector<HTMLElement>('[data-scroll-statue]');
+
+    const roughImg = hero.querySelector<HTMLImageElement>('[data-statue="rough"]');
+    const halfImg = hero.querySelector<HTMLImageElement>('[data-statue="half"]');
+    const finImg = hero.querySelector<HTMLImageElement>('[data-statue="finished"]');
+    const laurelImg = hero.querySelector<HTMLImageElement>('[data-laurel]');
+
+    const text1 = hero.querySelector<HTMLElement>('[data-stage-text="1"]');
+    const text2 = hero.querySelector<HTMLElement>('[data-stage-text="2"]');
+    const text3 = hero.querySelector<HTMLElement>('[data-stage-text="3"]');
+
+    const cueLabels = Array.from(hero.querySelectorAll<HTMLElement>('[data-cue-stage]'));
+
+    const progBtns = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-stage-btn]'));
+    const fill1 = hero.querySelector<HTMLElement>('[data-prog-fill="1"]');
+    const fill2 = hero.querySelector<HTMLElement>('[data-prog-fill="2"]');
+    const fill3 = hero.querySelector<HTMLElement>('[data-prog-fill="3"]');
+
+    const scrollCue = hero.querySelector<HTMLAnchorElement>('[data-scroll-cue]');
+    const cueArrow = hero.querySelector<SVGSVGElement>('[data-cue-arrow]');
+    const headerBar = document.querySelector<HTMLElement>('[data-header-bar]');
+    const leakEl = document.getElementById('leak');
+
+    // Prevent "#" placeholder button links from jumping to page top; real URLs work normally.
+    hero.addEventListener('click', (e) => {
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href]');
+      if (link && link.getAttribute('href') === '#') {
+        e.preventDefault();
+      }
+    });
+
+    // Decode remaining statue layers in the background after rough loads.
+    for (const img of [halfImg, finImg, laurelImg]) {
+      if (img) void img.decode?.().catch(() => {});
+    }
+
+    const setActiveBtn = (stage: 1 | 2 | 3) => {
+      for (const btn of progBtns) {
+        btn.setAttribute('aria-pressed', String(Number(btn.dataset.stageBtn) === stage));
+      }
+    };
+
+    const headerHeight = () => headerBar?.offsetHeight || 80;
+
+    // On phones: hide "See our work" only if step 8 bottom row overlaps/doesn't fit at narrow widths (e.g. 360px)
+    const syncPhoneRowFit = () => {
+      if (!workLink || !scrollCue) return;
+      if (window.innerWidth >= 768) {
+        workLink.style.display = '';
+        return;
+      }
+      workLink.style.display = '';
+      const rowL = workLink.getBoundingClientRect();
+      const rowR = scrollCue.getBoundingClientRect();
+      if (rowL.right + 10 > rowR.left || document.documentElement.scrollWidth > window.innerWidth) {
+        workLink.style.display = 'none';
+      }
+    };
+    syncPhoneRowFit();
+    window.addEventListener('resize', syncPhoneRowFit);
+
+    if (prefersReducedMotion()) {
+      setActiveBtn(3);
+      gsap.set([fill1, fill2, fill3], { scaleX: 1 });
+      for (const btn of progBtns) {
+        btn.addEventListener('click', () => {
+          setActiveBtn(Number(btn.dataset.stageBtn) as 1 | 2 | 3);
+        });
+      }
+    } else {
+      const isPhoneLayout = () => window.innerWidth < 768;
+
+      const getCarveEndPx = () => {
+        if (!isPhoneLayout() && leakEl) {
+          const leakTopAbs = leakEl.getBoundingClientRect().top + window.scrollY;
+          return Math.max(200, Math.round(leakTopAbs - window.innerHeight));
+        }
+        if (heroPin && heroSticky) {
+          return Math.max(200, Math.round(heroPin.offsetHeight - heroSticky.offsetHeight));
+        }
+        return Math.round(window.innerHeight * 1.3);
+      };
+
+      // Run scroll-cue bounce cleanly after preloader closes without hiding banner underneath
+      const afterIntro = (fn: () => void) => {
+        if (document.getElementById('intro') || document.documentElement.classList.contains('intro')) {
+          const onClosed = () => {
+            window.removeEventListener('jupiter:intro-closed', onClosed);
+            bodyObserver.disconnect();
+            classObserver.disconnect();
+            fn();
+          };
+          const bodyObserver = new MutationObserver(() => {
+            if (!document.getElementById('intro')) onClosed();
+          });
+          const classObserver = new MutationObserver(() => {
+            if (!document.documentElement.classList.contains('intro')) onClosed();
+          });
+          window.addEventListener('jupiter:intro-closed', onClosed);
+          bodyObserver.observe(document.body, { childList: true });
+          classObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        } else {
+          fn();
+        }
+      };
+
+      // Cue arrow bounce: 3x 6px drops after intro, repeats only after 5s without scrolling
+      let bounceTl: gsap.core.Timeline | null = null;
+      let idleCall: gsap.core.Tween | null = null;
+
+      const canBounce = () => {
+        if (document.hidden) return false;
+        if (isPhoneLayout() && heroSticky) {
+          return heroSticky.getBoundingClientRect().bottom > 80 && (!leakEl || leakEl.getBoundingClientRect().top > headerHeight() + 40);
+        }
+        return !leakEl || leakEl.getBoundingClientRect().top > headerHeight() + 40;
+      };
+
+      const runArrowBounce = () => {
+        if (!canBounce()) return;
+        bounceTl?.kill();
+        bounceTl = gsap.timeline({
+          onComplete: () => {
+            scheduleArrowBounce(5);
+          },
+        });
+        for (let i = 0; i < 3; i++) {
+          bounceTl
+            .to(cueArrow, { y: 6, duration: 0.24, ease: 'power2.out' })
+            .to(cueArrow, { y: 0, duration: 0.28, ease: 'power2.in' });
+        }
+      };
+
+      const scheduleArrowBounce = (delaySec: number) => {
+        idleCall?.kill();
+        if (!canBounce()) return;
+        idleCall = gsap.delayedCall(delaySec, runArrowBounce);
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          bounceTl?.kill();
+          gsap.set(cueArrow, { y: 0 });
+          scheduleArrowBounce(5);
+        },
+        { passive: true },
+      );
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          bounceTl?.kill();
+          idleCall?.kill();
+        } else {
+          scheduleArrowBounce(5);
+        }
+      });
+
+      // Unified scroll-only carving experience across phones (<768px) and tablet/desktop (>=768px)
+      let currentStage: 1 | 2 | 3 = 1;
+      let initialized = false;
+
+      setActiveBtn(1);
+      gsap.set(roughImg, { clipPath: 'inset(0% 0% 0% 0%)', zIndex: 1, opacity: 1 });
+      gsap.set(halfImg, { clipPath: 'inset(0% 0% 100% 0%)', zIndex: 2, opacity: 1 });
+      gsap.set(finImg, { clipPath: 'inset(0% 0% 100% 0%)', zIndex: 3, opacity: 1 });
+      gsap.set(laurelImg, { opacity: 0, y: -32 });
+      gsap.set([fill1, fill2, fill3], { scaleX: 0 });
+      gsap.set(wordUn, { yPercent: 0, opacity: 1 });
+      gsap.set(wordBe, { yPercent: 110, opacity: 1 });
+      gsap.set(wordSeen, { yPercent: 0, opacity: 1 });
+      gsap.set(wordLoved, { yPercent: 110, opacity: 1 });
+      gsap.set(text1, { opacity: 1 });
+      gsap.set([text2, text3], { opacity: 0 });
+      for (const el of cueLabels) {
+        gsap.set(el, { autoAlpha: Number(el.dataset.cueStage) === 1 ? 1 : 0 });
+      }
+      for (const el of phoneWords) {
+        gsap.set(el, { opacity: Number(el.dataset.phoneWord) === 1 ? 1 : 0 });
+      }
+      for (const el of phoneStages) {
+        gsap.set(el, { opacity: Number(el.dataset.phoneStage) === 1 ? 1 : 0 });
+      }
+
+      const switchStageUI = (next: 1 | 2 | 3, instant: boolean) => {
+        currentStage = next;
+        setActiveBtn(next);
+
+        const d = instant ? 0 : 0.25;
+        const wordEase = 'power2.out';
+        const fadeEase = 'power1.inOut';
+
+        gsap.to(wordUn, { yPercent: next === 1 ? 0 : -110, duration: d, ease: wordEase, overwrite: true });
+        gsap.to(wordBe, { yPercent: next === 1 ? 110 : 0, duration: d, ease: wordEase, overwrite: true });
+        gsap.to(wordSeen, { yPercent: next === 3 ? -110 : 0, duration: d, ease: wordEase, overwrite: true });
+        gsap.to(wordLoved, { yPercent: next === 3 ? 0 : 110, duration: d, ease: wordEase, overwrite: true });
+
+        for (const el of phoneWords) {
+          gsap.to(el, {
+            opacity: Number(el.dataset.phoneWord) === next ? 1 : 0,
+            duration: d,
+            ease: fadeEase,
+            overwrite: true,
+          });
+        }
+        for (const el of phoneStages) {
+          gsap.to(el, {
+            opacity: Number(el.dataset.phoneStage) === next ? 1 : 0,
+            duration: d,
+            ease: fadeEase,
+            overwrite: true,
+          });
+        }
+
+        gsap.to(text1, { opacity: next === 1 ? 1 : 0, duration: d, ease: fadeEase, overwrite: true });
+        gsap.to(text2, { opacity: next === 2 ? 1 : 0, duration: d, ease: fadeEase, overwrite: true });
+        gsap.to(text3, { opacity: next === 3 ? 1 : 0, duration: d, ease: fadeEase, overwrite: true });
+
+        for (const el of cueLabels) {
+          gsap.to(el, {
+            autoAlpha: Number(el.dataset.cueStage) === next ? 1 : 0,
+            duration: d,
+            ease: fadeEase,
+            overwrite: true,
+          });
+        }
+      };
+
+      const scrollCarveTl = gsap.timeline({
+        paused: true,
+        onUpdate: () => {
+          const p = scrollCarveTl.progress();
+          const next: 1 | 2 | 3 = p < 0.3 ? 1 : p < 0.65 ? 2 : 3;
+          if (next !== currentStage) {
+            switchStageUI(next, !initialized);
+          }
+        },
+      });
+
+      scrollCarveTl
+        .fromTo(fill1, { scaleX: 0 }, { scaleX: 1, duration: 30, ease: 'none' }, 0)
+        .fromTo(fill2, { scaleX: 0 }, { scaleX: 1, duration: 35, ease: 'none' }, 30)
+        .fromTo(fill3, { scaleX: 0 }, { scaleX: 1, duration: 35, ease: 'none' }, 65)
+        .fromTo(
+          roughImg,
+          { clipPath: 'inset(0% 0% 0% 0%)' },
+          { clipPath: 'inset(100% 0% 0% 0%)', duration: 20, ease: 'none' },
+          20,
+        )
+        .fromTo(
+          halfImg,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 20, ease: 'none' },
+          20,
+        )
+        .to(
+          halfImg,
+          { clipPath: 'inset(100% 0% 0% 0%)', duration: 20, ease: 'none', immediateRender: false },
+          55,
+        )
+        .fromTo(
+          finImg,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 20, ease: 'none' },
+          55,
+        )
+        .fromTo(laurelImg, { opacity: 0, y: -32 }, { opacity: 1, y: 0, duration: 10, ease: 'power1.out' }, 75)
+        .to({}, { duration: 15 }, 85);
+
+      ScrollTrigger.create({
+        trigger: heroPin ?? hero,
+        start: () => 0,
+        end: () => getCarveEndPx(),
+        animation: scrollCarveTl,
+        scrub: 0.3,
+        invalidateOnRefresh: true,
+      });
+
+      requestAnimationFrame(() => {
+        initialized = true;
+      });
+
+      const holdTargets: Record<1 | 2 | 3, number> = {
+        1: 0.1,
+        2: 0.475,
+        3: 0.925,
+      };
+
+      const scrollToStage = (stage: 1 | 2 | 3) => {
+        scrollToY(Math.round(holdTargets[stage] * getCarveEndPx()));
+      };
+
+      for (const btn of progBtns) {
+        btn.addEventListener('click', () => {
+          scrollToStage(Number(btn.dataset.stageBtn) as 1 | 2 | 3);
+        });
+      }
+
+      if (scrollCue) {
+        scrollCue.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (currentStage === 1) {
+            scrollToStage(2);
+          } else if (currentStage === 2) {
+            scrollToStage(3);
+          } else {
+            const target = document.getElementById('what-buyers-find');
+            if (target) scrollToTarget(target);
+          }
+        });
+      }
+
+      // Desktop & tablet slide-over parallax as Section 2 moves up after Stage 3 hold finishes
+      const mm = gsap.matchMedia();
+      mm.add('(min-width: 768px)', () => {
+        if (!leakEl) return;
+
+        const slideTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: leakEl,
+            start: 'top bottom',
+            end: () => `top ${headerHeight()}px`,
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        slideTl
+          .to(scrollStatue, { y: -48, scale: 0.94, ease: 'none' }, 0)
+          .to(scrollLeft, { x: -64, ease: 'none' }, 0)
+          .to(scrollRight, { x: 64, ease: 'none' }, 0);
+      });
+
+      afterIntro(() => {
+        if (window.scrollY < 10) runArrowBounce();
+        else scheduleArrowBounce(5);
+      });
+
+      const ro = new ResizeObserver(() => ScrollTrigger.refresh());
+      ro.observe(hero);
+    }
+  }
+</script>

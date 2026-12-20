@@ -1,0 +1,14 @@
+/*
+  Colour themes. Each sets --bg, --fg and --line.
+  .surface paints them. The header only takes --fg and --line, so it stays transparent.
+*/
+[data-theme='cobalt'] { --bg: var(--c2); --fg: var(--paper); --line: var(--paper); }
+[data-theme='paper']  { --bg: var(--paper); --fg: var(--ink); --line: var(--ink); }
+[data-theme='yellow'] { --bg: var(--c10); --fg: var(--ink); --line: var(--ink); }
+[data-theme='green']  { --bg: var(--c5); --fg: var(--paper); --line: var(--paper); }
+[data-theme='blue']   { --bg: var(--c1); --fg: var(--ink); --line: var(--ink); }
+
+.surface {
+  background-color: var(--bg);
+  color: var(--fg);
+}

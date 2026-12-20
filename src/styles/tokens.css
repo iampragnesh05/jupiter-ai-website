@@ -1,0 +1,58 @@
+/* Jupiter AI design tokens. Change values here only. */
+:root {
+  /* Colour */
+  --ink: #201e1f;
+  --paper: #f4efe8;
+  --c2: #3d1235; /* deep plum */
+  --c2-tint: #6b2c5f; /* giant word tint on --c2 */
+  --accent: #fc4109; /* never small text on --paper */
+  --c10: #f8d867; /* yellow */
+  --c5: #1c3d24; /* deep green */
+  --c1: #5d9dc5; /* blue */
+  --bottle: #26512f;
+  --c8: #69b488; /* never small text on --paper */
+  --tomato: #e83729; /* leaks and errors only, always with a label */
+  --pink: #ffabc8;
+  --purple: #e7bfff;
+  --lilac: #cb9cf8;
+  --ocker: #a67325;
+
+  /* Type families */
+  --f-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --f-body: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --f-serif: 'Instrument Serif', Georgia, serif;
+  --f-mono: 'Cutive Mono', ui-monospace, monospace;
+
+  /* Type sizes */
+  --fs-word: clamp(48px, 7vw, 140px);
+  --fs-say: clamp(36px, 5vw, 100px);
+  --fs-head: clamp(30px, 4.6vw, 92px);
+  --fs-cap: clamp(22px, 2.6vw, 50px);
+  --fs-note: clamp(16px, 1.6vw, 30px);
+  --fs-mono: clamp(15px, 1.45vw, 23px);
+
+  /* Layout */
+  --pad: clamp(16px, 2.4vw, 40px); /* outer margin = the shared left line */
+  --top: max(15vh, 112px); /* top padding of every chapter */
+  --gutter: clamp(12px, 1.6vw, 24px); /* column gap */
+  --cols: 4;
+
+  /* Vertical rhythm (use these, never one-off margins) */
+  --gap-s: clamp(12px, 1.2vw, 20px);
+  --gap-m: clamp(24px, 2.6vw, 48px);
+  --gap-l: clamp(48px, 6vw, 112px);
+
+  /* Shape */
+  --radius: 2px; /* allowed range 0 to 4px */
+  --tap: 44px; /* minimum tap target */
+
+  /* Motion, mirrored from src/scripts/motion.ts */
+  --dur-fast: 0.3s;
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1); /* = gsap power3.out */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cols: 12;
+  }
+}

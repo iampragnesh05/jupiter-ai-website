@@ -1,0 +1,94 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/grid.css';
+import '../styles/themes.css';
+import '../styles/buttons.css';
+import '../styles/brandbar.css';
+import GridOverlay from '../components/GridOverlay.astro';
+import Header from '../components/Header.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#3d1235" />
+    <link rel="icon" type="image/svg+xml" href="/logo/svg/favicon.svg" />
+    <link rel="apple-touch-icon" href="/logo/png/apple-touch-icon.png" />
+    <slot name="head" />
+    <script is:inline>
+      /* Decides before first paint whether the intro shows, so the page never flashes.
+         Plays on opening or refreshing the homepage; never when coming back from another page on the site,
+         back/forward, #section, gclid or fbclid; ?preloader=1 always shows it.
+         Needs WebGL. If the intro script has not started within 6s, the page is shown. */
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var q = location.search;
+          var path = location.pathname;
+          var isHome = path === '/' || path === '/index.html';
+          if (!isHome) return;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var force = /[?&]preloader=1(&|$)/.test(q);
+          if (!force && (location.hash.length > 1 || /[?&](gclid|fbclid)=/.test(q))) return;
+
+          var navType = 'navigate';
+          try {
+            var entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+            if (entries && entries.length && entries[0].type) navType = entries[0].type;
+          } catch (e) {}
+          if (navType === 'back_forward') return;
+
+          var fromOtherPage = false;
+          try {
+            if (document.referrer) {
+              var ref = new URL(document.referrer);
+              if (ref.origin === location.origin && ref.pathname !== '/' && ref.pathname !== '/index.html') {
+                fromOtherPage = true;
+              }
+            }
+          } catch (e) {}
+          try {
+            var prevPath = sessionStorage.getItem('jupiter:last-path');
+            if (prevPath && prevPath !== '/' && prevPath !== '/index.html' && navType !== 'reload') {
+              fromOtherPage = true;
+            }
+          } catch (e) {}
+          if (!force && fromOtherPage) return;
+
+          var c = document.createElement('canvas');
+          var gl = c.getContext('webgl');
+          if (!gl) return;
+          var lose = gl.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+          d.classList.add('intro');
+          setTimeout(function () {
+            if (!d.classList.contains('intro-ready')) d.classList.remove('intro');
+          }, 6000);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-inert-when-menu>Skip to content</a>
+    <Header />
+    <slot />
+    {import.meta.env.DEV && <GridOverlay />}
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
