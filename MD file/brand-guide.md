@@ -86,7 +86,7 @@ Use these as full-width backgrounds to mark a change in the story.
 | `--c10` yellow | `--ink` | 1px `--ink` |
 | `--c1` light blue | `--ink` | 1px `--ink` |
 
-- Never use `--accent` for small text.
+- `--accent` may be used for one or two italic serif words on `--paper` at 28px or larger. Never for small text.
 - Never place `--c2` and `--c5` sections next to each other. They are too close in darkness.
 - `--tomato` looks close to `--accent`, so always pair it with an icon or a text label.
 

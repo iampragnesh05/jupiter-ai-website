@@ -1,5 +1,10 @@
 ---
 import { contact } from '../data/site';
+import { getRecognitionFor } from '../data/recognition';
+
+const recItems = getRecognitionFor('footer');
+const supportItems = recItems.filter((item) => item.type === 'support');
+const pressItems = recItems.filter((item) => item.type === 'press');
 ---
 
 <footer class="site-footer surface" data-theme="green" data-surface data-inert-when-menu>
@@ -19,7 +24,39 @@ import { contact } from '../data/site';
           </li>
         </ul>
       </address>
-      <p>Supported by Google for Startups and iStart Rajasthan</p>
+      {(supportItems.length > 0 || pressItems.length > 0) && (
+        <div class="site-footer__recognition">
+          {supportItems.length > 0 && (
+            <p class="site-footer__rec-line">
+              <span class="site-footer__rec-prefix">Supported by</span>{' '}
+              <span class="site-footer__rec-names">
+                {supportItems.map((item, idx) => (
+                  <>
+                    {idx > 0 && <span aria-hidden="true"> · </span>}
+                    {item.href ? (
+                      <a href={item.href}>{item.name}</a>
+                    ) : (
+                      <span>{item.name}</span>
+                    )}
+                  </>
+                ))}
+              </span>
+            </p>
+          )}
+          {pressItems.map((item) => (
+            <p class="site-footer__rec-line">
+              {item.detail && <span class="site-footer__rec-prefix">{item.detail}</span>}{' '}
+              <span class="site-footer__rec-names">
+                {item.href ? (
+                  <a href={item.href}>{item.name}</a>
+                ) : (
+                  <span>{item.name}</span>
+                )}
+              </span>
+            </p>
+          ))}
+        </div>
+      )}
       <p class="mono">© 2026 Jupiter AI</p>
     </div>
 
@@ -71,6 +108,31 @@ import { contact } from '../data/site';
     display: inline-flex;
     align-items: center;
     min-height: var(--tap);
+    text-underline-offset: 0.2em;
+  }
+
+  .site-footer__recognition {
+    display: grid;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .site-footer__rec-line {
+    margin: 0;
+  }
+
+  .site-footer__rec-prefix {
+    font-family: var(--f-mono);
+    font-size: 14px;
+  }
+
+  .site-footer__rec-names {
+    font-family: var(--f-body);
+    font-weight: 500;
+  }
+
+  .site-footer__rec-names a {
     text-underline-offset: 0.2em;
   }
 

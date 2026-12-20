@@ -1,5 +1,6 @@
 export type RecognitionType = 'support' | 'press' | 'jury';
-export type RecognitionPlacement = 'first-screen' | 'about' | 'both';
+export type RecognitionPlace = 'first-screen' | 'proof' | 'footer' | 'about';
+export type RecognitionPlacement = RecognitionPlace | 'both' | RecognitionPlace[];
 
 export interface RecognitionEntry {
   id: string;
@@ -18,14 +19,14 @@ export const recognitionEntries: RecognitionEntry[] = [
     id: 'google-for-startups',
     type: 'support',
     name: 'Google for Startups',
-    showIn: 'first-screen',
+    showIn: ['proof', 'footer'],
     visible: true,
   },
   {
     id: 'istart-rajasthan',
     type: 'support',
     name: 'iStart Rajasthan',
-    showIn: 'first-screen',
+    showIn: ['proof', 'footer'],
     visible: true,
   },
   {
@@ -33,7 +34,7 @@ export const recognitionEntries: RecognitionEntry[] = [
     type: 'press',
     name: 'Rajasthan Patrika',
     detail: 'Featured twice in',
-    showIn: 'first-screen',
+    showIn: ['proof', 'footer'],
     visible: true,
   },
   {
@@ -46,8 +47,11 @@ export const recognitionEntries: RecognitionEntry[] = [
   },
 ];
 
-export function getRecognitionFor(placement: 'first-screen' | 'about'): RecognitionEntry[] {
-  return recognitionEntries.filter(
-    (entry) => entry.visible !== false && (entry.showIn === placement || entry.showIn === 'both'),
-  );
+export function getRecognitionFor(placement: RecognitionPlace): RecognitionEntry[] {
+  return recognitionEntries.filter((entry) => {
+    if (entry.visible === false) return false;
+    if (Array.isArray(entry.showIn)) return entry.showIn.includes(placement);
+    if (entry.showIn === 'both') return placement === 'first-screen' || placement === 'about';
+    return entry.showIn === placement;
+  });
 }

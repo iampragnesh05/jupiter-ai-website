@@ -7,11 +7,6 @@
  *   (~0.5svh per stage across 1.5svh runway), followed by --paper recognition strip.
  */
 import SquareStop from '../components/SquareStop.astro';
-import { getRecognitionFor } from '../data/recognition';
-
-const recItems = getRecognitionFor('first-screen');
-const supportItems = recItems.filter((item) => item.type === 'support');
-const pressItems = recItems.filter((item) => item.type === 'press');
 ---
 
 <section
@@ -56,7 +51,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
 
         <!-- Copy + fixed buttons (eyebrow, h1 and buttons never change or move) -->
         <div class="hero__info">
-          <p class="hero__eyebrow">For new food, beauty, fashion, jewellery and home brands</p>
+          <p class="hero__eyebrow">For new brands with a good product</p>
 
           <h1 id="hero-heading" class="hero__h1" data-hero-h1>
             We design your packs, store and{' '}
@@ -245,82 +240,17 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     </div>
   </div>
 
-  <!-- Recognition strip: after the plum screen on phones, docked in sticky stage on >=768px -->
+  <!-- Bottom strip right statement: phones on --paper below banner; tablet (<1200) under buttons; desktop (>=1200) centered on right of floor strip -->
   <div class="hero__rec-layer">
     <div class="hero__recognition">
-      {
-        supportItems.length > 0 && (
-          <p class="hero__rec-line">
-            <span class="hero__rec-prefix">Supported by</span>{' '}
-            <span class="hero__rec-names">
-              {supportItems.map((item, idx) => (
-                <>
-                  {idx > 0 && <span class="hero__rec-dot" aria-hidden="true"> · </span>}
-                  {item.logo ? (
-                    item.href ? (
-                      <a href={item.href} class="hero__rec-link">
-                        <img
-                          class="hero__rec-logo"
-                          src={item.logo}
-                          alt={item.logoAlt ?? item.name}
-                          height="24"
-                        />
-                      </a>
-                    ) : (
-                      <img
-                        class="hero__rec-logo"
-                        src={item.logo}
-                        alt={item.logoAlt ?? item.name}
-                        height="24"
-                      />
-                    )
-                  ) : item.href ? (
-                    <a href={item.href} class="hero__rec-link">
-                      {item.name}
-                    </a>
-                  ) : (
-                    <span>{item.name}</span>
-                  )}
-                </>
-              ))}
-            </span>
-          </p>
-        )
-      }
-      {
-        pressItems.map((item) => (
-          <p class="hero__rec-line">
-            {item.detail && <span class="hero__rec-prefix">{item.detail}</span>}{' '}
-            <span class="hero__rec-names">
-              {item.logo ? (
-                item.href ? (
-                  <a href={item.href} class="hero__rec-link">
-                    <img
-                      class="hero__rec-logo"
-                      src={item.logo}
-                      alt={item.logoAlt ?? item.name}
-                      height="24"
-                    />
-                  </a>
-                ) : (
-                  <img
-                    class="hero__rec-logo"
-                    src={item.logo}
-                    alt={item.logoAlt ?? item.name}
-                    height="24"
-                  />
-                )
-              ) : item.href ? (
-                <a href={item.href} class="hero__rec-link">
-                  {item.name}
-                </a>
-              ) : (
-                <span>{item.name}</span>
-              )}
-            </span>
-          </p>
-        ))
-      }
+      <p class="hero__strip-line">
+        <span class="hero__strip-seg hero__strip-seg--1">
+          Be recommended by <em class="hero__strip-accent">AI.</em>
+        </span>
+        <span class="hero__strip-seg hero__strip-seg--2">
+          Remembered by <em class="hero__strip-accent">people.</em>
+        </span>
+      </p>
     </div>
   </div>
 </section>
@@ -542,7 +472,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     display: contents;
   }
 
-  /* 5. Small line above headline (may wrap to 2 lines) */
+  /* 5. Small line above headline (one line on every screen) */
   .hero__eyebrow {
     grid-column: 1 / -1;
     grid-row: 5;
@@ -550,6 +480,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     font-family: var(--f-mono);
     font-size: 13.5px;
     line-height: 1.24;
+    white-space: nowrap;
     color: color-mix(in srgb, var(--paper) 84%, transparent);
     max-width: 46ch;
   }
@@ -732,7 +663,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     outline-color: var(--ink);
   }
 
-  /* Recognition strip sits below the fixed plum block on a --paper strip */
+  /* Bottom strip sits below the fixed plum block on a --paper strip on phones */
   .hero__rec-layer {
     position: relative;
     z-index: 2;
@@ -742,39 +673,33 @@ const pressItems = recItems.filter((item) => item.type === 'press');
   }
 
   .hero__recognition {
-    padding: 14px var(--pad) 18px;
-    display: grid;
-    gap: 4px;
+    padding: 18px var(--pad);
   }
 
-  .hero__rec-line {
+  .hero__strip-line {
     margin: 0;
-    font-size: 15px;
-    line-height: 1.35;
-    color: inherit;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-align: left;
   }
 
-  .hero__rec-prefix {
-    font-family: var(--f-mono);
-    font-size: 15px;
+  .hero__strip-seg {
+    display: block;
+    white-space: nowrap;
   }
 
-  .hero__rec-names {
-    font-family: var(--f-body);
-    font-weight: 500;
-    font-size: 15px;
-  }
-
-  .hero__rec-logo {
-    display: inline-block;
-    height: 24px;
-    width: auto;
-    vertical-align: middle;
-  }
-
-  .hero__rec-link {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .hero__strip-accent {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 29px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--accent);
   }
 
   /* ================= TABLET & DESKTOP (>= 768px): SCROLL-ONLY DESIGN ================= */
@@ -1116,21 +1041,31 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       outline-color: var(--paper);
     }
 
-    /* 768-1199px: recognition sits under buttons on plum wall, aligned left */
+    /* 768-1199px: bottom-strip line sits under buttons on plum wall, aligned left */
     .hero__recognition {
       position: absolute;
-      top: calc(clamp(28px, 26svh, 270px) + var(--giant-fs) * 0.86 + 332px);
+      top: auto;
+      bottom: 20.5%;
       left: var(--right-x);
       right: var(--pad);
       padding: 0;
       pointer-events: auto;
     }
+
+    .hero__strip-line {
+      font-size: 24px;
+      color: var(--paper);
+    }
+
+    .hero__strip-accent {
+      font-size: 29px;
+    }
   }
 
   @media (min-width: 1024px) {
     .hero {
-      --statue-x: 28%;
-      --right-x: 42%;
+      --statue-x: 27%;
+      --right-x: 40.5%;
       --statue-h: min(calc(var(--stage-h) * 0.90), 50vw);
       --giant-fs: clamp(54px, min(8.2vw, 18.5svh), 172px);
     }
@@ -1164,21 +1099,36 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       outline-color: var(--ink);
     }
 
+    .hero__progress {
+      right: auto;
+      width: clamp(320px, 26vw, 390px);
+    }
+
     .hero__cue-wrap {
-      top: calc(82% + 48px);
+      top: calc(82% + 38px);
     }
 
     .hero__recognition {
-      top: calc(82% + 48px);
-      bottom: auto;
+      top: 82%;
+      bottom: 0;
       left: auto;
       right: var(--pad);
-      text-align: right;
-      gap: 2px;
+      display: flex;
+      align-items: center;
+      text-align: left;
+    }
+
+    .hero__strip-line {
+      color: var(--ink);
+      font-size: 24px;
+    }
+
+    .hero__strip-accent {
+      font-size: 29px;
     }
   }
 
-  /* >= 1400px: full scroll cue text */
+  /* >= 1400px: full scroll cue text; 28px/34px bottom-strip statement */
   @media (min-width: 1400px) {
     .hero__cue-long {
       display: inline;
@@ -1189,7 +1139,16 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     }
 
     .hero__cue {
-      font-size: clamp(14.5px, 1.05vw, 16px);
+      font-size: clamp(14px, 0.98vw, 16px);
+      gap: 6px;
+    }
+
+    .hero__strip-line {
+      font-size: 28px;
+    }
+
+    .hero__strip-accent {
+      font-size: 34px;
     }
   }
 
@@ -1705,7 +1664,19 @@ const pressItems = recItems.filter((item) => item.type === 'press');
           .to(scrollRight, { x: 64, ease: 'none' }, 0);
       });
 
+      const stripSeg1 = hero.querySelector<HTMLElement>('.hero__strip-seg--1');
+      const stripSeg2 = hero.querySelector<HTMLElement>('.hero__strip-seg--2');
+      if (stripSeg1 && stripSeg2) {
+        gsap.set([stripSeg1, stripSeg2], { opacity: 0 });
+      }
+
       afterIntro(() => {
+        if (stripSeg1 && stripSeg2) {
+          gsap
+            .timeline()
+            .to(stripSeg1, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)
+            .to(stripSeg2, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0.3);
+        }
         if (window.scrollY < 10) runArrowBounce();
         else scheduleArrowBounce(5);
       });
