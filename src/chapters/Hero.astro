@@ -1,12 +1,10 @@
 ---
 /**
- * Hero section (01 / 07: Be known).
+ * Hero section.
  * - Tablet & Desktop (>= 768px): scroll-only sticky runway (1.6svh extra scroll,
  *   scrub: 0.3 with Lenis, slide-over parallax into Section 2).
- * - Phones (< 768px): fits in 100svh minus header on --c2 plum matching mobile
- *   mockup (single-line giant word, straight chest crop onto 4px bar, mono stage
- *   name, h1 + square stop, 17px 2-line text, 52px full button, bottom row,
- *   --paper recognition strip after), autoplaying right after the intro.
+ * - Phones (< 768px): scroll-only sticky stage fitting inside 100svh - header
+ *   (~0.5svh per stage across 1.5svh runway), followed by --paper recognition strip.
  */
 import SquareStop from '../components/SquareStop.astro';
 import { getRecognitionFor } from '../data/recognition';
@@ -29,13 +27,13 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       <div class="hero__viewport">
         <div class="hero__wall" aria-hidden="true"></div>
 
-        <!-- Giant words: desktop left/right of head; phone centered single line at top -->
+        <!-- Giant words: desktop left/right of head; phone centered single line above head & laurel -->
         <div class="hero__words" aria-hidden="true">
           <div class="hero__word-enter hero__word-enter--left">
             <div class="hero__word-scroll" data-scroll-left>
               <div class="hero__word-slot hero__word-slot--left">
                 <span class="hero__word" data-word="un">UN</span>
-                <span class="hero__word" data-word="be">BE</span>
+                <span class="hero__word" data-word="be">GET</span>
               </div>
             </div>
           </div>
@@ -43,46 +41,48 @@ const pressItems = recItems.filter((item) => item.type === 'press');
           <div class="hero__word-enter hero__word-enter--right">
             <div class="hero__word-scroll" data-scroll-right>
               <div class="hero__word-slot hero__word-slot--right">
-                <span class="hero__word" data-word="seen">SEEN</span>
-                <span class="hero__word" data-word="loved">LOVED</span>
+                <span class="hero__word" data-word="seen">KNOWN</span>
+                <span class="hero__word" data-word="loved">TRUSTED</span>
               </div>
             </div>
           </div>
         </div>
 
         <div class="hero__phone-words" aria-hidden="true">
-          <span class="hero__phone-word hero__phone-word--1" data-phone-word="1">UNSEEN</span>
-          <span class="hero__phone-word hero__phone-word--2" data-phone-word="2">BE SEEN</span>
-          <span class="hero__phone-word hero__phone-word--3" data-phone-word="3">BE LOVED</span>
+          <span class="hero__phone-word hero__phone-word--1" data-phone-word="1">UNKNOWN</span>
+          <span class="hero__phone-word hero__phone-word--2" data-phone-word="2">KNOWN</span>
+          <span class="hero__phone-word hero__phone-word--3" data-phone-word="3">TRUSTED</span>
         </div>
 
-        <!-- Copy + fixed buttons (h1 and main button never change or move) -->
+        <!-- Copy + fixed buttons (eyebrow, h1 and buttons never change or move) -->
         <div class="hero__info">
+          <p class="hero__eyebrow">For new food, beauty, fashion, jewellery and home brands</p>
+
           <h1 id="hero-heading" class="hero__h1" data-hero-h1>
-            Become the brand you want to be{' '}
+            We design your packs, store and{' '}
             <span class="hero__no-break">
-              <SquareStop><em class="serif">known as</em></SquareStop>
+              <SquareStop><em class="serif">Instagram</em></SquareStop>
             </span>
           </h1>
 
           <div class="hero__text-stack">
             <p class="hero__desc hero__stage-text hero__stage-text--1" data-stage-text="1">
-              You have a good product. We build how people see it<span
-                class="hero__desc-desktop-only"
-                >: your story, your store, and everything a buyer finds when they look you up</span
-              >.
+              People look you up, but find very little.
             </p>
             <p class="hero__desc hero__stage-text hero__stage-text--2" data-stage-text="2">
-              Your story, look and store, all saying the same thing.
+              People see the same brand on Instagram, Google and your store.
             </p>
-            <p class="hero__desc hero__stage-text hero__stage-text--3" data-stage-text="3">
-              150+ brands served · 3× average revenue boost · 98% client satisfaction
-            </p>
+            <div class="hero__desc hero__stage-text hero__stage-text--3" data-stage-text="3">
+              <p class="hero__desc-line">Now they feel safe to buy.</p>
+              <p class="hero__desc-stats">
+                150+ brands served · 3× average revenue boost · 98% client satisfaction
+              </p>
+            </div>
           </div>
 
           <div class="hero__actions">
             <a class="hero__btn hero__btn--main" href="#">
-              <span>Book a free perception call</span>
+              <span>Book a free call</span>
             </a>
             <a class="hero__btn hero__btn--second" href="#" data-work-link>
               <span>See our work</span>
@@ -96,14 +96,14 @@ const pressItems = recItems.filter((item) => item.type === 'press');
           <a class="hero__cue" href="#what-buyers-find" data-scroll-cue>
             <span class="hero__cue-labels">
               <span class="hero__cue-label hero__cue-label--1" data-cue-stage="1">
-                Scroll to reveal
+                Scroll down
               </span>
               <span class="hero__cue-label hero__cue-label--2" data-cue-stage="2">
                 Keep scrolling
               </span>
               <span class="hero__cue-label hero__cue-label--3" data-cue-stage="3">
-                <span class="hero__cue-long">What do buyers see when they search you?</span>
-                <span class="hero__cue-short">See what buyers find</span>
+                <span class="hero__cue-long">What do people see when they search your brand?</span>
+                <span class="hero__cue-short">See what people find</span>
               </span>
             </span>
             <svg
@@ -189,46 +189,42 @@ const pressItems = recItems.filter((item) => item.type === 'press');
 
         <!-- Floor / Progress bar -->
         <div class="hero__floor">
-          <div class="hero__floor-left">
-            <p class="hero__floor-label">01 / 07: Be known</p>
-          </div>
-
           <div class="hero__progress" role="group" aria-label="Carving stage">
             <button
               type="button"
               class="hero__prog-btn"
               data-stage-btn="1"
               aria-pressed="true"
-              aria-label="Stage 1: Unseen"
+              aria-label="Stage 1: Unknown"
             >
               <span class="hero__prog-track" aria-hidden="true">
                 <span class="hero__prog-fill" data-prog-fill="1"></span>
               </span>
-              <span class="hero__prog-label">Unseen</span>
+              <span class="hero__prog-label">Unknown</span>
             </button>
             <button
               type="button"
               class="hero__prog-btn"
               data-stage-btn="2"
               aria-pressed="false"
-              aria-label="Stage 2: Be seen"
+              aria-label="Stage 2: Known"
             >
               <span class="hero__prog-track" aria-hidden="true">
                 <span class="hero__prog-fill" data-prog-fill="2"></span>
               </span>
-              <span class="hero__prog-label">Be seen</span>
+              <span class="hero__prog-label">Known</span>
             </button>
             <button
               type="button"
               class="hero__prog-btn"
               data-stage-btn="3"
               aria-pressed="false"
-              aria-label="Stage 3: Be loved"
+              aria-label="Stage 3: Trusted"
             >
               <span class="hero__prog-track" aria-hidden="true">
                 <span class="hero__prog-fill" data-prog-fill="3"></span>
               </span>
-              <span class="hero__prog-label">Be loved</span>
+              <span class="hero__prog-label">Trusted</span>
             </button>
           </div>
         </div>
@@ -236,13 +232,13 @@ const pressItems = recItems.filter((item) => item.type === 'press');
         <!-- Step 4 on phones only: current stage name directly below progress bar -->
         <div class="hero__phone-stage" aria-hidden="true">
           <span class="hero__phone-stage-label hero__phone-stage-label--1" data-phone-stage="1"
-            >Unseen</span
+            >Unknown</span
           >
           <span class="hero__phone-stage-label hero__phone-stage-label--2" data-phone-stage="2"
-            >Be seen</span
+            >Known</span
           >
           <span class="hero__phone-stage-label hero__phone-stage-label--3" data-phone-stage="3"
-            >Be loved</span
+            >Trusted</span
           >
         </div>
       </div>
@@ -333,8 +329,8 @@ const pressItems = recItems.filter((item) => item.type === 'press');
   /* ================= PHONES (< 768px): Match mobile-banner-mockup.png, scroll-only ================= */
   .hero {
     --stage-h: calc(100svh - 80px);
-    --runway-h: 130svh;
-    --giant-fs: clamp(58px, 19.6vw, 92px);
+    --runway-h: 150svh;
+    --giant-fs: clamp(44px, 15.8vw, 88px);
     position: relative;
     z-index: 1;
     background-color: var(--c2);
@@ -360,7 +356,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     padding: 6px var(--pad) 8px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto minmax(105px, 1fr) auto auto auto auto auto auto;
+    grid-template-rows: auto minmax(90px, 1fr) auto auto auto auto auto auto auto;
     align-content: stretch;
     overflow: clip;
     background-color: var(--c2);
@@ -368,13 +364,11 @@ const pressItems = recItems.filter((item) => item.type === 'press');
 
   .hero__wall,
   .hero__words,
-  .hero__desc-desktop-only,
-  .hero__floor-left,
   .hero__prog-label {
     display: none;
   }
 
-  /* 1. Single-line centered giant word at top */
+  /* 1. Single-line centered giant word fully above his head and laurel */
   .hero__phone-words {
     grid-column: 1 / -1;
     grid-row: 1;
@@ -406,14 +400,14 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     opacity: 0;
   }
 
-  /* 2. Centered statue cropped by a straight horizontal line at upper chest */
+  /* 2. Centered statue cropped straight at upper chest; 20px top gap keeps head & laurel below word */
   .hero__statue-pos {
     grid-column: 1 / -1;
     grid-row: 2;
     position: relative;
     z-index: 2;
     min-height: 0;
-    margin-top: 6px;
+    margin-top: 20px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -548,15 +542,27 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     display: contents;
   }
 
-  /* 5. h1 (~33px), "known as." always together on one line */
-  .hero__h1 {
+  /* 5. Small line above headline (may wrap to 2 lines) */
+  .hero__eyebrow {
     grid-column: 1 / -1;
     grid-row: 5;
-    margin: 4px 0 6px;
+    margin: 4px 0 2px;
+    font-family: var(--f-mono);
+    font-size: 13.5px;
+    line-height: 1.24;
+    color: color-mix(in srgb, var(--paper) 84%, transparent);
+    max-width: 46ch;
+  }
+
+  /* 6. h1, "Instagram." always together on one line */
+  .hero__h1 {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    margin: 0 0 6px;
     font-family: var(--f-display);
-    font-size: clamp(29px, 8.6vw, 35px);
+    font-size: clamp(25px, 7.2vw, 33px);
     font-weight: 800;
-    line-height: 1.02;
+    line-height: 1.03;
     letter-spacing: -0.025em;
     color: var(--paper);
   }
@@ -571,24 +577,34 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     color: var(--paper);
   }
 
-  /* 6. Small text, 17px, 2 lines reserved so nothing jumps */
+  /* 7. Small text: reserve height of tallest stage (stage 3) so nothing moves */
   .hero__text-stack {
     grid-column: 1 / -1;
-    grid-row: 6;
+    grid-row: 7;
     display: grid;
     width: 100%;
-    min-height: calc(17px * 1.28 * 2);
     margin-bottom: 10px;
   }
 
   .hero__desc {
     grid-area: 1 / 1;
     margin: 0;
-    max-width: 44ch;
+    max-width: 46ch;
     font-family: var(--f-body);
-    font-size: 17px;
-    line-height: 1.28;
+    font-size: clamp(15px, 4.1vw, 17px);
+    line-height: 1.26;
     color: var(--paper);
+  }
+
+  .hero__desc-line {
+    margin: 0;
+  }
+
+  .hero__desc-stats {
+    margin: 4px 0 0;
+    font-size: clamp(13.5px, 3.6vw, 15px);
+    line-height: 1.26;
+    color: color-mix(in srgb, var(--paper) 90%, transparent);
   }
 
   .hero__stage-text--2,
@@ -597,10 +613,10 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     pointer-events: none;
   }
 
-  /* 7. Main button, full width, 52px tall */
+  /* 8. Main button, full width, 52px tall */
   .hero__btn--main {
     grid-column: 1 / -1;
-    grid-row: 7;
+    grid-row: 8;
     width: 100%;
     min-height: 52px;
     padding: 0 18px;
@@ -628,10 +644,10 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     color: var(--paper);
   }
 
-  /* 8. One row: text link left ("See our work ->") + cue right ("See what buyers find ↓") */
+  /* 9. One row: text link left ("See our work ->") + cue right */
   .hero__btn--second {
     grid-column: 1;
-    grid-row: 8;
+    grid-row: 9;
     justify-self: start;
     align-self: center;
     display: inline-flex;
@@ -658,7 +674,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
 
   .hero__cue-wrap {
     grid-column: 2;
-    grid-row: 8;
+    grid-row: 9;
     justify-self: end;
     align-self: center;
   }
@@ -761,16 +777,16 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     text-underline-offset: 0.2em;
   }
 
-  /* ================= TABLET & DESKTOP (>= 768px): UNCHANGED SCROLL-ONLY DESIGN ================= */
+  /* ================= TABLET & DESKTOP (>= 768px): SCROLL-ONLY DESIGN ================= */
   @media (min-width: 768px) {
     .hero {
       --stage-h: max(560px, calc(100svh - 80px));
       --runway-h: 160svh;
       --statue-x: 32%;
-      --right-x: 51%;
+      --right-x: 50%;
       --statue-h: min(calc(var(--stage-h) * 0.68), 72vw);
       --statue-w: calc(var(--statue-h) * 1279 / 1600);
-      --giant-fs: clamp(56px, min(14vw, 22svh), 120px);
+      --giant-fs: clamp(46px, 7.6vw, 84px);
       display: grid;
       grid-template-columns: minmax(0, 1fr);
     }
@@ -781,15 +797,10 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     }
 
     .hero__words,
-    .hero__floor-left,
     .hero__prog-label,
     .hero__cue-label--1,
     .hero__cue-label--2 {
       display: block;
-    }
-
-    .hero__desc-desktop-only {
-      display: inline;
     }
 
     .hero__pin {
@@ -833,7 +844,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       left: auto;
       right: min(
         calc(100% - var(--pad) - 1.38 * var(--giant-fs)),
-        calc(100% - var(--statue-x) + 0.19 * var(--statue-w))
+        calc(100% - var(--statue-x) + 0.24 * var(--statue-w))
       );
     }
 
@@ -923,6 +934,16 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       white-space: normal;
     }
 
+    .hero__eyebrow {
+      grid-column: auto;
+      grid-row: auto;
+      margin: 0;
+      font-family: var(--f-mono);
+      font-size: clamp(13px, 1vw, 15px);
+      line-height: 1.3;
+      color: color-mix(in srgb, var(--paper) 84%, transparent);
+    }
+
     .hero__h1 {
       grid-column: auto;
       grid-row: auto;
@@ -942,6 +963,12 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     .hero__desc {
       font-size: clamp(15px, 1.25vw, 20px);
       line-height: 1.42;
+    }
+
+    .hero__desc-stats {
+      margin: 6px 0 0;
+      font-size: clamp(14px, 1.1vw, 17px);
+      line-height: 1.35;
     }
 
     .hero__actions {
@@ -995,7 +1022,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       text-decoration: none;
     }
 
-    /* Floor: 18% height, label left, progress bar on top edge of right column */
+    /* Floor: 18% height, progress bar on top edge of right column */
     .hero__floor {
       position: absolute;
       inset: 82% 0 0 0;
@@ -1010,21 +1037,6 @@ const pressItems = recItems.filter((item) => item.type === 'press');
 
     .hero__floor :focus-visible {
       outline-color: var(--ink);
-    }
-
-    .hero__floor-left {
-      position: absolute;
-      left: var(--pad);
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .hero__floor-label {
-      margin: 0;
-      font-family: var(--f-mono);
-      font-size: clamp(14px, 1.1vw, 16px);
-      line-height: 1.25;
-      color: var(--ink);
     }
 
     .hero__progress {
@@ -1117,10 +1129,10 @@ const pressItems = recItems.filter((item) => item.type === 'press');
 
   @media (min-width: 1024px) {
     .hero {
-      --statue-x: 30%;
-      --right-x: 44.5%;
-      --statue-h: min(calc(var(--stage-h) * 0.92), 52vw);
-      --giant-fs: clamp(64px, min(15.6vw, 25.5svh), 248px);
+      --statue-x: 28%;
+      --right-x: 42%;
+      --statue-h: min(calc(var(--stage-h) * 0.90), 50vw);
+      --giant-fs: clamp(54px, min(8.2vw, 18.5svh), 172px);
     }
 
     .hero__word-enter {
@@ -1175,12 +1187,16 @@ const pressItems = recItems.filter((item) => item.type === 'press');
     .hero__cue-short {
       display: none;
     }
+
+    .hero__cue {
+      font-size: clamp(14.5px, 1.05vw, 16px);
+    }
   }
 
   @media (min-width: 1600px) {
     .hero {
-      --statue-x: 31%;
-      --right-x: 46%;
+      --statue-x: 29%;
+      --right-x: 43%;
     }
   }
 
@@ -1505,6 +1521,7 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       // Unified scroll-only carving experience across phones (<768px) and tablet/desktop (>=768px)
       let currentStage: 1 | 2 | 3 = 1;
       let initialized = false;
+      let uiSwapTl: gsap.core.Timeline | null = null;
 
       setActiveBtn(1);
       gsap.set(roughImg, { clipPath: 'inset(0% 0% 0% 0%)', zIndex: 1, opacity: 1 });
@@ -1531,44 +1548,55 @@ const pressItems = recItems.filter((item) => item.type === 'press');
       const switchStageUI = (next: 1 | 2 | 3, instant: boolean) => {
         currentStage = next;
         setActiveBtn(next);
+        uiSwapTl?.kill();
 
-        const d = instant ? 0 : 0.25;
-        const wordEase = 'power2.out';
-        const fadeEase = 'power1.inOut';
+        const texts = [text1, text2, text3];
+        const nextText = next === 1 ? text1 : next === 2 ? text2 : text3;
+        const otherTexts = texts.filter((t) => Boolean(t && t !== nextText));
+        const activePhoneWord = phoneWords.find((el) => Number(el.dataset.phoneWord) === next);
+        const otherPhoneWords = phoneWords.filter((el) => el !== activePhoneWord);
+        const activePhoneStage = phoneStages.find((el) => Number(el.dataset.phoneStage) === next);
+        const otherPhoneStages = phoneStages.filter((el) => el !== activePhoneStage);
+        const activeCue = cueLabels.find((el) => Number(el.dataset.cueStage) === next);
+        const otherCues = cueLabels.filter((el) => el !== activeCue);
 
-        gsap.to(wordUn, { yPercent: next === 1 ? 0 : -110, duration: d, ease: wordEase, overwrite: true });
-        gsap.to(wordBe, { yPercent: next === 1 ? 110 : 0, duration: d, ease: wordEase, overwrite: true });
-        gsap.to(wordSeen, { yPercent: next === 3 ? -110 : 0, duration: d, ease: wordEase, overwrite: true });
-        gsap.to(wordLoved, { yPercent: next === 3 ? 0 : 110, duration: d, ease: wordEase, overwrite: true });
-
-        for (const el of phoneWords) {
-          gsap.to(el, {
-            opacity: Number(el.dataset.phoneWord) === next ? 1 : 0,
-            duration: d,
-            ease: fadeEase,
-            overwrite: true,
-          });
+        if (instant) {
+          gsap.set(wordUn, { yPercent: next === 1 ? 0 : -110 });
+          gsap.set(wordBe, { yPercent: next === 1 ? 110 : 0 });
+          gsap.set(wordSeen, { yPercent: next === 3 ? -110 : 0 });
+          gsap.set(wordLoved, { yPercent: next === 3 ? 0 : 110 });
+          gsap.set(otherTexts, { opacity: 0 });
+          gsap.set(nextText, { opacity: 1 });
+          gsap.set(otherPhoneWords, { opacity: 0 });
+          if (activePhoneWord) gsap.set(activePhoneWord, { opacity: 1 });
+          gsap.set(otherPhoneStages, { opacity: 0 });
+          if (activePhoneStage) gsap.set(activePhoneStage, { opacity: 1 });
+          gsap.set(otherCues, { autoAlpha: 0 });
+          if (activeCue) gsap.set(activeCue, { autoAlpha: 1 });
+          return;
         }
-        for (const el of phoneStages) {
-          gsap.to(el, {
-            opacity: Number(el.dataset.phoneStage) === next ? 1 : 0,
-            duration: d,
-            ease: fadeEase,
-            overwrite: true,
-          });
+
+        // Sequential out-then-in swap (0.25s total) so old and new text never overlap
+        uiSwapTl = gsap.timeline();
+        uiSwapTl
+          .to(wordUn, { yPercent: next === 1 ? 0 : -110, duration: 0.25, ease: 'power2.out' }, 0)
+          .to(wordBe, { yPercent: next === 1 ? 110 : 0, duration: 0.25, ease: 'power2.out' }, 0)
+          .to(wordSeen, { yPercent: next === 3 ? -110 : 0, duration: 0.25, ease: 'power2.out' }, 0)
+          .to(wordLoved, { yPercent: next === 3 ? 0 : 110, duration: 0.25, ease: 'power2.out' }, 0)
+          .to(otherTexts, { opacity: 0, duration: 0.11, ease: 'power1.out' }, 0)
+          .to(otherPhoneWords, { opacity: 0, duration: 0.11, ease: 'power1.out' }, 0)
+          .to(otherPhoneStages, { opacity: 0, duration: 0.11, ease: 'power1.out' }, 0)
+          .to(otherCues, { autoAlpha: 0, duration: 0.11, ease: 'power1.out' }, 0)
+          .to(nextText, { opacity: 1, duration: 0.14, ease: 'power1.in' }, 0.11);
+
+        if (activePhoneWord) {
+          uiSwapTl.to(activePhoneWord, { opacity: 1, duration: 0.14, ease: 'power1.in' }, 0.11);
         }
-
-        gsap.to(text1, { opacity: next === 1 ? 1 : 0, duration: d, ease: fadeEase, overwrite: true });
-        gsap.to(text2, { opacity: next === 2 ? 1 : 0, duration: d, ease: fadeEase, overwrite: true });
-        gsap.to(text3, { opacity: next === 3 ? 1 : 0, duration: d, ease: fadeEase, overwrite: true });
-
-        for (const el of cueLabels) {
-          gsap.to(el, {
-            autoAlpha: Number(el.dataset.cueStage) === next ? 1 : 0,
-            duration: d,
-            ease: fadeEase,
-            overwrite: true,
-          });
+        if (activePhoneStage) {
+          uiSwapTl.to(activePhoneStage, { opacity: 1, duration: 0.14, ease: 'power1.in' }, 0.11);
+        }
+        if (activeCue) {
+          uiSwapTl.to(activeCue, { autoAlpha: 1, duration: 0.14, ease: 'power1.in' }, 0.11);
         }
       };
 

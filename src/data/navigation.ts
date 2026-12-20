@@ -248,7 +248,7 @@ export const navigationConfig: {
       },
       bottomStrip: {
         text: 'Not sure where to start?',
-        linkLabel: 'Book a free perception call',
+        linkLabel: 'Book a free call',
         href: '#',
       },
     },
