@@ -1,11 +1,150 @@
 ---
-import Chapter from '../components/Chapter.astro';
-import Placeholder from '../components/Placeholder.astro';
-import { getChapter } from '../data/site';
+/**
+ * Section 5: Client logos grid on --c10 yellow (#proof).
+ * 18 client marks (4 columns on tablet/desktop, 2 on phones) with 1px --ink lines.
+ */
+import psylishImg from '../assets/client-logos/psylish.webp';
+import luxuryImg from '../assets/client-logos/luxury-handicrafts.webp';
+import gemblessingsImg from '../assets/client-logos/gemblessings.webp';
+import astraImg from '../assets/client-logos/astra-by-ayushi.webp';
+import notiqueImg from '../assets/client-logos/notique-studio.webp';
+import lakecityImg from '../assets/client-logos/lakecity-handicrafts.webp';
+import pankhImg from '../assets/client-logos/pankh-by-divine.webp';
+import agastyaImg from '../assets/client-logos/agastya.webp';
+import dbImg from '../assets/client-logos/decorators-best.webp';
+import nismaayaImg from '../assets/client-logos/nismaaya-decor.webp';
+import store18Img from '../assets/client-logos/18-store.webp';
+import bicImg from '../assets/client-logos/bic.webp';
+import theVedasImg from '../assets/client-logos/the-vedas.svg';
+import wholeLotImg from '../assets/client-logos/the-whole-lot.webp';
+import zeppicoImg from '../assets/client-logos/zeppico.webp';
+import curobagsImg from '../assets/client-logos/curobags.webp';
+import viyarrelsImg from '../assets/client-logos/viyarrels.webp';
+import mlcpasImg from '../assets/client-logos/mlcpas.webp';
 
-const chapter = getChapter('proof');
+interface LogoCell {
+  name: string;
+  img?: ImageMetadata;
+  /** Optical height in px (within 28..44px) so wide and stacked marks feel equal in weight. */
+  heightPx?: number;
+}
+
+const clients: LogoCell[] = [
+  { name: 'Psylish', img: psylishImg, heightPx: 30 },
+  { name: 'Luxury Handicrafts', img: luxuryImg, heightPx: 42 },
+  { name: 'Gemblessings', img: gemblessingsImg, heightPx: 44 },
+  { name: 'Astra By Ayushi', img: astraImg, heightPx: 40 },
+  { name: 'Notique Studio', img: notiqueImg, heightPx: 29 },
+  { name: 'LakeCity Handicrafts', img: lakecityImg, heightPx: 38 },
+  { name: 'Pankh by Divine', img: pankhImg, heightPx: 40 },
+  { name: 'Agastya', img: agastyaImg, heightPx: 44 },
+  { name: 'Decorators Best', img: dbImg, heightPx: 38 },
+  { name: 'Nismaaya Decor', img: nismaayaImg, heightPx: 34 },
+  { name: '18 Store', img: store18Img, heightPx: 34 },
+  { name: 'BIC', img: bicImg, heightPx: 44 },
+  { name: 'The Vedas', img: theVedasImg, heightPx: 44 },
+  { name: 'The Whole Lot', img: wholeLotImg, heightPx: 44 },
+  { name: 'Zeppico', img: zeppicoImg, heightPx: 36 },
+  { name: 'Curobags', img: curobagsImg, heightPx: 29 },
+  { name: 'Viyarrels', img: viyarrelsImg, heightPx: 34 },
+  { name: 'MLCPAS', img: mlcpasImg, heightPx: 40 },
+];
 ---
 
-<Chapter {...chapter}>
-  <Placeholder />
-</Chapter>
+<section
+  id="proof"
+  class="proof surface"
+  data-theme="yellow"
+  data-surface
+  aria-label="Brands we have worked with"
+  tabindex="-1"
+>
+  <div class="grid proof__inner">
+    <ul class="proof__logos" role="list">
+      {
+        clients.map((client) => (
+          <li class="proof__cell">
+            {client.img ? (
+              <img
+                src={client.img.src}
+                alt={client.name}
+                width={client.img.width}
+                height={client.img.height}
+                loading="lazy"
+                decoding="async"
+                class="proof__logo"
+                style={`--logo-h: ${client.heightPx ?? 36}px`}
+              />
+            ) : (
+              <span class="proof__text">{client.name}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .proof {
+    position: relative;
+    z-index: 2;
+    background-color: var(--c10);
+    color: var(--ink);
+    padding-block: clamp(48px, 8svh, 96px);
+  }
+
+  .proof__inner {
+    row-gap: var(--gap-m);
+  }
+
+  .proof__logos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+  }
+
+  .proof__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+    padding: 14px 4px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .proof__logo {
+    display: block;
+    height: var(--logo-h, 36px);
+    width: auto;
+    max-width: 65%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .proof__text {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .proof__logos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .proof__cell {
+      min-height: clamp(104px, 12vw, 148px);
+      padding: 18px 8px;
+    }
+  }
+</style>
