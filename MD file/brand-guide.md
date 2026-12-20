@@ -153,7 +153,7 @@ Use these as full-width backgrounds to mark a change in the story.
 | Section | Label | Background | Content |
 | --- | --- | --- | --- |
 | 1 | 01 / 07: Be known | `--c2` | Headline, main button, proof strip |
-| 2 | 02 / 07: What buyers find | `--paper` | The problem and what waiting costs |
+| 2 | What buyers find | `--paper` | Two friends chatting ("A chat you'll never see") and "You never saw this chat. You just didn't get the order." |
 | 3 | 03 / 07: One example | `--paper` | The masala brand, before and after |
 | 4 | 04 / 07: The plan | `--c5` | 3 steps and 6 services |
 | 5 | 05 / 07: The proof | `--c10` | Psylish, other case studies, quotes, client logos |

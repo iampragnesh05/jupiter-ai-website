@@ -1,8 +1,8 @@
 ---
 /**
- * Section 2: "What buyers find" (placeholder replacement for 02 / 07 THE LEAK).
- * Arrives smoothly over the sticky banner via existing `.leak` margin-top pull-up
- * and `#leak` ScrollTrigger target. Normal flow only (no pinning/locking).
+ * Section 2: "A chat you’ll never see" (#what-buyers-find).
+ * Replaces 02 / 07 THE LEAK placeholder. Keeps #leak scroll-trigger bounds so
+ * the transition after the banner remains unchanged. Normal scroll only.
  */
 import SquareStop from '../components/SquareStop.astro';
 ---
@@ -19,249 +19,53 @@ import SquareStop from '../components/SquareStop.astro';
   <div id="leak" class="leak__trigger" aria-hidden="true"></div>
 
   <div class="grid leak__inner">
-    <!-- 1. First part: headline, subline & live search on left; kraft pouch on right -->
-    <div class="leak-intro">
-      <div class="leak-intro__copy">
-        <h2 id="what-buyers-find-heading" class="leak-intro__h2">
-          People look you up before they{' '}
-          <SquareStop tone="accent"><em class="serif">buy</em></SquareStop>
-        </h2>
+    <!-- 1. The Chat -->
+    <div class="chat-wrap">
+      <p id="chat-heading" class="chat__kicker mono">A chat you’ll never see</p>
 
-        <p class="leak-intro__sub">
-          They like your product. Then they search your name.
-        </p>
+      <ol class="chat-list" aria-labelledby="chat-heading">
+        <li class="chat-msg chat-msg--left chat-reveal" data-chat-msg data-side="left" data-index="0">
+          <span class="visually-hidden">Friend 1: </span>
+          <span class="chat-msg__line">Found this brand on&#160;Instagram.</span>{' '}
+          <span class="chat-msg__line">Should I&#160;order?</span>
+        </li>
 
-        <div class="leak-search">
-          <label for="brand-search-input" class="leak-search__label mono">
-            Type your brand name
-          </label>
-          <form class="leak-search__form" data-brand-form novalidate>
-            <div class="leak-search__box">
-              <svg
-                class="leak-search__icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <line x1="16.5" y1="16.5" x2="21" y2="21" />
-              </svg>
-              <input
-                id="brand-search-input"
-                class="leak-search__input"
-                data-brand-input
-                type="text"
-                maxlength="24"
-                enterkeyhint="done"
-                autocomplete="off"
-                autocapitalize="words"
-                spellcheck="false"
-                placeholder="is this brand real?"
-              />
-            </div>
-          </form>
-        </div>
-      </div>
+        <li class="chat-msg chat-msg--right chat-reveal" data-chat-msg data-side="right" data-index="1">
+          <span class="visually-hidden">Friend 2: </span>
+          <span class="chat-msg__line">Never heard of&#160;it.</span>{' '}
+          <span class="chat-msg__line">Any reviews?</span>
+        </li>
 
-      <div class="leak-intro__media">
-        <div class="leak-pack">
-          <picture>
-            <source media="(min-width: 768px)" srcset="/pack-img/web/pack-1200.webp" />
-            <img
-              src="/pack-img/web/pack-700.webp"
-              alt="Kraft stand-up pouch showing the typed brand name on its cream label"
-              width="778"
-              height="1200"
-              loading="lazy"
-              decoding="async"
-              class="leak-pack__img"
-            />
-          </picture>
-          <div class="leak-pack__label" data-pack-label>
-            <span class="leak-pack__name" data-pack-name>Your brand</span>
-          </div>
-        </div>
-      </div>
+        <li class="chat-msg chat-msg--left chat-reveal" data-chat-msg data-side="left" data-index="2">
+          <span class="visually-hidden">Friend 1: </span>
+          <span class="chat-msg__line">No reviews.</span>{' '}
+          <span class="chat-msg__line">Last post was 4&#160;months&#160;ago.</span>
+        </li>
+
+        <li
+          class="chat-msg chat-msg--right chat-msg--last chat-reveal"
+          data-chat-msg
+          data-side="right"
+          data-index="3"
+        >
+          <span class="visually-hidden">Friend 2: </span>
+          <span class="chat-msg__line">Leave it.</span>{' '}
+          <span class="chat-msg__line">Buy the one we&#160;know.</span>
+        </li>
+      </ol>
     </div>
 
-    <!-- 2. Four search results: 2x2 grid with 1px --ink lines -->
-    <div class="leak-results">
-      <p class="leak-results__note mono">This is an example, not a real search.</p>
-
-      <div class="leak-results__grid">
-        <!-- Result 1: Your store -->
-        <article class="leak-card leak-reveal" data-reveal>
-          <header class="leak-card__head">
-            <span class="leak-card__kicker mono">Your store</span>
-            <h3 class="leak-card__title" data-brand-name>Your brand</h3>
-          </header>
-
-          <div class="leak-card__visual leak-mock-store" aria-hidden="true">
-            <div class="leak-mock-store__photo">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect x="3" y="4" width="18" height="16" rx="1" />
-                <circle cx="8.5" cy="9.5" r="1.5" />
-                <path d="M21 15l-5-5L5 20" />
-              </svg>
-            </div>
-            <div class="leak-mock-store__meta">
-              <span class="leak-mock-store__price">₹ —</span>
-              <span class="leak-mock-store__bar"></span>
-            </div>
-          </div>
-
-          <p class="leak-card__alert">
-            <svg
-              class="leak-alert-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3L2 20h20L12 3z" />
-              <line x1="12" y1="9.5" x2="12" y2="14" />
-              <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-            </svg>
-            <span>One photo and a price. Nothing else.</span>
-          </p>
-        </article>
-
-        <!-- Result 2: Instagram -->
-        <article class="leak-card leak-reveal" data-reveal>
-          <header class="leak-card__head">
-            <span class="leak-card__kicker mono">Instagram</span>
-            <h3 class="leak-card__title" data-brand-name>Your brand</h3>
-          </header>
-
-          <div class="leak-card__visual leak-mock-ig" aria-hidden="true">
-            <span class="leak-mock-ig__sq leak-mock-ig__sq--filled"></span>
-            <span class="leak-mock-ig__sq leak-mock-ig__sq--filled"></span>
-            <span class="leak-mock-ig__sq"></span>
-            <span class="leak-mock-ig__sq"></span>
-            <span class="leak-mock-ig__sq"></span>
-            <span class="leak-mock-ig__sq"></span>
-          </div>
-
-          <p class="leak-card__alert">
-            <svg
-              class="leak-alert-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3L2 20h20L12 3z" />
-              <line x1="12" y1="9.5" x2="12" y2="14" />
-              <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-            </svg>
-            <span>Last post: 4 months ago.</span>
-          </p>
-        </article>
-
-        <!-- Result 3: Reviews -->
-        <article class="leak-card leak-reveal" data-reveal>
-          <header class="leak-card__head">
-            <span class="leak-card__kicker mono">Reviews</span>
-            <h3 class="leak-card__title">
-              Is <span data-brand-name>Your brand</span> real?
-            </h3>
-          </header>
-
-          <div class="leak-card__visual leak-mock-stars" aria-hidden="true">
-            {Array.from({ length: 5 }).map(() => (
-              <svg
-                class="leak-star"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5" />
-              </svg>
-            ))}
-          </div>
-
-          <p class="leak-card__alert">
-            <svg
-              class="leak-alert-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3L2 20h20L12 3z" />
-              <line x1="12" y1="9.5" x2="12" y2="14" />
-              <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-            </svg>
-            <span>No reviews yet.</span>
-          </p>
-        </article>
-
-        <!-- Result 4: AI answer -->
-        <article class="leak-card leak-reveal" data-reveal>
-          <header class="leak-card__head">
-            <span class="leak-card__kicker mono">AI answer</span>
-            <h3 class="leak-card__title">
-              Tell me about <span data-brand-name>Your brand</span>
-            </h3>
-          </header>
-
-          <p class="leak-card__alert leak-card__alert--ai">
-            <svg
-              class="leak-alert-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.9"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3L2 20h20L12 3z" />
-              <line x1="12" y1="9.5" x2="12" y2="14" />
-              <circle cx="12" cy="17" r="0.6" fill="currentColor" />
-            </svg>
-            <span class="leak-ai-quote serif">"I don't know much about this brand."</span>
-          </p>
-        </article>
-      </div>
-    </div>
-
-    <!-- 3. What it costs: three large lines with 1px dividers -->
-    <ul class="leak-costs" role="list">
-      <li class="leak-cost leak-reveal" data-reveal>You pay for ads. People visit, then leave.</li>
-      <li class="leak-cost leak-reveal" data-reveal>You cut your price to get orders.</li>
-      <li class="leak-cost leak-reveal" data-reveal>Another brand gets remembered.</li>
-    </ul>
-
-    <!-- 4. Last line: standalone, ~60svh height, very large -->
-    <div class="leak-finale">
-      <p class="leak-finale__line leak-reveal" data-reveal>
-        So they buy from someone{' '}
-        <SquareStop tone="accent"><em class="serif">else</em></SquareStop>
-      </p>
+    <!-- 2. The Big Line -->
+    <div class="chat-finale">
+      <h2 id="what-buyers-find-heading" class="chat-finale__h2" data-finale>
+        <span class="chat-finale__line chat-finale__line--1" data-finale-line="1">
+          You never saw this chat.
+        </span>
+        <span class="chat-finale__line chat-finale__line--2" data-finale-line="2">
+          You just didn’t get the{' '}
+          <SquareStop tone="accent"><em class="serif">order</em></SquareStop>
+        </span>
+      </h2>
     </div>
   </div>
 </section>
@@ -274,21 +78,25 @@ import SquareStop from '../components/SquareStop.astro';
     color: var(--ink);
     border-top: 1px solid var(--ink);
     scroll-margin-top: 80px;
-    padding-top: clamp(28px, 4.5svh, 56px);
-    padding-bottom: clamp(48px, 8svh, 96px);
+    padding-top: clamp(28px, 5svh, 48px);
+    padding-bottom: clamp(24px, 4svh, 40px);
   }
 
   @media (min-width: 768px) {
     :global(.leak) {
       margin-top: calc(-1 * max(560px, calc(100svh - 80px)));
-      padding-top: clamp(64px, 10svh, 112px);
+      padding-top: clamp(32px, 5svh, 64px);
+      padding-bottom: clamp(40px, 6svh, 72px);
     }
   }
 
-  :global(html:not(.js) .leak) {
-    margin-top: 0;
+  @media (min-width: 1024px) {
+    :global(.leak) {
+      padding-top: clamp(24px, 3.5svh, 44px);
+    }
   }
 
+  :global(html:not(.js) .leak),
   @media (prefers-reduced-motion: reduce) {
     :global(.leak) {
       margin-top: 0;
@@ -303,603 +111,372 @@ import SquareStop from '../components/SquareStop.astro';
   }
 
   .leak__inner {
-    row-gap: clamp(32px, 5svh, 64px);
+    row-gap: clamp(28px, 4.5svh, 48px);
   }
 
-  /* -------- 1. First part -------- */
-  .leak-intro {
+  @media (min-width: 768px) {
+    .leak__inner {
+      row-gap: clamp(48px, 7svh, 88px);
+    }
+  }
+
+  /* -------- The Chat -------- */
+  .chat-wrap {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(16px, 3svh, 28px);
-    align-items: center;
+    gap: clamp(14px, 2.2svh, 24px);
   }
 
-  .leak-intro__copy {
-    display: grid;
-    gap: clamp(10px, 1.8svh, 18px);
-    align-content: start;
-  }
-
-  .leak-intro__h2 {
+  .chat__kicker {
     margin: 0;
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-size: clamp(32px, 6.4vw, 68px);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    text-wrap: balance;
-  }
-
-  .leak-intro__sub {
-    margin: 0;
-    font-family: var(--f-body);
-    font-size: clamp(16px, 2vw, 22px);
-    line-height: 1.35;
-    color: var(--ink);
-  }
-
-  .leak-search {
-    display: grid;
-    gap: 8px;
-    margin-top: 4px;
-  }
-
-  .leak-search__label {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.25;
     color: var(--ink);
   }
 
-  .leak-search__form {
+  .chat-list {
     margin: 0;
-  }
-
-  .leak-search__box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 54px;
-    padding: 8px 14px;
-    background-color: #ffffff;
-    border: 1px solid var(--ink);
-    border-radius: var(--radius);
-  }
-
-  .leak-search__box:focus-within {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .leak-search__icon {
-    width: 22px;
-    height: 22px;
-    flex: none;
-    color: var(--ink);
-  }
-
-  .leak-search__input {
-    width: 100%;
-    min-width: 0;
-    border: 0;
-    margin: 0;
-    padding: 2px 0;
-    background: transparent;
-    color: var(--ink);
-    font-family: var(--f-display), 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 1.2;
-    outline: none;
-  }
-
-  .leak-search__input::placeholder {
-    color: color-mix(in srgb, var(--ink) 48%, transparent);
-    font-weight: 400;
-  }
-
-  .leak-search__input:focus {
-    outline: none;
-  }
-
-  .leak-intro__media {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .leak-pack {
-    position: relative;
-    width: min(210px, 52vw, 31svh);
-    aspect-ratio: 778 / 1200;
-    flex: none;
-  }
-
-  .leak-pack__img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-  }
-
-  /* Measured cream label bounds (% of trimmed pouch) */
-  .leak-pack__label {
-    position: absolute;
-    left: 18.3%;
-    top: 25.76%;
-    width: 63.58%;
-    height: 54.16%;
-    padding: 10% 8%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    text-align: center;
-    pointer-events: none;
-  }
-
-  .leak-pack__name {
-    display: block;
-    max-width: 100%;
-    font-family: var(--f-display), 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
-    font-weight: 800;
-    font-size: 20px;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    mix-blend-mode: multiply;
-    overflow-wrap: break-word;
-    word-break: normal;
-  }
-
-  @media (min-width: 768px) {
-    .leak-intro {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--gutter);
-    }
-
-    .leak-search {
-      max-width: 620px;
-      margin-top: 8px;
-    }
-
-    .leak-search__box {
-      min-height: 68px;
-      padding: 10px 18px;
-      gap: 14px;
-    }
-
-    .leak-search__icon {
-      width: 26px;
-      height: 26px;
-    }
-
-    .leak-search__input {
-      font-size: 32px;
-    }
-
-    .leak-intro__media {
-      justify-content: flex-end;
-    }
-
-    .leak-pack {
-      width: min(100%, 400px);
-    }
-  }
-
-  /* -------- 2. Four results (2x2 on desktop, 1 col on phones) -------- */
-  .leak-results {
-    display: grid;
-    gap: 12px;
-    margin-top: clamp(16px, 4svh, 48px);
-  }
-
-  .leak-results__note {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.3;
-    color: color-mix(in srgb, var(--ink) 78%, transparent);
-  }
-
-  .leak-results__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    border-top: 1px solid var(--ink);
-    border-left: 1px solid var(--ink);
-  }
-
-  .leak-card {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    gap: 18px;
-    padding: clamp(20px, 2.5vw, 32px);
-    border-right: 1px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    background-color: var(--paper);
-  }
-
-  .leak-card__head {
-    display: grid;
-    gap: 6px;
-  }
-
-  .leak-card__kicker {
-    font-size: 15px;
-    line-height: 1.2;
-    color: color-mix(in srgb, var(--ink) 75%, transparent);
-  }
-
-  .leak-card__title {
-    margin: 0;
-    font-family: var(--f-display), 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
-    font-weight: 700;
-    font-size: clamp(20px, 2vw, 26px);
-    line-height: 1.2;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-
-  .leak-card__visual {
-    display: flex;
-    align-items: center;
-  }
-
-  /* Card 1 wireframe: dashed photo box + price line */
-  .leak-mock-store {
-    gap: 14px;
-    align-items: center;
-  }
-
-  .leak-mock-store__photo {
-    width: 84px;
-    height: 64px;
-    border: 1px dashed var(--ink);
-    border-radius: var(--radius);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: color-mix(in srgb, var(--ink) 45%, transparent);
-    flex: none;
-  }
-
-  .leak-mock-store__photo svg {
-    width: 26px;
-    height: 26px;
-  }
-
-  .leak-mock-store__meta {
-    display: grid;
-    gap: 8px;
-    flex: 1;
-    max-width: 140px;
-  }
-
-  .leak-mock-store__price {
-    font-family: var(--f-mono);
-    font-size: 16px;
-    line-height: 1.1;
-    color: var(--ink);
-  }
-
-  .leak-mock-store__bar {
-    display: block;
-    width: 72%;
-    height: 8px;
-    background-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  }
-
-  /* Card 2 wireframe: 6 squares, 2 filled and 4 dashed */
-  .leak-mock-ig {
-    display: grid;
-    grid-template-columns: repeat(3, 38px);
-    gap: 6px;
-  }
-
-  .leak-mock-ig__sq {
-    width: 38px;
-    height: 38px;
-    border: 1px dashed var(--ink);
-    border-radius: var(--radius);
-  }
-
-  .leak-mock-ig__sq--filled {
-    border-style: solid;
-    background-color: color-mix(in srgb, var(--ink) 16%, transparent);
-  }
-
-  /* Card 3 wireframe: 5 empty stars */
-  .leak-mock-stars {
-    gap: 6px;
-  }
-
-  .leak-star {
-    width: 24px;
-    height: 24px;
-    color: var(--ink);
-  }
-
-  .leak-card__alert {
-    margin: 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-family: var(--f-body);
-    font-size: clamp(16px, 1.3vw, 18px);
-    font-weight: 500;
-    line-height: 1.35;
-    color: var(--ink);
-  }
-
-  .leak-card__alert--ai {
-    grid-row: 2 / span 2;
-    align-self: end;
-    align-items: center;
-  }
-
-  .leak-alert-icon {
-    width: 20px;
-    height: 20px;
-    flex: none;
-    margin-top: 2px;
-    color: var(--tomato);
-  }
-
-  .leak-card__alert--ai .leak-alert-icon {
-    margin-top: 0;
-  }
-
-  .leak-ai-quote {
-    font-size: clamp(22px, 2.1vw, 30px);
-    line-height: 1.15;
-    color: var(--ink);
-  }
-
-  @media (min-width: 768px) {
-    .leak-results__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  /* -------- 3. What it costs: 3 large lines with 1px dividers -------- */
-  .leak-costs {
-    margin: clamp(24px, 4svh, 48px) 0 0;
     padding: 0;
-    border-top: 1px solid var(--ink);
+    list-style: none;
+    display: grid;
+    gap: clamp(16px, 2.5svh, 28px);
   }
 
-  .leak-cost {
-    padding-block: clamp(20px, 3vw, 34px);
-    border-bottom: 1px solid var(--ink);
-    font-family: var(--f-display);
-    font-weight: 700;
-    font-size: clamp(22px, 3vw, 44px);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  /* -------- 4. Last line: alone, ~60% screen height, very large -------- */
-  .leak-finale {
-    min-height: 60svh;
-    display: flex;
-    align-items: center;
-    padding-block: clamp(32px, 6svh, 64px);
-  }
-
-  .leak-finale__line {
-    margin: 0;
-    max-width: 14ch;
+  .chat-msg {
+    width: fit-content;
+    max-width: min(92%, 92vw);
+    padding: clamp(14px, 3.6vw, 22px) clamp(16px, 4.2vw, 28px);
+    border-radius: 0;
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: clamp(40px, 6.8vw, 116px);
-    line-height: 0.96;
+    font-size: clamp(23px, 6.6vw, 26px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .chat-msg__line {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .chat-msg--left {
+    justify-self: start;
+    background-color: #ffffff;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+
+  .chat-msg--right {
+    justify-self: end;
+    background-color: var(--c2);
+    color: var(--paper);
+    border: 1px solid var(--c2);
+  }
+
+  .chat-msg--last {
+    background-color: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    .chat-msg {
+      max-width: min(60%, 60vw);
+      padding: clamp(16px, 2vw, 26px) clamp(20px, 2.4vw, 34px);
+      font-size: clamp(28px, 3.4vw, 48px);
+      line-height: 1.08;
+    }
+
+    .chat-msg__line {
+      text-wrap: normal;
+    }
+  }
+
+  /* >= 1024px: ~35% vertical overlap side-by-side; padded so small line + 4 boxes fit on one screen */
+  @media (min-width: 1024px) {
+    .chat-list {
+      gap: 0;
+    }
+
+    .chat-msg {
+      padding: clamp(14px, 1.8svh, 24px) clamp(20px, 2.1vw, 32px);
+      font-size: clamp(40px, 3.33vw, 48px);
+      line-height: 1.06;
+    }
+
+    .chat-msg + .chat-msg {
+      margin-top: var(--chat-overlap, -42px);
+    }
+  }
+
+  /* -------- The Big Line -------- */
+  .chat-finale {
+    border-top: 1px solid var(--ink);
+    min-height: 46svh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-block: clamp(24px, 4svh, 40px);
+  }
+
+  @media (min-width: 768px) {
+    .chat-finale {
+      min-height: 70svh;
+      padding-block: clamp(40px, 6svh, 72px);
+    }
+  }
+
+  .chat-finale__h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(43px, 7.22vw, 104px);
+    line-height: 0.98;
     letter-spacing: -0.03em;
     color: var(--ink);
+    text-align: left;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
 
-  .leak-finale__line em {
+  .chat-finale__line {
+    display: block;
+  }
+
+  .chat-finale__h2 em {
     font-weight: 400;
     letter-spacing: -0.01em;
     color: var(--ink);
   }
 
-  /* -------- 5. Calm scroll reveal (no animation with reduced motion or no JS) -------- */
-  :global(html.js) .leak.is-anim-ready .leak-reveal {
+  /* -------- Motion: calm staggered reveals, zero animation with reduced motion or no JS -------- */
+  :global(html.js) .leak.is-anim-ready .chat-msg--left {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translate(-14px, 20px);
     transition:
-      opacity 0.5s var(--ease),
-      transform 0.5s var(--ease);
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease);
   }
 
-  :global(html.js) .leak.is-anim-ready .leak-reveal.is-visible {
+  :global(html.js) .leak.is-anim-ready .chat-msg--right {
+    opacity: 0;
+    transform: translate(14px, 20px);
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+
+  :global(html.js) .leak.is-anim-ready .chat-finale__line {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+
+  :global(html.js) .leak.is-anim-ready .chat-reveal.is-visible,
+  :global(html.js) .leak.is-anim-ready .chat-finale__line.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(0, 0);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :global(html.js) .leak.is-anim-ready .leak-reveal {
+    :global(html.js) .leak.is-anim-ready .chat-msg,
+    :global(html.js) .leak.is-anim-ready .chat-finale__line {
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;
+      transition-delay: 0s !important;
     }
   }
 </style>
 
 <script>
-  const STORAGE_KEY = 'jupiter:brand-name';
-  const DEFAULT_NAME = 'Your brand';
-  const CYCLE_HINTS = ['is this brand real?', 'reviews', 'instagram'];
-
   const section = document.getElementById('what-buyers-find');
   if (section) {
-    const input = section.querySelector<HTMLInputElement>('[data-brand-input]');
-    const form = section.querySelector<HTMLFormElement>('[data-brand-form]');
-    const packLabel = section.querySelector<HTMLElement>('[data-pack-label]');
-    const packNameEl = section.querySelector<HTMLElement>('[data-pack-name]');
-    const brandTargets = Array.from(section.querySelectorAll<HTMLElement>('[data-brand-name]'));
-    const reveals = Array.from(section.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const msgs = Array.from(section.querySelectorAll<HTMLElement>('[data-chat-msg]'));
+    const chatList = section.querySelector<HTMLElement>('.chat-list');
+    const finale = section.querySelector<HTMLElement>('[data-finale]');
+    const finale1 = section.querySelector<HTMLElement>('[data-finale-line="1"]');
+    const finale2 = section.querySelector<HTMLElement>('[data-finale-line="2"]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---- Fit brand name inside measured cream pouch label ---- */
-    const fitPackName = () => {
-      if (!packLabel || !packNameEl) return;
-      const text = packNameEl.textContent ?? '';
-      const hasLongToken = text.split(/\s+/).some((tok) => tok.length > 10);
-      packNameEl.style.overflowWrap = hasLongToken ? 'anywhere' : 'break-word';
-      packNameEl.style.wordBreak = 'normal';
-
-      const cs = getComputedStyle(packLabel);
-      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      const maxW = Math.max(20, packLabel.clientWidth - padX);
-      const maxH = Math.max(20, packLabel.clientHeight - padY);
-
-      let size = Math.max(14, Math.min(44, Math.round(maxW * 0.21)));
-      packNameEl.style.fontSize = `${size}px`;
-
-      while (
-        size > 9 &&
-        (packNameEl.scrollWidth > maxW + 0.5 || packNameEl.scrollHeight > maxH + 0.5)
-      ) {
-        size -= 1;
-        packNameEl.style.fontSize = `${size}px`;
-      }
-    };
-
-    const syncBrandName = () => {
-      if (!input) return;
-      const trimmed = input.value.trim();
-      const display = trimmed.length > 0 ? trimmed : DEFAULT_NAME;
-
-      if (packNameEl) packNameEl.textContent = display;
-      for (const el of brandTargets) el.textContent = display;
-
-      try {
-        if (trimmed.length > 0) sessionStorage.setItem(STORAGE_KEY, trimmed);
-        else sessionStorage.removeItem(STORAGE_KEY);
-      } catch {
-        // Ignore storage restrictions
+    /* ---- Staggered 35% vertical overlap on >=1024px with strict >=32px horizontal clearance ---- */
+    const updateDesktopOverlap = () => {
+      if (window.innerWidth < 1024 || !chatList || msgs.length < 2) {
+        for (const m of msgs) m.style.removeProperty('margin-top');
+        return;
       }
 
-      requestAnimationFrame(fitPackName);
-    };
+      const listWidth = chatList.clientWidth;
+      const MIN_H_GAP = 32;
 
-    if (input) {
-      let hasTapped = false;
-      let timerId: number | undefined;
-      let phraseIdx = 0;
-      let charIdx = 0;
-      let deleting = false;
+      for (let i = 1; i < msgs.length; i++) {
+        const prev = msgs[i - 1];
+        const curr = msgs[i];
+        const prevW = prev.offsetWidth;
+        const currW = curr.offsetWidth;
+        const hGap = listWidth - prevW - currW;
 
-      const stopCycle = () => {
-        hasTapped = true;
-        if (timerId !== undefined) window.clearTimeout(timerId);
-        input.placeholder = '';
-      };
-
-      const stepCycle = () => {
-        if (hasTapped || reducedMotion || input.value.length > 0) return;
-        const word = CYCLE_HINTS[phraseIdx];
-        if (!deleting) {
-          charIdx += 1;
-          input.placeholder = word.slice(0, charIdx);
-          if (charIdx >= word.length) {
-            deleting = true;
-            timerId = window.setTimeout(stepCycle, 1100);
-          } else {
-            timerId = window.setTimeout(stepCycle, 55);
-          }
+        if (hGap >= MIN_H_GAP) {
+          const overlapPx = Math.round(prev.offsetHeight * 0.35);
+          curr.style.marginTop = `-${overlapPx}px`;
         } else {
-          charIdx -= 1;
-          input.placeholder = word.slice(0, charIdx);
-          if (charIdx <= 0) {
-            deleting = false;
-            phraseIdx = (phraseIdx + 1) % CYCLE_HINTS.length;
-            timerId = window.setTimeout(stepCycle, 260);
-          } else {
-            timerId = window.setTimeout(stepCycle, 28);
-          }
+          // Not enough horizontal room for side-by-side 32px clearance -> avoid touching
+          curr.style.marginTop = '20px';
         }
-      };
-
-      if (!reducedMotion) {
-        input.placeholder = '';
-        timerId = window.setTimeout(stepCycle, 350);
       }
+    };
 
-      input.addEventListener('focus', stopCycle, { once: true });
-      input.addEventListener('pointerdown', stopCycle, { once: true });
-      input.addEventListener('input', () => {
-        if (!hasTapped) stopCycle();
-        syncBrandName();
-      });
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          input.blur();
-        }
-      });
-    }
+    const overlapObserver = new ResizeObserver(() => requestAnimationFrame(updateDesktopOverlap));
+    if (chatList) overlapObserver.observe(chatList);
+    document.fonts?.ready?.then(() => requestAnimationFrame(updateDesktopOverlap));
+    requestAnimationFrame(updateDesktopOverlap);
 
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      input?.blur();
-    });
-
-    if (packLabel) {
-      const ro = new ResizeObserver(() => requestAnimationFrame(fitPackName));
-      ro.observe(packLabel);
-    }
-
-    document.fonts?.ready?.then(() => requestAnimationFrame(fitPackName));
-    requestAnimationFrame(fitPackName);
-
-    /* ---- Calm scroll reveal once per element ---- */
+    /* ---- Calm one-by-one reveal (0.5s apart) & fast-scroll flush ---- */
     if (!reducedMotion && 'IntersectionObserver' in window) {
       section.classList.add('is-anim-ready');
 
-      const revealVisible = (el: HTMLElement) => {
+      let lastY = window.scrollY;
+      let lastT = performance.now();
+      let isFastScroll = false;
+      let nextAvailableAt = 0;
+
+      const scheduleShow = (el: HTMLElement, delayMs: number) => {
+        if (el.dataset.shown === '1') return;
+        el.dataset.shown = '1';
+        el.style.transitionDelay = delayMs > 0 ? `${(delayMs / 1000).toFixed(3)}s` : '0s';
         el.classList.add('is-visible');
-        io.unobserve(el);
       };
 
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (
-              entry.isIntersecting ||
-              entry.boundingClientRect.top < (window.innerHeight || 800) * 0.94
-            ) {
-              revealVisible(entry.target as HTMLElement);
-            }
+      const revealMsgsInOrder = (candidates: HTMLElement[], immediate = false) => {
+        const pending = candidates
+          .filter((el) => el.dataset.shown !== '1')
+          .sort((a, b) => Number(a.dataset.index || 0) - Number(b.dataset.index || 0));
+
+        if (pending.length === 0) return;
+
+        // Also include any earlier unrevealed message so strict order (1 -> 2 -> 3 -> 4) is never broken
+        const maxIdx = Number(pending[pending.length - 1].dataset.index || 0);
+        const ordered = msgs.filter(
+          (m) => m.dataset.shown !== '1' && Number(m.dataset.index || 0) <= maxIdx,
+        );
+
+        for (const el of ordered) {
+          const rect = el.getBoundingClientRect();
+          const flush = immediate || isFastScroll || rect.top < 40;
+          if (flush) {
+            nextAvailableAt = 0;
+            scheduleShow(el, 0);
+          } else {
+            const now = performance.now();
+            const startAt = Math.max(now, nextAvailableAt);
+            const delayMs = Math.round(startAt - now);
+            nextAvailableAt = startAt + 500;
+            scheduleShow(el, delayMs);
           }
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -4% 0px' },
-      );
-
-      for (const el of reveals) {
-        if (el.getBoundingClientRect().top < (window.innerHeight || 800) * 0.94) {
-          el.classList.add('is-visible');
-        } else {
-          io.observe(el);
         }
-      }
+      };
 
-      // Sweep any element that entered or was scrolled past during fast jumps
+      const revealFinale = (immediate = false) => {
+        if (!finale1 || !finale2 || finale?.dataset.shown === '1') return;
+        finale!.dataset.shown = '1';
+        const rect = (finale || finale1).getBoundingClientRect();
+        const flush = immediate || isFastScroll || rect.top < 40;
+        scheduleShow(finale1, 0);
+        scheduleShow(finale2, flush ? 0 : 500);
+      };
+
+      const flushAllVisibleOnFastScroll = () => {
+        nextAvailableAt = 0;
+        const vh = window.innerHeight || 800;
+        for (const msg of msgs) {
+          if (msg.dataset.shown === '1') {
+            msg.style.transitionDelay = '0s';
+          } else if (msg.getBoundingClientRect().top < vh * 0.96) {
+            scheduleShow(msg, 0);
+          }
+        }
+        if (finale1 && finale2 && finale && finale.getBoundingClientRect().top < vh * 0.96) {
+          if (finale.dataset.shown === '1') {
+            finale2.style.transitionDelay = '0s';
+          } else {
+            revealFinale(true);
+          }
+        }
+      };
+
       window.addEventListener(
         'scroll',
         () => {
-          const cutoff = (window.innerHeight || 800) * 0.94;
-          for (const el of reveals) {
-            if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < cutoff) {
-              revealVisible(el);
+          const now = performance.now();
+          const dy = Math.abs(window.scrollY - lastY);
+          const dt = Math.max(8, now - lastT);
+          const speed = (dy / dt) * 1000;
+          lastY = window.scrollY;
+          lastT = now;
+
+          if (speed > 2000 || dy > (window.innerHeight || 800) * 0.75) {
+            isFastScroll = true;
+            flushAllVisibleOnFastScroll();
+          } else {
+            isFastScroll = false;
+            const vh = window.innerHeight || 800;
+            const inView = msgs.filter(
+              (m) => m.dataset.shown !== '1' && m.getBoundingClientRect().top < vh * 0.94,
+            );
+            if (inView.length > 0) revealMsgsInOrder(inView);
+            if (finale && finale.dataset.shown !== '1' && finale.getBoundingClientRect().top < vh * 0.9) {
+              revealFinale(false);
             }
           }
         },
         { passive: true },
       );
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const enteredMsgs: HTMLElement[] = [];
+          for (const entry of entries) {
+            const target = entry.target as HTMLElement;
+            const isPastTop = entry.boundingClientRect.top < 80;
+            if (!entry.isIntersecting && !isPastTop) continue;
+
+            if (target.hasAttribute('data-chat-msg')) {
+              enteredMsgs.push(target);
+              io.unobserve(target);
+            } else if (target.hasAttribute('data-finale')) {
+              revealFinale(isPastTop);
+              io.unobserve(target);
+            }
+          }
+          if (enteredMsgs.length > 0) {
+            revealMsgsInOrder(enteredMsgs);
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -4% 0px' },
+      );
+
+      const initialVisible = msgs.filter(
+        (m) => m.getBoundingClientRect().top < (window.innerHeight || 800) * 0.94,
+      );
+      if (initialVisible.length > 0) {
+        revealMsgsInOrder(initialVisible);
+      }
+      for (const m of msgs) {
+        if (m.dataset.shown !== '1') io.observe(m);
+      }
+
+      if (finale) {
+        if (finale.getBoundingClientRect().top < (window.innerHeight || 800) * 0.9) {
+          revealFinale(false);
+        } else {
+          io.observe(finale);
+        }
+      }
     }
   }
 </script>

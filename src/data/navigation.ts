@@ -269,13 +269,13 @@ export const navigationConfig: {
             },
             {
               label: 'Who we help',
-              description: "See if we're a good fit for your brand.",
+              description: 'See if we’re a good fit for your brand.',
               href: '#',
               icon: navIcons.handshake,
             },
             {
               label: 'What we believe',
-              description: "Good brands are built on what's true.",
+              description: 'Good brands are built on what’s true.',
               href: '#',
               icon: navIcons.leaf,
             },
