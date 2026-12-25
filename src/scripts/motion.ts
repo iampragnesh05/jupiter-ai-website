@@ -97,14 +97,22 @@ export function scrollToTarget(el: HTMLElement) {
 function onAnchorClick(event: MouseEvent) {
   if (event.defaultPrevented || event.button !== 0) return;
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+  const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[href*="#"]');
   if (!link) return;
-  const hash = link.getAttribute('href') ?? '';
-  if (hash.length < 2) return;
-  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+  const rawHref = link.getAttribute('href') ?? '';
+  let url: URL;
+  try {
+    url = new URL(rawHref, location.href);
+  } catch {
+    return;
+  }
+  if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash.length < 2) {
+    return;
+  }
+  const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
   if (!target) return;
   event.preventDefault();
-  history.pushState(null, '', hash);
+  history.pushState(null, '', url.hash);
   scrollToTarget(target);
 }
 

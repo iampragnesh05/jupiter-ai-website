@@ -1,11 +1,265 @@
 ---
-import Chapter from '../components/Chapter.astro';
-import Placeholder from '../components/Placeholder.astro';
-import { getChapter } from '../data/site';
+/**
+ * Part 1 of page ending: Plum Final Call (#final-cta) on --c2 (#3d1235).
+ * Desktop: two columns (text left max 760px, bottom-aligned 470px bust right).
+ * Phone (< 768px): heading, two lines, full-width CTA button, contact line, bust centered below.
+ */
+import SquareStop from '../components/SquareStop.astro';
+import { contact } from '../data/site';
 
-const chapter = getChapter('final-cta');
+interface Props {
+  showAlt?: boolean;
+  animate?: boolean;
+}
+
+const { showAlt = true, animate = false } = Astro.props;
 ---
 
-<Chapter {...chapter}>
-  <Placeholder />
-</Chapter>
+<section
+  id="final-cta"
+  class="final-cta surface"
+  data-theme="cobalt"
+  data-surface
+  aria-labelledby="final-cta-heading"
+  tabindex="-1"
+>
+  <div class="grid final-cta__inner" data-reveal={animate ? 'section' : undefined}>
+    <div class="final-cta__copy">
+      <h2 id="final-cta-heading" class="final-cta__h2">
+        Let’s make your brand easy to{' '}
+        <SquareStop tone="accent"><em class="serif">trust</em></SquareStop>
+      </h2>
+
+      <div class="final-cta__lines">
+        <p>Show us your product.</p>
+        <p>We’ll tell you what to fix first.</p>
+      </div>
+
+      <div class="final-cta__actions">
+        <a class="final-cta__cta" href="/contact">Book a free call</a>
+      </div>
+
+      {
+        showAlt && (
+          <p class="final-cta__alt">
+            Not ready for a call? WhatsApp{' '}
+            <a
+              class="final-cta__link"
+              href={contact.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {contact.whatsapp.display}<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>{' '}
+            or email <a class="final-cta__link" href={contact.email.href}>{contact.email.display}</a>
+          </p>
+        )
+      }
+    </div>
+
+    <div class="final-cta__art">
+      <div class="final-cta__statue">
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="/banner-img/web/finished-900.webp" />
+          <img
+            src="/banner-img/web/finished-1600.webp"
+            alt="Marble bust of Jupiter wearing an orange laurel wreath"
+            width="1279"
+            height="1600"
+            loading="lazy"
+            decoding="async"
+            class="final-cta__statue-img"
+          />
+        </picture>
+        <picture>
+          <source media="(max-width: 767.98px)" srcset="/banner-img/web/laurel-900.webp" />
+          <img
+            src="/banner-img/web/laurel-1600.webp"
+            alt=""
+            width="1279"
+            height="1600"
+            loading="lazy"
+            decoding="async"
+            class="final-cta__statue-img final-cta__statue-img--laurel"
+          />
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    position: relative;
+    z-index: 2;
+    background-color: var(--c2);
+    color: var(--paper);
+    scroll-margin-top: 80px;
+    padding: clamp(56px, 8svh, 88px) 0 0;
+    font-family: var(--f-body);
+    overflow: hidden;
+  }
+
+  .final-cta__inner {
+    row-gap: 32px;
+  }
+
+  .final-cta__copy {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .final-cta__h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5.2vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+  }
+
+  .final-cta__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+  }
+
+  .final-cta__lines {
+    margin: clamp(20px, 3svh, 30px) 0 0;
+    display: grid;
+    gap: 6px;
+    font-size: clamp(18px, 1.5vw, 22px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--paper);
+  }
+
+  .final-cta__actions {
+    width: 100%;
+    margin-top: clamp(22px, 3svh, 32px);
+  }
+
+  .final-cta__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 28px;
+    background-color: var(--accent);
+    color: var(--ink);
+    border: 1px solid var(--paper);
+    border-radius: 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .final-cta__cta:hover,
+  .final-cta__cta:focus-visible {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .final-cta__alt {
+    margin: clamp(18px, 2.4svh, 24px) 0 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: rgba(244, 239, 232, 0.75);
+  }
+
+  .final-cta__link {
+    display: inline;
+    padding-block: 13px;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .final-cta__link:hover,
+  .final-cta__link:focus-visible {
+    color: var(--paper);
+  }
+
+  /* Statue container with bottom transparent trim compensated so base meets footer border */
+  .final-cta__art {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  .final-cta__statue {
+    position: relative;
+    width: 260px;
+    max-width: 72vw;
+    aspect-ratio: 1279 / 1600;
+    margin-bottom: -4.7%;
+  }
+
+  .final-cta__statue-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .final-cta__statue-img--laurel {
+    position: absolute;
+    inset: 0;
+  }
+
+  @media (min-width: 768px) {
+    .final-cta {
+      padding-top: 120px;
+      padding-bottom: 0;
+    }
+
+    .final-cta__inner {
+      align-items: end;
+      row-gap: 0;
+    }
+
+    .final-cta__copy {
+      grid-column: 1 / 8;
+      max-width: 760px;
+      padding-bottom: 48px;
+    }
+
+    .final-cta__actions {
+      width: auto;
+    }
+
+    .final-cta__cta {
+      width: auto;
+    }
+
+    .final-cta__art {
+      grid-column: 8 / -1;
+      justify-content: flex-end;
+    }
+
+    .final-cta__statue {
+      width: min(100%, 470px);
+      max-width: none;
+    }
+  }
+</style>
+
+<script>
+  const finalCta = document.getElementById('final-cta');
+  const cta = finalCta?.querySelector<HTMLAnchorElement>('.final-cta__cta');
+  cta?.addEventListener('click', (e) => {
+    if (cta.getAttribute('href') === '#') e.preventDefault();
+  });
+</script>

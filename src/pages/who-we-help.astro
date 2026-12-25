@@ -1,0 +1,829 @@
+---
+import Base from '../layouts/Base.astro';
+import SquareStop from '../components/SquareStop.astro';
+import FinalCta from '../chapters/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+
+interface StageCard {
+  num: string;
+  titlePrefix: string;
+  titleEnd: string;
+  bg: string;
+  lines: string[];
+  firstLine: string;
+}
+
+interface CategoryCell {
+  num: string;
+  category: string;
+  clients?: string;
+}
+
+const stages: StageCard[] = [
+  {
+    num: '01',
+    titlePrefix: 'Just ',
+    titleEnd: 'starting',
+    bg: '#f8d867',
+    lines: ['Your product is ready, but your brand isn’t yet.'],
+    firstLine: 'Write your brand story and plan your look. Then design your pack.',
+  },
+  {
+    num: '02',
+    titlePrefix: 'Selling, but ',
+    titleEnd: 'unknown',
+    bg: '#5d9dc5',
+    lines: ['You have a store and some orders.', 'But new buyers don’t trust you yet.'],
+    firstLine: 'Find what makes buyers hesitate, and fix that first.',
+  },
+  {
+    num: '03',
+    titlePrefix: 'Growing, but ',
+    titleEnd: 'scattered',
+    bg: '#ffabc8',
+    lines: [
+      'Different people run your website, Instagram and ads.',
+      'Nothing connects.',
+    ],
+    firstLine: 'Make your website, Instagram and ads say the same thing.',
+  },
+];
+
+const categories: CategoryCell[] = [
+  { num: '01', category: 'Jewellery and gems', clients: 'Gem Blessings, Psylish' },
+  { num: '02', category: 'Fashion', clients: 'Astra By Ayushi' },
+  { num: '03', category: 'Home décor and handicrafts', clients: 'Luxury Handicrafts' },
+  { num: '04', category: 'Tea and wellness', clients: 'The Vedas' },
+  { num: '05', category: 'Food and spices', clients: 'Rasoi Raaz' },
+  { num: '06', category: 'Beauty and personal care', clients: '18store' },
+  { num: '07', category: 'Gifting', clients: 'Pankh Incense' },
+  { num: '08', category: 'Something else?', clients: 'Tell us on a free call.' },
+];
+
+const checks: string[] = [
+  'People like your product, but few people know about it.',
+  'Your Instagram and your website look like two different brands.',
+  'You don’t show up when people search your name.',
+  'You’re spending on ads, and orders stop when the ads stop.',
+  'You’re not sure what to fix first.',
+];
+
+const clientNames: string[] = [
+  'Psylish',
+  'Gem Blessings',
+  'Astra By Ayushi',
+  'Luxury Handicrafts',
+  'The Vedas',
+  'Notique Studio',
+];
+---
+
+<Base
+  title="Who we help — Jupiter AI"
+  description="For new brands with good products. We work with brands that sell straight to buyers, in India and abroad."
+>
+  <main id="main" tabindex="-1" data-inert-when-menu data-who-page>
+    <!-- SECTION 1: HERO -->
+    <section
+      id="who-hero"
+      class="who-hero surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="who-hero-heading"
+      tabindex="-1"
+    >
+      <div class="grid who-hero__inner">
+        <p class="who-hero__label">Who we help</p>
+
+        <h1 id="who-hero-heading" class="who-hero__h1">
+          For new brands with good{' '}
+          <SquareStop tone="accent"><em class="serif">products</em></SquareStop>
+        </h1>
+
+        <div class="who-hero__lines">
+          <p>We work with brands that sell straight to buyers, in India and abroad.</p>
+          <p>You have a product people like.</p>
+          <p>We help more people find it and trust it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STAGES -->
+    <section
+      id="stages"
+      class="stages surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="stages-heading"
+      tabindex="-1"
+    >
+      <div class="grid stages__inner">
+        <h2 id="stages-heading" class="stages__h2" data-reveal="section">
+          Where are you right <em class="serif">now</em>?
+        </h2>
+
+        <div class="stages__grid" data-stages-grid>
+          {
+            stages.map((stage) => (
+              <article
+                class="stage-card"
+                style={`background-color: ${stage.bg};`}
+                data-stage-card
+              >
+                <div class="stage-card__top">
+                  <p class="stage-card__num">{stage.num}</p>
+                  <h3 class="stage-card__title">
+                    {stage.titlePrefix}
+                    <SquareStop tone="ink">{stage.titleEnd}</SquareStop>
+                  </h3>
+                  <div class="stage-card__desc">
+                    {stage.lines.map((line) => (
+                      <p>{line}</p>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="stage-card__bottom">
+                  <p class="stage-card__first-label">What we’d do first</p>
+                  <p class="stage-card__first-line">{stage.firstLine}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BRANDS LIKE YOURS -->
+    <section
+      id="brands-like-yours"
+      class="cats surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="cats-heading"
+      tabindex="-1"
+    >
+      <div class="grid cats__inner" data-reveal="section">
+        <h2 id="cats-heading" class="cats__h2">
+          Brands like{' '}
+          <SquareStop tone="accent"><em class="serif">yours</em></SquareStop>
+        </h2>
+
+        <p class="cats__sub">Some of the categories we’ve worked in.</p>
+
+        <ul role="list" class="cats__grid">
+          {
+            categories.map((item) => (
+              <li class="cat-cell">
+                <p class="cat-cell__num">{item.num}</p>
+                <div class="cat-cell__body">
+                  <h3 class="cat-cell__title">{item.category}</h3>
+                  {item.clients && <p class="cat-cell__clients">{item.clients}</p>}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 4: IS THIS YOU? -->
+    <section
+      id="is-this-you"
+      class="check surface"
+      data-theme="yellow"
+      data-surface
+      aria-labelledby="check-heading"
+      tabindex="-1"
+    >
+      <div class="grid check__inner" data-reveal="section">
+        <div class="check__layout">
+          <div class="check__intro">
+            <h2 id="check-heading" class="check__h2">
+              Is this <em class="serif">you</em>?
+            </h2>
+            <p class="check__sub">
+              If two or more of these sound familiar, we should talk.
+            </p>
+          </div>
+
+          <ul role="list" class="check__list">
+            {
+              checks.map((text) => (
+                <li class="check__row">
+                  <span class="check__box" aria-hidden="true" />
+                  <span class="check__text">{text}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="check__actions">
+            <a class="check__cta" href="/contact">Book a free call</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PROOF -->
+    <section
+      id="who-proof"
+      class="who-proof surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="who-proof-heading"
+      tabindex="-1"
+    >
+      <div class="grid who-proof__inner" data-reveal="section">
+        <div class="who-proof__top">
+          <h2 id="who-proof-heading" class="who-proof__num">150+</h2>
+          <p class="who-proof__sub">brands have worked with us so far.</p>
+        </div>
+
+        <ul role="list" class="who-proof__names" aria-label="Brands we have worked with">
+          {
+            clientNames.map((name) => (
+              <li class="who-proof__name">{name}</li>
+            ))
+          }
+          <li class="who-proof__name who-proof__name--more">and more</li>
+        </ul>
+
+        <p class="who-proof__rec">
+          Supported by Google for Startups and iStart Rajasthan. Featured twice in Rajasthan Patrika.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FINAL CALL -->
+    <FinalCta showAlt={false} animate={true} />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  [data-who-page] {
+    font-family: var(--f-body);
+    color: var(--ink);
+  }
+
+  [data-who-page] * {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* ── SECTION 1: HERO ── */
+  .who-hero {
+    background-color: #f4efe8;
+    color: #201e1f;
+    padding-top: clamp(44px, 6vw, 88px);
+    padding-bottom: clamp(44px, 5.5vw, 72px);
+  }
+
+  .who-hero__inner {
+    justify-items: start;
+  }
+
+  .who-hero__label {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .who-hero__h1 {
+    margin-top: clamp(14px, 2vw, 22px);
+    max-width: 1120px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(42px, 6.4vw, 92px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: #201e1f;
+  }
+
+  .who-hero__h1 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .who-hero__lines {
+    margin-top: clamp(20px, 2.8vw, 34px);
+    max-width: 700px;
+    display: grid;
+    gap: 8px;
+    font-size: clamp(18px, 1.8vw, 23px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: #201e1f;
+  }
+
+  @media (min-width: 768px) {
+    .who-hero__label {
+      font-size: 18px;
+    }
+  }
+
+  /* ── SECTION 2: STAGES ── */
+  .stages {
+    background-color: #f4efe8;
+    color: #201e1f;
+    padding-top: clamp(16px, 2.5vw, 32px);
+    padding-bottom: clamp(56px, 7vw, 104px);
+  }
+
+  .stages__inner {
+    justify-items: start;
+  }
+
+  .stages__h2 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(32px, 3.9vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #201e1f;
+  }
+
+  .stages__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .stages__grid {
+    width: 100%;
+    margin-top: clamp(24px, 3.2vw, 40px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .stage-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 24px;
+    border: 1px solid #201e1f;
+    border-radius: 0;
+    color: #201e1f;
+  }
+
+  .stage-card__top {
+    display: grid;
+    gap: 0;
+    align-content: start;
+  }
+
+  .stage-card__num {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .stage-card__title {
+    margin-top: 12px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: #201e1f;
+  }
+
+  .stage-card__desc {
+    margin-top: 14px;
+    display: grid;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.42;
+    color: #201e1f;
+  }
+
+  .stage-card__bottom {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid #201e1f;
+    display: grid;
+    gap: 6px;
+  }
+
+  .stage-card__first-label {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #201e1f;
+  }
+
+  .stage-card__first-line {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.42;
+    color: #201e1f;
+  }
+
+  @media (min-width: 900px) {
+    .stages__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2vw, 24px);
+      align-items: stretch;
+    }
+
+    .stage-card {
+      padding: 32px;
+    }
+
+    .stage-card__title {
+      font-size: clamp(28px, 2.4vw, 34px);
+    }
+
+    .stage-card__desc {
+      font-size: clamp(17px, 1.35vw, 19px);
+    }
+
+    .stage-card__first-line {
+      font-size: clamp(16px, 1.25vw, 18px);
+    }
+  }
+
+  /* ── SECTION 3: BRANDS LIKE YOURS ── */
+  .cats {
+    background-color: #f4efe8;
+    color: #201e1f;
+    border-top: 1px solid #201e1f;
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+
+  .cats__inner {
+    justify-items: start;
+  }
+
+  .cats__h2 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(32px, 3.9vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #201e1f;
+  }
+
+  .cats__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .cats__sub {
+    margin-top: 12px;
+    font-size: clamp(17px, 1.4vw, 20px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: #201e1f;
+  }
+
+  .cats__grid {
+    width: 100%;
+    margin: clamp(28px, 3.5vw, 44px) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #201e1f;
+    border-left: 1px solid #201e1f;
+  }
+
+  .cat-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 120px;
+    padding: 16px;
+    border-right: 1px solid #201e1f;
+    border-bottom: 1px solid #201e1f;
+  }
+
+  .cat-cell__num {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(32, 30, 31, 0.5);
+  }
+
+  .cat-cell__body {
+    margin-top: auto;
+  }
+
+  .cat-cell__title {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(19px, 1.85vw, 26px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #201e1f;
+    overflow-wrap: break-word;
+  }
+
+  .cat-cell__clients {
+    margin-top: 6px;
+    font-size: clamp(14px, 1.15vw, 16px);
+    font-weight: 400;
+    line-height: 1.35;
+    color: rgba(32, 30, 31, 0.75);
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 900px) {
+    .cats__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cat-cell {
+      min-height: 170px;
+      padding: 22px;
+    }
+  }
+
+  /* ── SECTION 4: IS THIS YOU? ── */
+  .check {
+    background-color: #f8d867;
+    color: #201e1f;
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+
+  .check__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .check__intro {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .check__h2 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #201e1f;
+  }
+
+  .check__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .check__sub {
+    margin-top: 16px;
+    max-width: 34ch;
+    font-size: clamp(18px, 1.45vw, 20px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: #201e1f;
+  }
+
+  .check__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #201e1f;
+  }
+
+  .check__row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-block: 18px;
+    border-bottom: 1px solid #201e1f;
+  }
+
+  .check__box {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border: 2px solid #201e1f;
+    border-radius: 0;
+  }
+
+  .check__text {
+    font-size: clamp(18px, 1.55vw, 22px);
+    font-weight: 400;
+    line-height: 1.35;
+    color: #201e1f;
+  }
+
+  .check__actions {
+    width: 100%;
+  }
+
+  .check__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 28px;
+    background-color: var(--accent);
+    color: #201e1f;
+    border: 1px solid #201e1f;
+    border-radius: 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .check__cta:hover,
+  .check__cta:focus-visible {
+    background-color: #201e1f;
+    color: var(--paper);
+  }
+
+  @media (min-width: 900px) {
+    .check__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      grid-template-rows: auto 1fr;
+      column-gap: clamp(40px, 5.6vw, 80px);
+      row-gap: 28px;
+      align-items: start;
+    }
+
+    .check__intro {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .check__actions {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+      width: auto;
+    }
+
+    .check__cta {
+      width: auto;
+    }
+
+    .check__list {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+
+    .check__row {
+      gap: 18px;
+      padding-block: 22px;
+    }
+  }
+
+  /* ── SECTION 5: PROOF ── */
+  .who-proof {
+    background-color: #f4efe8;
+    color: #201e1f;
+    border-top: 1px solid #201e1f;
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+
+  .who-proof__inner {
+    justify-items: start;
+  }
+
+  .who-proof__top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .who-proof__num {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(72px, 8.4vw, 120px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: #201e1f;
+  }
+
+  .who-proof__sub {
+    font-size: clamp(19px, 1.7vw, 24px);
+    font-weight: 400;
+    line-height: 1.35;
+    color: #201e1f;
+  }
+
+  .who-proof__names {
+    margin: clamp(28px, 3.6vw, 44px) 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 24px;
+  }
+
+  .who-proof__name {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(18px, 1.55vw, 22px);
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.85);
+  }
+
+  .who-proof__name--more {
+    color: rgba(32, 30, 31, 0.5);
+  }
+
+  .who-proof__rec {
+    margin-top: clamp(16px, 2vw, 24px);
+    font-size: clamp(15px, 1.2vw, 17px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(32, 30, 31, 0.7);
+  }
+
+  @media (min-width: 768px) {
+    .who-proof__top {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px 24px;
+    }
+
+    .who-proof__names {
+      gap: 12px 34px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { motion } from '../scripts/motion';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const page = document.querySelector<HTMLElement>('[data-who-page]');
+  if (page) {
+    const checkCta = page.querySelector<HTMLAnchorElement>('.check__cta');
+    checkCta?.addEventListener('click', (e) => {
+      if (checkCta.getAttribute('href') === '#') e.preventDefault();
+    });
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const sections = Array.from(page.querySelectorAll<HTMLElement>('[data-reveal="section"]'));
+      sections.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      });
+
+      const stagesGrid = page.querySelector<HTMLElement>('[data-stages-grid]');
+      const stageCards = stagesGrid
+        ? Array.from(stagesGrid.querySelectorAll<HTMLElement>('[data-stage-card]'))
+        : [];
+
+      if (stagesGrid && stageCards.length > 0) {
+        gsap.fromTo(
+          stageCards,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            stagger: 0.12,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: stagesGrid,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      }
+    });
+  }
+</script>

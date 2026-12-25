@@ -1,54 +1,21 @@
 ---
 /**
- * Section 5: Client logos grid on --c10 yellow (#proof).
- * 18 client marks (4 columns on tablet/desktop, 2 on phones) with 1px --ink lines.
+ * Section 5: Client results section on --c10 yellow (#proof).
+ * Showcases Psylish (3.5x orders + Payal's quote), Gem Blessings,
+ * Luxury Handicrafts, the 18-brand monochrome logo grid, CTA, and recognition.
  */
-import psylishImg from '../assets/client-logos/psylish.webp';
-import luxuryImg from '../assets/client-logos/luxury-handicrafts.webp';
-import gemblessingsImg from '../assets/client-logos/gemblessings.webp';
-import astraImg from '../assets/client-logos/astra-by-ayushi.webp';
-import notiqueImg from '../assets/client-logos/notique-studio.webp';
-import lakecityImg from '../assets/client-logos/lakecity-handicrafts.webp';
-import pankhImg from '../assets/client-logos/pankh-by-divine.webp';
-import agastyaImg from '../assets/client-logos/agastya.webp';
-import dbImg from '../assets/client-logos/decorators-best.webp';
-import nismaayaImg from '../assets/client-logos/nismaaya-decor.webp';
-import store18Img from '../assets/client-logos/18-store.webp';
-import bicImg from '../assets/client-logos/bic.webp';
-import theVedasImg from '../assets/client-logos/the-vedas.svg';
-import wholeLotImg from '../assets/client-logos/the-whole-lot.webp';
-import zeppicoImg from '../assets/client-logos/zeppico.webp';
-import curobagsImg from '../assets/client-logos/curobags.webp';
-import viyarrelsImg from '../assets/client-logos/viyarrels.webp';
-import mlcpasImg from '../assets/client-logos/mlcpas.webp';
+import SquareStop from '../components/SquareStop.astro';
+import BrandsSlider from '../components/BrandsSlider.astro';
+import { getRecognitionFor } from '../data/recognition';
 
-interface LogoCell {
-  name: string;
-  img?: ImageMetadata;
-  /** Optical height in px (within 28..44px) so wide and stacked marks feel equal in weight. */
-  heightPx?: number;
-}
+import psylishShowcase from '../assets/client-proof/psylish.webp';
+import gemDesktopImg from '../assets/client-proof/gemblessings-desktop.webp';
+import gemPhoneImg from '../assets/client-proof/gemblessings-phone.webp';
+import luxuryShowcase from '../assets/client-proof/luxury.webp';
 
-const clients: LogoCell[] = [
-  { name: 'Psylish', img: psylishImg, heightPx: 30 },
-  { name: 'Luxury Handicrafts', img: luxuryImg, heightPx: 42 },
-  { name: 'Gemblessings', img: gemblessingsImg, heightPx: 44 },
-  { name: 'Astra By Ayushi', img: astraImg, heightPx: 40 },
-  { name: 'Notique Studio', img: notiqueImg, heightPx: 29 },
-  { name: 'LakeCity Handicrafts', img: lakecityImg, heightPx: 38 },
-  { name: 'Pankh by Divine', img: pankhImg, heightPx: 40 },
-  { name: 'Agastya', img: agastyaImg, heightPx: 44 },
-  { name: 'Decorators Best', img: dbImg, heightPx: 38 },
-  { name: 'Nismaaya Decor', img: nismaayaImg, heightPx: 34 },
-  { name: '18 Store', img: store18Img, heightPx: 34 },
-  { name: 'BIC', img: bicImg, heightPx: 44 },
-  { name: 'The Vedas', img: theVedasImg, heightPx: 44 },
-  { name: 'The Whole Lot', img: wholeLotImg, heightPx: 44 },
-  { name: 'Zeppico', img: zeppicoImg, heightPx: 36 },
-  { name: 'Curobags', img: curobagsImg, heightPx: 29 },
-  { name: 'Viyarrels', img: viyarrelsImg, heightPx: 34 },
-  { name: 'MLCPAS', img: mlcpasImg, heightPx: 40 },
-];
+const recItems = getRecognitionFor('proof');
+const supportItems = recItems.filter((item) => item.type === 'support');
+const pressItems = recItems.filter((item) => item.type === 'press');
 ---
 
 <section
@@ -56,32 +23,237 @@ const clients: LogoCell[] = [
   class="proof surface"
   data-theme="yellow"
   data-surface
-  aria-label="Brands we have worked with"
+  aria-labelledby="proof-heading"
   tabindex="-1"
 >
   <div class="grid proof__inner">
-    <ul class="proof__logos" role="list">
-      {
-        clients.map((client) => (
-          <li class="proof__cell">
-            {client.img ? (
+    <h2 id="proof-heading" class="proof__h2">
+      See what changed for<br />
+      <SquareStop tone="ink"><em class="serif">our&#160;clients</em></SquareStop>
+    </h2>
+
+    <!-- 1. Psylish case study bento -->
+    <article class="proof-psylish">
+      <div class="proof-psylish__copy">
+        <header class="proof__client-head">
+          <p class="proof__client-name">Psylish</p>
+          <p class="proof__client-meta">Fine jewellery, Hong Kong</p>
+        </header>
+
+        <div class="proof-psylish__metric">
+          <p class="proof-psylish__num">3.5×</p>
+          <p class="proof-psylish__sub">
+            more orders in the three months after we rebuilt their store
+          </p>
+        </div>
+
+        <p class="proof-psylish__lead">
+          Many people visited their store.<br />
+          Very few bought.
+        </p>
+      </div>
+
+      <div class="proof-psylish__media">
+        <img
+          src={psylishShowcase.src}
+          width={psylishShowcase.width}
+          height={psylishShowcase.height}
+          alt="Psylish Shopify store on desktop and phone"
+          loading="lazy"
+          decoding="async"
+          class="proof__img"
+        />
+      </div>
+
+      <div class="proof-psylish__compare">
+        <div
+          class="proof-bars"
+          role="img"
+          aria-label="Before and after order comparison: 1 order unit before versus 3.5 order units after"
+          data-proof-bars
+        >
+          <div class="proof-bars__col">
+            <div class="proof-bars__stack" aria-hidden="true">
+              <div class="proof-bars__tier proof-bars__tier--before">
+                <span class="proof-bars__cell"></span>
+                <span class="proof-bars__cell"></span>
+              </div>
+            </div>
+            <span class="proof-bars__label">Before</span>
+          </div>
+
+          <div class="proof-bars__col">
+            <div class="proof-bars__stack" aria-hidden="true">
+              <div class="proof-bars__tier proof-bars__tier--after proof-bars__tier--half" data-bar-tier="3">
+                <span class="proof-bars__cell"></span>
+                <span class="proof-bars__cell"></span>
+              </div>
+              <div class="proof-bars__tier proof-bars__tier--after" data-bar-tier="2">
+                <span class="proof-bars__cell"></span>
+                <span class="proof-bars__cell"></span>
+              </div>
+              <div class="proof-bars__tier proof-bars__tier--after" data-bar-tier="1">
+                <span class="proof-bars__cell"></span>
+                <span class="proof-bars__cell"></span>
+              </div>
+              <div class="proof-bars__tier proof-bars__tier--after" data-bar-tier="0">
+                <span class="proof-bars__cell"></span>
+                <span class="proof-bars__cell"></span>
+              </div>
+            </div>
+            <span class="proof-bars__label">After</span>
+          </div>
+        </div>
+
+        <p class="proof-psylish__ratio">
+          For every 1 order before, they got 3.5 after.
+        </p>
+      </div>
+    </article>
+
+    <!-- Payal featured quote on --c2 -->
+    <figure class="proof-quote">
+      <blockquote class="proof-quote__text">
+        “We had traffic, but visitors weren’t buying. Now our store brings us quality
+        leads that we turn into diamond sales, and it feels fast and premium.”
+      </blockquote>
+      <figcaption class="proof-quote__by">Payal, Founder, Psylish</figcaption>
+    </figure>
+
+    <!-- 2. Gem Blessings -->
+    <article class="proof-card proof-card--gem">
+      <div class="proof-card__copy proof-card__copy--gem">
+        <header class="proof__client-head">
+          <p class="proof__client-name">Gem Blessings</p>
+          <p class="proof__client-meta">Real gemstones, Udaipur</p>
+        </header>
+
+        <h3 class="proof-card__headline proof-card__headline--gem">
+          A gemstone store built for <SquareStop tone="accent"><em class="serif">trust</em></SquareStop>
+        </h3>
+        <p class="proof-card__body proof-card__body--gem">
+          Buying a gem online is a big step. We built a store where every stone is clear to
+          see and easy to check.
+        </p>
+
+        <ul class="proof-tags proof-tags--gem" role="list" aria-label="Services for Gem Blessings">
+          <li class="proof-tags__item">Website</li>
+        </ul>
+
+        <hr class="proof-card__rule" />
+
+        <figure class="proof-card__quote-wrap proof-card__quote-wrap--gem">
+          <blockquote class="proof-card__quote proof-card__quote--gem">
+            “And he actually delivered what was expected from him.”
+          </blockquote>
+          <figcaption class="proof-card__by">Harsh Ranka, Gem Blessings</figcaption>
+        </figure>
+      </div>
+
+      <div class="proof-card__media proof-card__media--gem">
+        <div class="proof-frames">
+          <div class="proof-frames__stage">
+            <div class="proof-frame-laptop">
+              <div class="proof-frame-laptop__bar" aria-hidden="true">
+                <span class="proof-frame-laptop__dot"></span>
+                <span class="proof-frame-laptop__dot"></span>
+                <span class="proof-frame-laptop__dot"></span>
+              </div>
               <img
-                src={client.img.src}
-                alt={client.name}
-                width={client.img.width}
-                height={client.img.height}
+                src={gemDesktopImg.src}
+                width={gemDesktopImg.width}
+                height={gemDesktopImg.height}
+                alt="Gem Blessings product page on desktop"
                 loading="lazy"
                 decoding="async"
-                class="proof__logo"
-                style={`--logo-h: ${client.heightPx ?? 36}px`}
+                class="proof__img"
               />
-            ) : (
-              <span class="proof__text">{client.name}</span>
-            )}
-          </li>
-        ))
-      }
-    </ul>
+            </div>
+
+            <div class="proof-frame-phone">
+              <div class="proof-frame-phone__screen">
+                <img
+                  src={gemPhoneImg.src}
+                  width={gemPhoneImg.width}
+                  height={gemPhoneImg.height}
+                  alt="Gem Blessings product page on mobile"
+                  loading="lazy"
+                  decoding="async"
+                  class="proof-frame-phone__img"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Luxury Handicrafts -->
+    <article class="proof-card proof-card--luxury">
+      <div class="proof-card__media proof-card__media--blue">
+        <img
+          src={luxuryShowcase.src}
+          width={luxuryShowcase.width}
+          height={luxuryShowcase.height}
+          alt="Luxury Handicrafts Shopify store on desktop and phone"
+          loading="lazy"
+          decoding="async"
+          class="proof__img"
+        />
+      </div>
+
+      <div class="proof-card__copy">
+        <header class="proof__client-head">
+          <p class="proof__client-name">Luxury Handicrafts</p>
+          <p class="proof__client-meta">Handmade furniture</p>
+        </header>
+
+        <h3 class="proof-card__headline">
+          Sales went up in the first month after their new store opened
+        </h3>
+
+        <figure class="proof-card__quote-wrap">
+          <blockquote class="proof-card__quote">
+            “Working with them completely transformed our Shopify store. Sales improved within
+            the first month after launch.”
+          </blockquote>
+          <figcaption class="proof-card__by">Chirag Jain, Luxury Handicrafts IND</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- 4. Brand logos carousel (4 on desktop, 2 on mobile) -->
+    <div class="proof__brands">
+      <BrandsSlider />
+    </div>
+
+    <!-- 5. CTA & Recognition -->
+    <div class="proof__footer">
+      <a class="proof__cta" href="/contact">Book a free call</a>
+
+      {(supportItems.length > 0 || pressItems.length > 0) && (
+        <p class="proof__recognition">
+          {supportItems.length > 0 && (
+            <>
+              Supported by{' '}
+              {supportItems.map((item, idx) => (
+                <>
+                  {idx > 0 && ' and '}
+                  {item.name}
+                </>
+              ))}
+              .{' '}
+            </>
+          )}
+          {pressItems.map((item) => (
+            <>
+              {item.detail ? `${item.detail} ` : ''}
+              {item.name}.
+            </>
+          ))}
+        </p>
+      )}
+    </div>
   </div>
 </section>
 
@@ -91,60 +263,625 @@ const clients: LogoCell[] = [
     z-index: 2;
     background-color: var(--c10);
     color: var(--ink);
-    padding-block: clamp(48px, 8svh, 96px);
+    scroll-margin-top: 80px;
+    padding-block: clamp(44px, 7svh, 96px);
+    font-family: var(--f-body);
   }
 
   .proof__inner {
-    row-gap: var(--gap-m);
+    row-gap: clamp(22px, 2.8vw, 36px);
   }
 
-  .proof__logos {
+  .proof__h2 {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--ink);
-    border-left: 1px solid var(--ink);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(42px, 6.2vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
 
-  .proof__cell {
+  .proof__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .proof__client-head {
+    display: grid;
+    gap: 2px;
+  }
+
+  .proof__client-name {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(19px, 1.45vw, 22px);
+    line-height: 1.2;
+  }
+
+  .proof__client-meta {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .proof__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ── Psylish bento card ── */
+  .proof-psylish {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--ink);
+    background-color: var(--c10);
+  }
+
+  .proof-psylish__media {
+    order: -1;
+    background-color: #3d1235;
+    border-bottom: 1px solid var(--ink);
     display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 92px;
-    padding: 14px 4px;
-    border-right: 1px solid var(--ink);
+    align-items: flex-end;
+  }
+
+  .proof-psylish__copy {
+    display: grid;
+    align-content: space-between;
+    gap: clamp(20px, 2.4vw, 32px);
+    padding: clamp(20px, 2.8vw, 40px);
     border-bottom: 1px solid var(--ink);
   }
 
-  .proof__logo {
-    display: block;
-    height: var(--logo-h, 36px);
-    width: auto;
-    max-width: 65%;
-    object-fit: contain;
-    pointer-events: none;
+  .proof-psylish__metric {
+    display: grid;
+    gap: clamp(8px, 1vw, 14px);
   }
 
-  .proof__text {
+  .proof-psylish__num {
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: clamp(19px, 2vw, 25px);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    text-align: center;
+    font-size: clamp(68px, 8.8vw, 132px);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
   }
 
+  .proof-psylish__sub {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(21px, 2.1vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    max-width: 24ch;
+  }
+
+  .proof-psylish__lead {
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .proof-psylish__compare {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 2.4vw, 32px);
+    padding: clamp(20px, 2.4vw, 34px);
+  }
+
+  .proof-bars {
+    --bar-u: 32px;
+    --bar-w: clamp(84px, 7.5vw, 110px);
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(18px, 2.4vw, 32px);
+  }
+
+  .proof-bars__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .proof-bars__stack {
+    display: flex;
+    flex-direction: column;
+    width: var(--bar-w);
+  }
+
+  .proof-bars__tier {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: var(--bar-u);
+    border: 1px solid var(--ink);
+  }
+
+  .proof-bars__tier + .proof-bars__tier {
+    border-top: 0;
+  }
+
+  .proof-bars__tier--half {
+    height: calc(var(--bar-u) * 0.5);
+  }
+
+  .proof-bars__tier--before {
+    background-color: var(--paper);
+  }
+
+  .proof-bars__tier--after {
+    background-color: var(--accent);
+  }
+
+  .proof-bars__cell + .proof-bars__cell {
+    border-left: 1px solid var(--ink);
+  }
+
+  .proof-bars__label {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .proof-psylish__ratio {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(17px, 1.3vw, 20px);
+    line-height: 1.25;
+    max-width: 15ch;
+  }
+
+  /* One-shot stagger animation for After orange bars */
+  :global(html.js) .proof.is-anim-ready [data-bar-tier] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.28s var(--ease),
+      transform 0.28s var(--ease);
+  }
+
+  :global(html.js) .proof.is-anim-ready [data-bar-tier='0'] {
+    transition-delay: 0s;
+  }
+
+  :global(html.js) .proof.is-anim-ready [data-bar-tier='1'] {
+    transition-delay: 0.2s;
+  }
+
+  :global(html.js) .proof.is-anim-ready [data-bar-tier='2'] {
+    transition-delay: 0.4s;
+  }
+
+  :global(html.js) .proof.is-anim-ready [data-bar-tier='3'] {
+    transition-delay: 0.6s;
+  }
+
+  :global(html.js) .proof.is-anim-ready .proof-bars.is-visible [data-bar-tier] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Payal dark quote block ── */
+  .proof-quote {
+    margin: 0;
+    padding: clamp(24px, 3.2vw, 46px);
+    background-color: var(--c2);
+    color: var(--paper);
+    border: 1px solid var(--ink);
+  }
+
+  .proof-quote__text {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(27px, 3.33vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .proof-quote__by {
+    margin-top: clamp(14px, 1.6vw, 22px);
+    font-size: clamp(16px, 1.15vw, 18px);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  /* ── Gem Blessings & Luxury case cards ── */
+  .proof-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--ink);
+  }
+
+  .proof-card__media {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .proof-card--gem .proof-card__media--gem {
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--c1);
+    padding: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 0;
+  }
+
+  .proof-frames {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .proof-frames__stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    min-height: calc(34cqw * 1.984 + 14px);
+  }
+
+  .proof-frame-laptop {
+    width: 78cqw;
+    border: 1px solid var(--ink);
+    background-color: #fff;
+  }
+
+  .proof-frame-laptop__bar {
+    height: 12px;
+    background-color: var(--paper);
+    border-bottom: 1px solid var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .proof-frame-laptop__dot {
+    width: 4px;
+    height: 4px;
+    border: 1px solid var(--ink);
+  }
+
+  .proof-frame-phone {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 34cqw;
+    border: clamp(4px, 0.55cqw, 8px) solid var(--ink);
+    border-radius: clamp(14px, 1.8cqw, 24px);
+    background-color: var(--ink);
+    overflow: hidden;
+  }
+
+  .proof-frame-phone__screen {
+    border-radius: clamp(10px, 1.25cqw, 17px);
+    overflow: hidden;
+    background-color: #fff;
+    aspect-ratio: 500 / 992;
+  }
+
+  .proof-frame-phone__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .proof-card--luxury .proof-card__media {
+    background-color: #5d9dc5;
+  }
+
+  .proof-card__copy {
+    display: grid;
+    align-content: start;
+    gap: clamp(14px, 1.6vw, 22px);
+    padding: clamp(20px, 2.8vw, 40px);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .proof-card__copy--gem {
+    align-content: center;
+    gap: 0;
+  }
+
+  .proof-card__headline {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(26px, 2.5vw, 38px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+
+  .proof-card__headline--gem {
+    margin-top: clamp(16px, 1.8vw, 24px);
+  }
+
+  .proof-card__headline--gem em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .proof-card__body {
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .proof-card__body--gem {
+    margin-top: clamp(12px, 1.3vw, 18px);
+    font-weight: 600;
+  }
+
+  .proof-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proof-tags--gem {
+    margin-top: clamp(14px, 1.5vw, 20px);
+  }
+
+  .proof-tags__item {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background-color: var(--paper);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .proof-card__rule {
+    width: 100%;
+    height: 1px;
+    margin: 40px 0 24px;
+    border: 0;
+    background-color: var(--ink);
+  }
+
+  .proof-card__quote-wrap {
+    margin: clamp(4px, 0.8vw, 10px) 0 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .proof-card__quote-wrap--gem {
+    margin-top: 0;
+    gap: 12px;
+  }
+
+  .proof-card__quote {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(20px, 1.74vw, 25px);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+  }
+
+  .proof-card__quote--gem {
+    font-weight: 400;
+    font-size: clamp(17px, 1.5vw, 23px);
+    line-height: 1.32;
+  }
+
+  .proof-card__by {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .proof-card__link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .proof-card__link:hover,
+  .proof-card__link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ── Client logos carousel wrapper ── */
+  .proof__brands {
+    margin-top: clamp(4px, 0.8vw, 12px);
+  }
+
+  /* ── Bottom CTA & recognition ── */
+  .proof__footer {
+    display: grid;
+    gap: clamp(14px, 1.5vw, 20px);
+    justify-items: start;
+  }
+
+  .proof__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 24px;
+    background-color: var(--accent);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .proof__cta:hover,
+  .proof__cta:focus-visible {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .proof__recognition {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  /* ── Tablet & Desktop (>= 768px) ── */
   @media (min-width: 768px) {
-    .proof__logos {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .proof-psylish {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
 
-    .proof__cell {
-      min-height: clamp(104px, 12vw, 148px);
-      padding: 18px 8px;
+    .proof-psylish__copy {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      border-bottom: 0;
+      border-right: 1px solid var(--ink);
+    }
+
+    .proof-psylish__media {
+      order: 0;
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .proof-psylish__compare {
+      grid-column: 2;
+      grid-row: 2;
+      justify-content: flex-start;
+    }
+
+    .proof-card--gem {
+      grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    }
+
+    .proof-card--gem .proof-card__media--gem {
+      border-top: 0;
+      border-left: 1px solid var(--ink);
+    }
+
+    .proof-frames {
+      padding: 40px;
+    }
+
+    .proof-frames__stage {
+      min-height: calc(26cqw * 1.984 + 20px);
+    }
+
+    .proof-frame-laptop {
+      width: 72cqw;
+    }
+
+    .proof-frame-phone {
+      width: 26cqw;
+    }
+
+    .proof-card--luxury {
+      grid-template-columns: minmax(0, 53fr) minmax(0, 47fr);
+    }
+
+    .proof-card--luxury .proof-card__media {
+      border-bottom: 0;
+      border-right: 1px solid var(--ink);
+    }
+
+    .proof__cta {
+      width: fit-content;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .proof-frames {
+      padding: 64px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .proof.is-anim-ready [data-bar-tier] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      transition-delay: 0s !important;
     }
   }
 </style>
+
+<script>
+  const section = document.getElementById('proof');
+  if (section) {
+    const cta = section.querySelector<HTMLAnchorElement>('.proof__cta');
+    const bars = section.querySelector<HTMLElement>('[data-proof-bars]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    cta?.addEventListener('click', (e) => {
+      if (cta.getAttribute('href') === '#') e.preventDefault();
+    });
+
+    if (bars && !reducedMotion && 'IntersectionObserver' in window) {
+      section.classList.add('is-anim-ready');
+
+      const showBars = () => {
+        bars.classList.add('is-visible');
+        io.unobserve(bars);
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const cutoff = (window.innerHeight || 850) * 0.94;
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top < cutoff) {
+              showBars();
+            }
+          }
+        },
+        { threshold: 0.25 },
+      );
+
+      if (bars.getBoundingClientRect().top < (window.innerHeight || 850) * 0.94) {
+        bars.classList.add('is-visible');
+      } else {
+        io.observe(bars);
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (
+            !bars.classList.contains('is-visible') &&
+            bars.getBoundingClientRect().top < (window.innerHeight || 850) * 0.94
+          ) {
+            showBars();
+          }
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>

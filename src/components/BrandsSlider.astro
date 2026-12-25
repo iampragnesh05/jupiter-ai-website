@@ -1,0 +1,397 @@
+---
+/**
+ * 18-brand monochrome logo carousel (4 per view on >= 768px, 2 per view on mobile)
+ * with prev/next square arrow controls, keyboard navigation, and touch swipe.
+ */
+import psylishImg from '../assets/client-logos/psylish.webp';
+import luxuryImg from '../assets/client-logos/luxury-handicrafts.webp';
+import gemblessingsImg from '../assets/client-logos/gemblessings.webp';
+import astraImg from '../assets/client-logos/astra-by-ayushi.webp';
+import notiqueImg from '../assets/client-logos/notique-studio.webp';
+import lakecityImg from '../assets/client-logos/lakecity-handicrafts.webp';
+import pankhImg from '../assets/client-logos/pankh-by-divine.webp';
+import agastyaImg from '../assets/client-logos/agastya.webp';
+import dbImg from '../assets/client-logos/decorators-best.webp';
+import nismaayaImg from '../assets/client-logos/nismaaya-decor.webp';
+import store18Img from '../assets/client-logos/18-store.webp';
+import bicImg from '../assets/client-logos/bic.webp';
+import theVedasImg from '../assets/client-logos/the-vedas.svg';
+import wholeLotImg from '../assets/client-logos/the-whole-lot.webp';
+import zeppicoImg from '../assets/client-logos/zeppico.webp';
+import curobagsImg from '../assets/client-logos/curobags.webp';
+import viyarrelsImg from '../assets/client-logos/viyarrels.webp';
+import mlcpasImg from '../assets/client-logos/mlcpas.webp';
+
+interface LogoCell {
+  name: string;
+  img?: ImageMetadata;
+  /** Optical height in px (within 28..44px) so wide and stacked marks feel equal in weight. */
+  heightPx?: number;
+}
+
+interface Props {
+  sharp?: boolean;
+}
+
+const { sharp = false } = Astro.props;
+
+const clients: LogoCell[] = [
+  { name: 'Psylish', img: psylishImg, heightPx: 30 },
+  { name: 'Luxury Handicrafts', img: luxuryImg, heightPx: 42 },
+  { name: 'Gemblessings', img: gemblessingsImg, heightPx: 44 },
+  { name: 'Astra By Ayushi', img: astraImg, heightPx: 40 },
+  { name: 'Notique Studio', img: notiqueImg, heightPx: 29 },
+  { name: 'LakeCity Handicrafts', img: lakecityImg, heightPx: 38 },
+  { name: 'Pankh by Divine', img: pankhImg, heightPx: 40 },
+  { name: 'Agastya', img: agastyaImg, heightPx: 44 },
+  { name: 'Decorators Best', img: dbImg, heightPx: 38 },
+  { name: 'Nismaaya Decor', img: nismaayaImg, heightPx: 34 },
+  { name: '18 Store', img: store18Img, heightPx: 34 },
+  { name: 'BIC', img: bicImg, heightPx: 44 },
+  { name: 'The Vedas', img: theVedasImg, heightPx: 44 },
+  { name: 'The Whole Lot', img: wholeLotImg, heightPx: 44 },
+  { name: 'Zeppico', img: zeppicoImg, heightPx: 36 },
+  { name: 'Curobags', img: curobagsImg, heightPx: 29 },
+  { name: 'Viyarrels', img: viyarrelsImg, heightPx: 34 },
+  { name: 'MLCPAS', img: mlcpasImg, heightPx: 40 },
+];
+---
+
+<div class:list={['brands', sharp && 'brands--sharp']} data-brands-carousel>
+  <div class="brands__head">
+    <h3 class="brands__heading">Some of the brands we’ve worked with</h3>
+
+    <div class="brands__nav" aria-label="Browse client brands">
+      <button
+        type="button"
+        class="brands__arrow"
+        data-brands-prev
+        aria-label="Previous brands"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path
+            d="M16 10H4M9 5l-5 5 5 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="square"
+          />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="brands__arrow"
+        data-brands-next
+        aria-label="Next brands"
+      >
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path
+            d="M4 10h12M11 5l5 5-5 5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="square"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <p class="visually-hidden" aria-live="polite" data-brands-status></p>
+
+  <div class="brands__viewport" data-brands-viewport>
+    <ul class="brands__logos" role="list" data-brands-track>
+      {
+        clients.map((client) => (
+          <li class="brands__cell">
+            {client.img ? (
+              <img
+                src={client.img.src}
+                alt={client.name}
+                width={client.img.width}
+                height={client.img.height}
+                loading="lazy"
+                decoding="async"
+                class="brands__logo"
+                style={`--logo-h: ${client.heightPx ?? 36}px`}
+              />
+            ) : (
+              <span class="brands__text">{client.name}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .brands {
+    display: grid;
+    gap: clamp(14px, 1.6vw, 20px);
+    width: 100%;
+  }
+
+  .brands__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brands__heading {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(20px, 1.6vw, 24px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brands__nav {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  :global(html.js) .brands__nav {
+    display: inline-flex;
+  }
+
+  .brands__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background-color: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      opacity var(--dur-fast) var(--ease);
+  }
+
+  .brands--sharp .brands__arrow {
+    border-radius: 0;
+  }
+
+  .brands__arrow svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .brands__arrow:hover:not(:disabled),
+  .brands__arrow:focus-visible:not(:disabled) {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .brands__arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .brands__viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .brands__logos {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+  }
+
+  .brands__cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+    padding: 14px 4px;
+    border-right: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  :global(html.js) .brands__viewport {
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    border-left: 1px solid var(--ink);
+  }
+
+  :global(html.js) .brands__logos {
+    display: flex;
+    flex-wrap: nowrap;
+    border: 0;
+    transform: translateX(0);
+    transition: transform 0.35s var(--ease);
+  }
+
+  :global(html.js) .brands__logos .brands__cell {
+    flex: 0 0 50%;
+    box-sizing: border-box;
+    border-bottom: 0;
+  }
+
+  .brands__logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: var(--logo-h, 36px);
+    max-width: 65%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .brands__text {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .brands__logos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    :global(html.js) .brands__logos .brands__cell {
+      flex: 0 0 25%;
+    }
+
+    .brands__cell {
+      min-height: clamp(104px, 12vw, 148px);
+      padding: 18px 8px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-brands-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-brands-track]');
+    const viewport = carousel.querySelector<HTMLElement>('[data-brands-viewport]');
+    const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-brands-prev]');
+    const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-brands-next]');
+    const statusEl = carousel.querySelector<HTMLElement>('[data-brands-status]');
+    const totalSlides = track?.children.length ?? 0;
+
+    if (!track || !viewport || !prevBtn || !nextBtn || totalSlides === 0) return;
+
+    let pageIdx = 0;
+
+    const getPerView = () => (window.innerWidth >= 768 ? 4 : 2);
+    const getStops = (perView: number) => {
+      const maxStart = Math.max(0, totalSlides - perView);
+      const stops: number[] = [];
+      for (let i = 0; i < maxStart; i += perView) {
+        stops.push(i);
+      }
+      if (stops[stops.length - 1] !== maxStart) {
+        stops.push(maxStart);
+      }
+      return stops;
+    };
+
+    const renderSlide = (announce = false) => {
+      const perView = getPerView();
+      const stops = getStops(perView);
+      pageIdx = Math.max(0, Math.min(pageIdx, stops.length - 1));
+      const start = stops[pageIdx];
+      const stepPct = 100 / perView;
+      track.style.transform = `translateX(-${start * stepPct}%)`;
+      prevBtn.disabled = pageIdx === 0;
+      nextBtn.disabled = pageIdx >= stops.length - 1;
+      if (announce && statusEl) {
+        statusEl.textContent = `Showing brands ${start + 1} to ${Math.min(start + perView, totalSlides)} of ${totalSlides}`;
+      }
+    };
+
+    const go = (delta: number) => {
+      const stops = getStops(getPerView());
+      const nextIdx = Math.max(0, Math.min(pageIdx + delta, stops.length - 1));
+      if (nextIdx !== pageIdx) {
+        pageIdx = nextIdx;
+        renderSlide(true);
+      }
+    };
+
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        go(1);
+      }
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    viewport.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          go(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true },
+    );
+
+    let lastPerView = getPerView();
+    window.addEventListener('resize', () => {
+      const curPerView = getPerView();
+      if (curPerView !== lastPerView) {
+        const oldStart = getStops(lastPerView)[pageIdx] ?? 0;
+        lastPerView = curPerView;
+        const newStops = getStops(curPerView);
+        pageIdx = newStops.findIndex((s) => s >= oldStart);
+        if (pageIdx === -1) pageIdx = newStops.length - 1;
+        renderSlide(false);
+      }
+    });
+
+    if ('IntersectionObserver' in window) {
+      const logoIo = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            carousel.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => {
+              img.loading = 'eager';
+            });
+            logoIo.disconnect();
+          }
+        },
+        { rootMargin: '200px 0px' },
+      );
+      logoIo.observe(carousel);
+    }
+
+    renderSlide(false);
+  });
+</script>

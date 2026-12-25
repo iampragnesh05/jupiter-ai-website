@@ -1,11 +1,422 @@
 ---
-import Chapter from '../components/Chapter.astro';
-import Placeholder from '../components/Placeholder.astro';
-import { getChapter } from '../data/site';
+/**
+ * Section 6: Questions / FAQ (#pricing) on --paper (#f4efe8).
+ * Replaces the Section 6 placeholder directly below Proof (#proof).
+ */
+import SquareStop from '../components/SquareStop.astro';
+import ArrowLink from '../components/ArrowLink.astro';
 
-const chapter = getChapter('pricing');
+interface FaqItem {
+  id: string;
+  question: string;
+  linesBefore: string[];
+  bullets?: string[];
+  linesAfter?: string[];
+}
+
+const faqs: FaqItem[] = [
+  {
+    id: 'faq-new-brand',
+    question: 'My brand is new, with few or no orders. Can you still help?',
+    linesBefore: [
+      'Yes. Jupiter AI is built for brands like yours.',
+      'You bring a product that’s ready to sell.',
+      'We help people find it and trust it.',
+    ],
+  },
+  {
+    id: 'faq-deliverables',
+    question: 'What do you actually make for me?',
+    linesBefore: ['Only what you need. We can:'],
+    bullets: [
+      'Write your brand story',
+      'Design your logo, packs and labels',
+      'Build your Shopify store or website',
+      'Make your Instagram posts and reel ideas',
+      'Set up your brand details on Google',
+    ],
+    linesAfter: ['Pick one thing, or let us do it all.'],
+  },
+  {
+    id: 'faq-timeline',
+    question: 'How long does it take?',
+    linesBefore: [
+      'It depends on what you need.',
+      'A small fix is quicker than full brand work.',
+      'On the free call, we’ll give you a clear date.',
+    ],
+  },
+  {
+    id: 'faq-cost',
+    question: 'How much does it cost?',
+    linesBefore: [
+      'It depends on what you need.',
+      'You only pay for the work you choose.',
+      'On the free call, we’ll tell you the exact price.',
+    ],
+  },
+  {
+    id: 'faq-sales',
+    question: 'Do you promise sales?',
+    linesBefore: [
+      'No. Nobody can honestly promise sales.',
+      'We make your brand easy to find and trust.',
+      'Psylish got 3.5× more orders after we rebuilt their store.',
+      'That was in the three months after.',
+      'Every brand is different, so results will be too.',
+    ],
+  },
+  {
+    id: 'faq-existing',
+    question: 'I already have a logo or a website. Do I start again?',
+    linesBefore: [
+      'No. If something works, we keep it.',
+      'We only fix what isn’t working.',
+      'Sometimes a few small changes are enough.',
+    ],
+  },
+  {
+    id: 'faq-geography',
+    question: 'Do you only work with Indian brands?',
+    linesBefore: [
+      'No. Most of our clients are in India.',
+      'We’ve also worked with a jewellery brand in Hong Kong.',
+    ],
+  },
+];
 ---
 
-<Chapter {...chapter}>
-  <Placeholder />
-</Chapter>
+<section
+  id="pricing"
+  class="faq surface"
+  data-theme="paper"
+  data-surface
+  aria-labelledby="questions-heading"
+  tabindex="-1"
+>
+  <div class="grid faq__inner">
+    <h2 id="questions-heading" class="faq__h2">
+      <SquareStop tone="accent">Questions</SquareStop>
+    </h2>
+
+    <div class="faq__banner">
+      <div class="faq__banner-copy">
+        <p class="faq__banner-title">
+          Not sure what you need? That’s <SquareStop tone="accent"><em class="serif">fine</em></SquareStop>
+        </p>
+        <p class="faq__banner-line">Tell us about your product and what’s not working.</p>
+        <p class="faq__banner-line">We’ll tell you what to fix first.</p>
+      </div>
+
+      <a class="faq__cta" href="/contact">Book a free call</a>
+    </div>
+
+    <div class="faq__list">
+      {
+        faqs.map((item, idx) => {
+          const isOpen = idx === 0;
+          const btnId = `${item.id}-btn`;
+          const panelId = `${item.id}-panel`;
+          return (
+            <div class="faq__item" data-faq-item>
+              <h3 class="faq__q-wrap">
+                <button
+                  type="button"
+                  id={btnId}
+                  class="faq__trigger"
+                  aria-expanded={isOpen ? 'true' : 'false'}
+                  aria-controls={panelId}
+                  data-faq-trigger
+                >
+                  <span class="faq__q">{item.question}</span>
+                  <span class="faq__icon" aria-hidden="true">
+                    <span class="faq__bar faq__bar--h" />
+                    <span class="faq__bar faq__bar--v" />
+                  </span>
+                </button>
+              </h3>
+
+              <div
+                id={panelId}
+                class="faq__panel"
+                role="region"
+                aria-labelledby={btnId}
+                hidden={!isOpen}
+                data-faq-panel
+              >
+                <div class="faq__answer">
+                  {item.linesBefore.map((line) => (
+                    <p class="faq__line">{line}</p>
+                  ))}
+
+                  {item.bullets && (
+                    <ul class="faq__bullets">
+                      {item.bullets.map((b) => (
+                        <li>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.linesAfter?.map((line) => (
+                    <p class="faq__line">{line}</p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <p class="faq__more">
+      Still not sure?{' '}
+      <ArrowLink href="/about" label="Read about us" />
+    </p>
+  </div>
+</section>
+
+<style>
+  .faq {
+    position: relative;
+    z-index: 2;
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-margin-top: 80px;
+    padding-block: clamp(56px, 8svh, 112px);
+    font-family: var(--f-body);
+  }
+
+  .faq__inner {
+    row-gap: clamp(24px, 3.2vw, 44px);
+  }
+
+  .faq__h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(46px, 5.4vw, 82px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  /* ── Top callout box ── */
+  .faq__banner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: clamp(22px, 3.2vw, 44px);
+    border: 1px solid var(--ink);
+    background-color: var(--paper);
+  }
+
+  .faq__banner-copy {
+    min-width: 0;
+  }
+
+  .faq__banner-title {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(26px, 2.7vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+
+  .faq__banner-title em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .faq__banner-line {
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .faq__banner-line + .faq__banner-line {
+    margin-top: 2px;
+  }
+
+  .faq__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 28px;
+    background-color: var(--accent);
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .faq__cta:hover,
+  .faq__cta:focus-visible {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ── Accordion list ── */
+  .faq__list {
+    margin-top: clamp(8px, 1.2vw, 16px);
+    border-top: 1px solid var(--ink);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .faq__q-wrap {
+    margin: 0;
+  }
+
+  .faq__trigger {
+    width: 100%;
+    min-height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: clamp(16px, 2vw, 24px) 0;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faq__trigger:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .faq__q {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(19px, 1.6vw, 24px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .faq__icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .faq__bar {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background-color: currentColor;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s var(--ease);
+  }
+
+  .faq__bar--h {
+    width: 16px;
+    height: 2px;
+  }
+
+  .faq__bar--v {
+    width: 2px;
+    height: 16px;
+  }
+
+  .faq__trigger[aria-expanded='true'] .faq__bar--v {
+    opacity: 0;
+  }
+
+  .faq__panel {
+    padding-bottom: clamp(20px, 2.4vw, 30px);
+  }
+
+  .faq__panel[hidden] {
+    display: none;
+  }
+
+  /* Without JS, keep all answers visible and readable */
+  :global(html:not(.js)) .faq__panel[hidden] {
+    display: block;
+  }
+
+  .faq__answer {
+    display: grid;
+    gap: 10px;
+    max-width: 68ch;
+    font-weight: 400;
+    font-size: clamp(16px, 1.25vw, 19px);
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .faq__line {
+    margin: 0;
+  }
+
+  .faq__bullets {
+    margin: 2px 0;
+    padding-left: 1.35em;
+    list-style: disc;
+    display: grid;
+    gap: 6px;
+  }
+
+  .faq__more {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 8px;
+    font-family: var(--f-body);
+    font-size: clamp(17px, 1.3vw, 19px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    .faq__banner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+  }
+</style>
+
+<script>
+  const faqSection = document.getElementById('pricing');
+  if (faqSection) {
+    const cta = faqSection.querySelector<HTMLAnchorElement>('.faq__cta');
+    cta?.addEventListener('click', (e) => {
+      if (cta.getAttribute('href') === '#') e.preventDefault();
+    });
+
+    const triggers = Array.from(faqSection.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]'));
+    for (const btn of triggers) {
+      btn.addEventListener('click', () => {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        panel.hidden = expanded;
+      });
+    }
+  }
+</script>

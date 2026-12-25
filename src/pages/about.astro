@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import WhyJupiter from '../chapters/WhyJupiter.astro';
+import WhyWeExist from '../chapters/WhyWeExist.astro';
+import TheFounder from '../chapters/TheFounder.astro';
+---
+
+<Base
+  title="About — Jupiter AI"
+  description="Why Jupiter AI? A big name for brands that start small. We share what we know, take responsibility for the hard work, and help emerging brands grow."
+>
+  <Fragment slot="head">
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/aboutus/about-hero-jupiter-2400.webp"
+      media="(min-width: 768px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/aboutus/about-hero-jupiter-1200.webp"
+      media="(max-width: 767.98px)"
+      fetchpriority="high"
+    />
+  </Fragment>
+  <main id="main" tabindex="-1" data-inert-when-menu>
+    <WhyJupiter />
+    <WhyWeExist />
+    <TheFounder />
+  </main>
+  <Footer />
+</Base>

@@ -5,6 +5,7 @@
  * the transition after the banner remains unchanged. Normal scroll only.
  */
 import SquareStop from '../components/SquareStop.astro';
+import ArrowLink from '../components/ArrowLink.astro';
 ---
 
 <section
@@ -66,6 +67,10 @@ import SquareStop from '../components/SquareStop.astro';
           <SquareStop tone="accent"><em class="serif">order</em></SquareStop>
         </span>
       </h2>
+    </div>
+
+    <div class="leak__more">
+      <ArrowLink href="/who-we-help" label="See who we help" />
     </div>
   </div>
 </section>
@@ -250,6 +255,10 @@ import SquareStop from '../components/SquareStop.astro';
     font-weight: 400;
     letter-spacing: -0.01em;
     color: var(--ink);
+  }
+
+  .leak__more {
+    justify-self: start;
   }
 
   /* -------- Motion: calm staggered reveals, zero animation with reduced motion or no JS -------- */

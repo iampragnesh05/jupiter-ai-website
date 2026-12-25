@@ -1,0 +1,643 @@
+---
+import Base from '../layouts/Base.astro';
+import SquareStop from '../components/SquareStop.astro';
+import FinalCta from '../chapters/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+
+interface BeliefRow {
+  num: string;
+  belief: string;
+  meaning: string;
+}
+
+interface SoundRow {
+  say: string;
+  dontSay: string;
+}
+
+const beliefs: BeliefRow[] = [
+  {
+    num: '01',
+    belief: 'Only the truth.',
+    meaning: 'We shape how people see your brand, based on what your brand really is.',
+  },
+  {
+    num: '02',
+    belief: 'Buyers check before they buy.',
+    meaning: 'We look at your brand the way a buyer does: search, Instagram, reviews.',
+  },
+  {
+    num: '03',
+    belief: 'One brand, everywhere.',
+    meaning: 'Your pack, store and Instagram will tell the same story.',
+  },
+  {
+    num: '04',
+    belief: 'We teach as we go.',
+    meaning: 'You’ll understand every change we make, and why.',
+  },
+  {
+    num: '05',
+    belief: 'First things first.',
+    meaning: 'We fix what matters most before anything else.',
+  },
+];
+
+const soundRows: SoundRow[] = [
+  {
+    say: 'More people will trust you.',
+    dontSay: 'We’ll optimise your brand equity.',
+  },
+  {
+    say: 'People can find you easily.',
+    dontSay: 'We’ll maximise your digital visibility.',
+  },
+  {
+    say: 'Here’s what to fix first.',
+    dontSay: 'Here’s our holistic transformation roadmap.',
+  },
+  {
+    say: 'Your brand will look the same everywhere.',
+    dontSay: 'We’ll create an omnichannel brand ecosystem.',
+  },
+  {
+    say: 'We’ll explain every change.',
+    dontSay: 'Leverage our proprietary methodology.',
+  },
+];
+---
+
+<Base
+  title="What we believe — Jupiter AI"
+  description="A small brand shouldn’t need a big budget, a famous name or a massive team to earn people’s trust. Everything we do starts here."
+>
+  <main id="main" tabindex="-1" data-inert-when-menu data-believe-page>
+    <!-- SECTION 1: TOP -->
+    <section
+      id="what-we-believe-top"
+      class="believe-top surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="believe-top-heading"
+      tabindex="-1"
+    >
+      <div class="grid believe-top__inner">
+        <p class="believe-top__label">What we believe</p>
+
+        <h1 id="believe-top-heading" class="believe-top__h1">
+          A small brand shouldn’t need a big budget, a famous name or a massive team to earn
+          people’s <SquareStop tone="accent"><em class="serif">trust</em></SquareStop>
+        </h1>
+
+        <p class="believe-top__line">Everything we do starts here.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BELIEFS -->
+    <section
+      id="beliefs"
+      class="beliefs surface"
+      data-theme="paper"
+      data-surface
+      aria-label="Our five beliefs"
+      tabindex="-1"
+    >
+      <div class="grid beliefs__inner">
+        <div class="beliefs__head" aria-hidden="true">
+          <span />
+          <span class="beliefs__col-label">What we believe</span>
+          <span class="beliefs__col-label">What it means for you</span>
+        </div>
+
+        <ol class="beliefs__list" data-belief-list>
+          {
+            beliefs.map((row) => (
+              <li class="belief-row" data-belief-row>
+                <span class="belief-row__num">{row.num}</span>
+                <p class="belief-row__belief">{row.belief}</p>
+                <p class="belief-row__meaning">{row.meaning}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW WE SOUND -->
+    <section
+      id="how-we-sound"
+      class="sound surface"
+      data-theme="yellow"
+      data-surface
+      aria-labelledby="sound-heading"
+      tabindex="-1"
+    >
+      <div class="grid sound__inner">
+        <h2 id="sound-heading" class="sound__h2">
+          How we <SquareStop tone="ink"><em class="serif">sound</em></SquareStop>
+        </h2>
+
+        <p class="sound__line">We keep it simple, so you always know what we mean.</p>
+
+        <div class="sound__table">
+          <div class="sound__head" aria-hidden="true">
+            <span class="sound__col-label">We say</span>
+            <span class="sound__col-label">We don’t say</span>
+          </div>
+
+          <ul role="list" class="sound__list" data-sound-list>
+            {
+              soundRows.map((row) => (
+                <li class="sound-row" data-sound-row>
+                  <p class="sound-row__say">{row.say}</p>
+                  <p class="sound-row__dont">{row.dontSay}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <p class="sound__closing">
+          If we ever sound complicated, tell us. We’ll say it again, simply.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FOUNDER LINE -->
+    <section
+      id="founder-line"
+      class="founder-line surface"
+      data-theme="blue"
+      data-surface
+      aria-label="Founder quote"
+      tabindex="-1"
+    >
+      <div class="grid founder-line__inner">
+        <div class="founder-line__row">
+          <img
+            src="/aboutus/pragnesh-founder-800.webp"
+            alt="Pragnesh Shrimal, founder of Jupiter AI"
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class="founder-line__photo"
+          />
+
+          <div class="founder-line__content">
+            <blockquote class="founder-line__quote">
+              “Build something meaningful. Become someone <em class="serif">remarkable</em>.”
+            </blockquote>
+            <p class="founder-line__byline">Pragnesh Shrimal, Founder, Jupiter AI</p>
+            <a class="founder-line__link" href="/about#the-founder">
+              <span class="founder-line__link-text">
+                Read Pragnesh’s story <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FINAL CALL -->
+    <FinalCta showAlt={false} animate={true} />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  [data-believe-page] {
+    font-family: var(--f-body);
+    color: #201e1f;
+  }
+
+  [data-believe-page] * {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* ── SECTION 1: TOP ── */
+  .believe-top {
+    background-color: #f4efe8;
+    color: #201e1f;
+    padding-top: clamp(44px, 6vw, 88px);
+    padding-bottom: clamp(40px, 5vw, 68px);
+  }
+
+  .believe-top__inner {
+    justify-items: start;
+  }
+
+  .believe-top__label {
+    font-family: var(--f-body);
+    font-size: clamp(16px, 1.25vw, 18px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .believe-top__h1 {
+    margin-top: clamp(14px, 2vw, 22px);
+    max-width: 1150px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(36px, 5.28vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: #201e1f;
+    overflow-wrap: break-word;
+  }
+
+  .believe-top__h1 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .believe-top__line {
+    margin-top: clamp(20px, 2.6vw, 32px);
+    font-family: var(--f-body);
+    font-size: clamp(18px, 1.53vw, 22px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: #201e1f;
+  }
+
+  /* ── SECTION 2: BELIEFS ── */
+  .beliefs {
+    background-color: #f4efe8;
+    color: #201e1f;
+    padding-top: 0;
+    padding-bottom: clamp(64px, 8vw, 112px);
+  }
+
+  .beliefs__head {
+    display: none;
+  }
+
+  .beliefs__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #201e1f;
+  }
+
+  .belief-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 26px;
+    border-bottom: 1px solid #201e1f;
+  }
+
+  .belief-row__num {
+    font-family: var(--f-body);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.5);
+  }
+
+  .belief-row__belief {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(26px, 2.78vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: #201e1f;
+    overflow-wrap: break-word;
+  }
+
+  .belief-row__meaning {
+    margin-top: 4px;
+    font-family: var(--f-body);
+    font-weight: 400;
+    font-size: clamp(17px, 1.39vw, 20px);
+    line-height: 1.42;
+    color: #201e1f;
+    overflow-wrap: break-word;
+  }
+
+  @media (min-width: 768px) {
+    .beliefs__head {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(20px, 2.4vw, 36px);
+      padding-bottom: 14px;
+    }
+
+    .beliefs__col-label {
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: rgba(32, 30, 31, 0.55);
+    }
+
+    .belief-row {
+      grid-template-columns: 72px minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(20px, 2.4vw, 36px);
+      row-gap: 0;
+      align-items: baseline;
+      padding-block: 34px;
+    }
+
+    .belief-row__meaning {
+      margin-top: 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .beliefs__head,
+    .belief-row {
+      grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  /* ── SECTION 3: HOW WE SOUND ── */
+  .sound {
+    background-color: #f8d867;
+    color: #201e1f;
+    padding-block: clamp(56px, 7.5vw, 108px);
+  }
+
+  .sound__inner {
+    justify-items: start;
+  }
+
+  .sound__h2 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(36px, 4.45vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #201e1f;
+  }
+
+  .sound__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .sound__line {
+    margin-top: clamp(14px, 1.8vw, 20px);
+    font-family: var(--f-body);
+    font-size: clamp(17px, 1.46vw, 21px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: #201e1f;
+  }
+
+  .sound__table {
+    width: 100%;
+    margin-top: clamp(28px, 3.6vw, 48px);
+  }
+
+  .sound__head {
+    display: none;
+  }
+
+  .sound__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #201e1f;
+  }
+
+  .sound-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-block: 20px;
+    border-bottom: 1px solid #201e1f;
+  }
+
+  .sound-row__say {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(19px, 1.67vw, 24px);
+    line-height: 1.25;
+    color: #201e1f;
+    overflow-wrap: break-word;
+  }
+
+  .sound-row__dont {
+    font-family: var(--f-body);
+    font-weight: 400;
+    font-size: clamp(17px, 1.53vw, 22px);
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.55);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    overflow-wrap: break-word;
+  }
+
+  .sound__closing {
+    margin-top: clamp(28px, 3.6vw, 48px);
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(22px, 1.95vw, 28px);
+    line-height: 1.25;
+    color: #201e1f;
+  }
+
+  @media (min-width: 768px) {
+    .sound__head {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(24px, 3.5vw, 56px);
+      padding-bottom: 14px;
+    }
+
+    .sound__col-label {
+      font-family: var(--f-body);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: rgba(32, 30, 31, 0.6);
+    }
+
+    .sound-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(24px, 3.5vw, 56px);
+      row-gap: 0;
+      align-items: baseline;
+      padding-block: clamp(20px, 1.8vw, 26px);
+    }
+  }
+
+  /* ── SECTION 4: FOUNDER LINE ── */
+  .founder-line {
+    background-color: #5d9dc5;
+    color: #201e1f;
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .founder-line__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .founder-line__photo {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    object-position: center top;
+    border: 1px solid #201e1f;
+    border-radius: 0;
+  }
+
+  .founder-line__content {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .founder-line__quote {
+    margin: 0;
+    max-width: 820px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(26px, 2.78vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #201e1f;
+  }
+
+  .founder-line__quote em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .founder-line__byline {
+    margin-top: 14px;
+    font-family: var(--f-body);
+    font-size: clamp(16px, 1.25vw, 18px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: #201e1f;
+  }
+
+  .founder-line__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    margin-top: 4px;
+    font-family: var(--f-body);
+    font-size: clamp(16px, 1.25vw, 18px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #201e1f;
+    text-decoration: none;
+  }
+
+  .founder-line__link-text {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .founder-line__link:hover,
+  .founder-line__link:focus-visible {
+    opacity: 0.78;
+  }
+
+  @media (min-width: 768px) {
+    .founder-line__row {
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .founder-line__photo {
+      width: 170px;
+      height: 170px;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { motion } from '../scripts/motion';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const page = document.querySelector<HTMLElement>('[data-believe-page]');
+  if (page) {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const beliefList = page.querySelector<HTMLElement>('[data-belief-list]');
+      const beliefRows = beliefList
+        ? Array.from(beliefList.querySelectorAll<HTMLElement>('[data-belief-row]'))
+        : [];
+
+      if (beliefList && beliefRows.length > 0) {
+        gsap.fromTo(
+          beliefRows,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            stagger: 0.1,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: beliefList,
+              start: 'top 90%',
+              once: true,
+            },
+          },
+        );
+      }
+
+      const soundList = page.querySelector<HTMLElement>('[data-sound-list]');
+      const soundRows = soundList
+        ? Array.from(soundList.querySelectorAll<HTMLElement>('[data-sound-row]'))
+        : [];
+
+      if (soundList && soundRows.length > 0) {
+        gsap.fromTo(
+          soundRows,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            stagger: 0.1,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: soundList,
+              start: 'top 90%',
+              once: true,
+            },
+          },
+        );
+      }
+
+      const sections = Array.from(page.querySelectorAll<HTMLElement>('[data-reveal="section"]'));
+      sections.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          },
+        );
+      });
+    });
+  }
+</script>

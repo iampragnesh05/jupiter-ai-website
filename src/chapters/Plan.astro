@@ -59,7 +59,7 @@ import step5Svg from '../assets/how-it-works-drawings-final/step-5-easy-to-find.
           <div class="hiw__copy">
             <p class="hiw__sent">When people hear your name, what should&#160;they&#160;think?</p>
             <p class="hiw__sent">We pick one clear thing that is true&#160;about&#160;you.</p>
-            <p class="hiw__sent">Example: “The masala that tastes&#160;like&#160;home.”</p>
+            <p class="hiw__sent">Example: <em class="hiw__slanted">“The masala that tastes&#160;like&#160;home.”</em></p>
           </div>
         </div>
 
@@ -147,11 +147,13 @@ import step5Svg from '../assets/how-it-works-drawings-final/step-5-easy-to-find.
         <div class="hiw__art" aria-hidden="true" set:html={step5Svg} />
 
         <div class="hiw__main">
-          <h3 class="hiw__step-title">5 We make you easy&#160;to&#160;find</h3>
+          <h3 class="hiw__step-title">5 We make some noise&#160;for&#160;you</h3>
           <div class="hiw__copy">
-            <p class="hiw__sent">We help people find you on Google&#160;and&#160;ChatGPT.</p>
-            <p class="hiw__sent">Your pack, store and Instagram all say the&#160;same&#160;thing.</p>
-            <p class="hiw__sent">We help you ask real buyers&#160;for&#160;reviews.</p>
+            <p class="hiw__sent">We make sure people hear about you, again&#160;and&#160;again.</p>
+            <p class="hiw__sent">On Instagram, on Google and in ChatGPT&#160;answers.</p>
+            <p class="hiw__sent">Everywhere they look, they hear the&#160;same&#160;thing:</p>
+            <p class="hiw__sent"><em class="hiw__slanted">“The masala that tastes&#160;like&#160;home.”</em></p>
+            <p class="hiw__sent">Then real buyers say it too, in&#160;their&#160;reviews.</p>
           </div>
         </div>
 
@@ -161,6 +163,10 @@ import step5Svg from '../assets/how-it-works-drawings-final/step-5-easy-to-find.
             <li class="hiw__get-item">
               <span class="hiw__tick" aria-hidden="true">✓</span>
               <span>Your brand details set up&#160;on&#160;Google</span>
+            </li>
+            <li class="hiw__get-item">
+              <span class="hiw__tick" aria-hidden="true">✓</span>
+              <span>Help showing up in ChatGPT&#160;answers</span>
             </li>
             <li class="hiw__get-item">
               <span class="hiw__tick" aria-hidden="true">✓</span>
@@ -177,9 +183,10 @@ import step5Svg from '../assets/how-it-works-drawings-final/step-5-easy-to-find.
 
     <div class="hiw__closing hiw-reveal" data-hiw-reveal>
       <p class="hiw__closing-line">
-        Don’t know where to begin? Show us your product. We’ll tell you what to&#160;do&#160;first.
+        <span>Don’t know where to begin? Show us&#160;your&#160;product.</span><br />
+        <span>We’ll tell you what to&#160;do&#160;first.</span>
       </p>
-      <a class="hiw__cta" href="#">Book a free call</a>
+      <a class="hiw__cta" href="/contact">Book a free call</a>
     </div>
   </div>
 </section>
@@ -272,6 +279,12 @@ import step5Svg from '../assets/how-it-works-drawings-final/step-5-easy-to-find.
     line-height: 1.38;
     color: var(--ink);
     text-wrap: balance;
+  }
+
+  .hiw__slanted {
+    font-family: inherit;
+    font-style: italic;
+    font-weight: 500;
   }
 
   .hiw__get {

@@ -156,7 +156,7 @@ Use these as full-width backgrounds to mark a change in the story.
 | 2 | What buyers find | `--paper` (paper) | Two friends chatting ("A chat you'll never see") and "You never saw this chat. You just didn't get the order." |
 | 3 | The shelf | `--c2` (purple) | "Would a buyer pick your pack?" with five kraft packs on a paper shelf; middle pouch turns `--accent` orange with bold "Your brand" |
 | 4 | How it works | `--c1` (light blue) | "How it works." — 5 illustrated steps (We talk, What you’re known for, Plan your look, We make it, Easy to find) leading to "Book a free call" |
-| 5 | The proof | `--c10` (yellow) | Psylish, other case studies, quotes, client logos |
+| 5 | The proof | `--c10` (yellow) | "See what changed for our clients." — Psylish 3.5× orders & Payal quote, Gem Blessings, Luxury Handicrafts, 18-brand monochrome logo grid, recognition line, "Book a free call" |
 | 6 | Pricing and FAQ | `--paper` (paper) | Packages and common questions |
 | 7 | Your turn | `--c2` (purple) | Final call to book |
 

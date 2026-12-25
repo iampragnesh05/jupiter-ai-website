@@ -1,0 +1,1152 @@
+---
+import Base from '../layouts/Base.astro';
+import SquareStop from '../components/SquareStop.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import BrandsSlider from '../components/BrandsSlider.astro';
+import FinalCta from '../chapters/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+
+interface ServiceBand {
+  id: string;
+  step: string;
+  titlePrefix: string;
+  titleEnd: string;
+  bgClass: 'blue' | 'cream' | 'pink' | 'yellow' | 'plum';
+  dotTone: 'ink' | 'accent';
+  image: string;
+  imageAlt: string;
+  lead: string;
+  story: string;
+  deliverables: string[];
+  fit: string;
+}
+
+const shapeBands: ServiceBand[] = [
+  {
+    id: 'positioning',
+    step: '01',
+    titlePrefix: 'Positioning and ',
+    titleEnd: 'story',
+    bgClass: 'blue',
+    dotTone: 'ink',
+    image: '/Servicepage/positioning.png',
+    imageAlt: 'Collage illustration for positioning and story',
+    lead: 'Decide what you want to be known for.',
+    story:
+      'Before you design anything, pick the one true thing people should think when they hear your name. Clear words make people care.',
+    deliverables: [
+      'Your one clear line',
+      'Your brand story',
+      'Words to use, and words to avoid',
+    ],
+    fit: 'You struggle to explain why a buyer should pick you over a cheaper brand.',
+  },
+  {
+    id: 'name-and-look',
+    step: '02',
+    titlePrefix: 'Name and ',
+    titleEnd: 'look',
+    bgClass: 'cream',
+    dotTone: 'accent',
+    image: '/Servicepage/name-and-look.png',
+    imageAlt: 'Collage illustration for name and look',
+    lead: 'Feel like one brand everywhere.',
+    story:
+      'Give your promise a clear face. When your Instagram, website, and box share the same voice, colours, and fonts, buyers start to trust you.',
+    deliverables: ['Name ideas', 'Logo', 'Colours and fonts', 'A simple brand guide'],
+    fit: 'Your brand looks like three different companies across your phone, website, and store.',
+  },
+  {
+    id: 'packs',
+    step: '03',
+    titlePrefix: 'Packs and ',
+    titleEnd: 'labels',
+    bgClass: 'pink',
+    dotTone: 'ink',
+    image: '/Servicepage/packs.png',
+    imageAlt: 'Collage illustration for packs and labels',
+    lead: 'Make people want to pick it up.',
+    story:
+      'On a crowded shelf or a phone screen, you have two seconds to win a buyer. We design packs that show your value at a glance.',
+    deliverables: [
+      'Pack design',
+      'Label design',
+      'A ready-to-print file for your printer',
+    ],
+    fit: 'Your product is great inside, but the outside looks plain or homemade.',
+  },
+];
+
+const peopleBands: ServiceBand[] = [
+  {
+    id: 'content',
+    step: '04',
+    titlePrefix: 'Content and ',
+    titleEnd: 'campaigns',
+    bgClass: 'yellow',
+    dotTone: 'ink',
+    image: '/Servicepage/content.png',
+    imageAlt: 'Collage illustration for content and campaigns',
+    lead: 'Tell your story where buyers are.',
+    story:
+      'People scroll past thousands of ads every day, and check reviews and forums before they buy. We create your social posts, website pages, articles, community discussions, and press mentions so buyers see a real brand they can trust.',
+    deliverables: [
+      'Instagram posts and reel ideas',
+      'Product photos',
+      'Website pages and blogs',
+      'Articles and discussions on Reddit, Medium and Quora',
+      'Press features and web mentions',
+      'Influencer work',
+    ],
+    fit: 'People see your brand in one place, but find nothing else when they look you up.',
+  },
+  {
+    id: 'stores-search-ai',
+    step: '05',
+    titlePrefix: 'Stores, search and ',
+    titleEnd: 'AI',
+    bgClass: 'plum',
+    dotTone: 'accent',
+    image: '/Servicepage/stores-search-ai.png',
+    imageAlt: 'Collage illustration for stores, search and AI',
+    lead: 'Be easy to find and safe to buy from.',
+    story:
+      'Whether buyers shop on your own website or on marketplaces, every page should feel fast, clear, and trustworthy. We set up your stores and search visibility so curious visitors become paying customers.',
+    deliverables: [
+      'Shopify store or website',
+      'Marketplace setup and management',
+      'Google setup',
+      'Help showing up in ChatGPT',
+      'A way to ask for reviews',
+    ],
+    fit: 'People visit your store or listings but leave without buying, or cannot find you online.',
+  },
+];
+
+const noiseDeliverables: string[] = [
+  'Your brand details set up on Google',
+  'Help showing up in ChatGPT answers',
+  'An easy way to ask for reviews',
+  'A list of what to do next',
+];
+---
+
+<Base
+  title="Services — Jupiter AI"
+  description="Everything your brand needs to be known and trusted."
+>
+  <main id="main" tabindex="-1" data-inert-when-menu data-services-page>
+    <!-- SECTION 1: HERO -->
+    <section
+      id="services-hero"
+      class="services-hero surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="services-hero-heading"
+      tabindex="-1"
+    >
+      <div class="grid services-hero__inner">
+        <p class="services-hero__label">Services</p>
+
+        <h1 id="services-hero-heading" class="services-hero__h1">
+          Make it simple, but{' '}
+          <SquareStop tone="accent"><em class="serif">significant</em></SquareStop>
+        </h1>
+
+        <p class="services-hero__sub">
+          Everything your brand needs to be known and trusted.
+        </p>
+
+        <div class="services-hero__actions">
+          <a class="services-hero__jump services-hero__jump--primary" href="#shape">
+            Shape your brand
+          </a>
+          <a class="services-hero__jump" href="#people">Take it to people</a>
+        </div>
+
+        <figure class="services-hero__figure" data-services-reveal>
+          <div class="services-hero__frame">
+            <picture class="services-hero__picture">
+              <source
+                media="(max-width: 767.98px)"
+                srcset="/Servicepage/mobile.png"
+                width="1512"
+                height="2688"
+              />
+              <img
+                src="/Servicepage/desktop.png"
+                alt="Classical fresco inspired by Raphael’s The School of Athens"
+                width="2986"
+                height="1280"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="services-hero__img"
+              />
+            </picture>
+          </div>
+          <figcaption class="services-hero__caption">
+            Inspired by Raphael, The School of Athens, 1509–1511.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BRANDS SLIDER -->
+    <section
+      id="services-brands"
+      class="services-brands surface"
+      data-theme="paper"
+      data-surface
+      aria-label="Client brands"
+      tabindex="-1"
+    >
+      <div class="grid services-brands__inner" data-services-reveal>
+        <BrandsSlider sharp={true} />
+      </div>
+    </section>
+
+    <!-- SECTION 2: SHAPE YOUR BRAND -->
+    <section
+      id="shape"
+      class="shape-section"
+      aria-labelledby="shape-heading"
+      tabindex="-1"
+    >
+      <header class="shape-head surface" data-theme="blue" data-surface>
+        <div class="grid shape-head__inner" data-services-reveal>
+          <p class="shape-head__eyebrow">01 / Shape your brand</p>
+
+          <h2 id="shape-heading" class="shape-head__h2">
+            First, make people <em class="serif">remember</em>{' '}
+            <SquareStop tone="ink">you</SquareStop>
+          </h2>
+
+          <p class="shape-head__intro">
+            A good product fails if no one knows why it matters. We build your brand in three
+            clear steps, from your core message to the box in a buyer’s hand.
+          </p>
+        </div>
+      </header>
+
+      {
+        shapeBands.map((band) => (
+          <article
+            id={band.id}
+            class:list={['service-band', `service-band--${band.bgClass}`, 'surface']}
+            data-theme={band.bgClass === 'blue' ? 'blue' : 'paper'}
+            data-surface
+            aria-labelledby={`${band.id}-heading`}
+            tabindex="-1"
+          >
+            <div class="grid service-band__inner" data-services-reveal>
+              <div class="service-band__layout">
+                <div class="service-band__copy">
+                  <p class="service-band__step">{band.step}</p>
+
+                  <h3 id={`${band.id}-heading`} class="service-band__title">
+                    {band.titlePrefix}
+                    <SquareStop tone={band.dotTone}>{band.titleEnd}</SquareStop>
+                  </h3>
+
+                  <p class="service-band__lead">{band.lead}</p>
+                  <p class="service-band__story">{band.story}</p>
+
+                  <div class="service-band__details">
+                    <div class="service-band__block">
+                      <p class="service-band__label">What we make</p>
+                      <ul role="list" class="service-band__list">
+                        {band.deliverables.map((item) => (
+                          <li class="service-band__list-item">
+                            <span class="service-band__tick" aria-hidden="true">
+                              ✓
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="service-band__block service-band__block--fit">
+                      <p class="service-band__label">You need this if</p>
+                      <p class="service-band__fit">{band.fit}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="service-band__media">
+                  <img
+                    src={band.image}
+                    alt={band.imageAlt}
+                    width="1728"
+                    height="2304"
+                    loading="lazy"
+                    decoding="async"
+                    class="service-band__img"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <!-- SECTION 3: TAKE IT TO PEOPLE -->
+    <section
+      id="people"
+      class="people-section"
+      aria-labelledby="people-heading"
+      tabindex="-1"
+    >
+      <header class="people-head surface" data-theme="yellow" data-surface>
+        <div class="grid people-head__inner" data-services-reveal>
+          <p class="people-head__eyebrow">02 / Take it to people</p>
+
+          <h2 id="people-heading" class="people-head__h2">
+            Now, make buyers <em class="serif">find and trust</em>{' '}
+            <SquareStop tone="ink">you</SquareStop>
+          </h2>
+
+          <p class="people-head__intro">
+            A strong brand means nothing if nobody sees it. We put your story where buyers
+            already look, and make buying feel simple and safe.
+          </p>
+        </div>
+      </header>
+
+      {
+        peopleBands.map((band) => (
+          <article
+            id={band.id}
+            class:list={['service-band', `service-band--${band.bgClass}`, 'surface']}
+            data-theme={band.bgClass === 'plum' ? 'cobalt' : 'yellow'}
+            data-surface
+            aria-labelledby={`${band.id}-heading`}
+            tabindex="-1"
+          >
+            <div class="grid service-band__inner" data-services-reveal>
+              <div class="service-band__layout">
+                <div class="service-band__copy">
+                  <p class="service-band__step">{band.step}</p>
+
+                  <h3 id={`${band.id}-heading`} class="service-band__title">
+                    {band.titlePrefix}
+                    <SquareStop tone={band.dotTone}>{band.titleEnd}</SquareStop>
+                  </h3>
+
+                  <p class="service-band__lead">{band.lead}</p>
+                  <p class="service-band__story">{band.story}</p>
+
+                  <div class="service-band__details">
+                    <div class="service-band__block">
+                      <p class="service-band__label">What we make</p>
+                      <ul role="list" class="service-band__list">
+                        {band.deliverables.map((item) => (
+                          <li class="service-band__list-item">
+                            <span class="service-band__tick" aria-hidden="true">
+                              ✓
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="service-band__block service-band__block--fit">
+                      <p class="service-band__label">You need this if</p>
+                      <p class="service-band__fit">{band.fit}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="service-band__media">
+                  <img
+                    src={band.image}
+                    alt={band.imageAlt}
+                    width="1728"
+                    height="2304"
+                    loading="lazy"
+                    decoding="async"
+                    class="service-band__img"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <!-- SECTION 4: WE MAKE SOME NOISE FOR YOU -->
+    <section
+      id="make-noise"
+      class="noise-section surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="make-noise-heading"
+      tabindex="-1"
+    >
+      <div class="grid noise-section__inner" data-services-reveal>
+        <div class="noise-section__layout">
+          <div class="noise-section__head">
+            <p class="noise-section__eyebrow">03 / Repeat the message</p>
+
+            <h2 id="make-noise-heading" class="noise-section__h2">
+              We make some <em class="serif">noise</em> for{' '}
+              <SquareStop tone="ink">you</SquareStop>
+            </h2>
+          </div>
+
+          <div class="noise-section__body">
+            <div class="noise-section__copy">
+              <p>We make sure people hear about you, again and again.</p>
+              <p>On Instagram, on Google and in ChatGPT answers.</p>
+              <p>Everywhere they look, they hear the same thing:</p>
+              <p class="noise-section__example">
+                <strong>“The masala that tastes like home.”</strong>
+              </p>
+              <p>Then real buyers say it too, in their reviews.</p>
+            </div>
+
+            <div class="noise-section__media">
+              <img
+                src="/Servicepage/make-noise.png"
+                alt="Collage illustration for making noise for your brand"
+                width="1728"
+                height="2304"
+                loading="lazy"
+                decoding="async"
+                class="noise-section__img"
+              />
+            </div>
+          </div>
+
+          <div class="noise-section__right">
+            <aside class="noise-card" aria-label="What you get">
+              <p class="noise-card__label">You get</p>
+              <ul role="list" class="noise-card__list">
+                {
+                  noiseDeliverables.map((item) => (
+                    <li class="noise-card__item">
+                      <span class="noise-card__tick" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: WHAT WE BELIEVE + BRIDGE -->
+    <section
+      id="services-belief"
+      class="services-belief surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="services-belief-heading"
+      tabindex="-1"
+    >
+      <div class="grid services-belief__inner" data-services-reveal>
+        <p class="services-belief__eyebrow">What we believe</p>
+
+        <h2 id="services-belief-heading" class="services-belief__quote">
+          A small brand shouldn’t need a big budget, a famous name or a massive team to earn
+          people’s <SquareStop tone="accent"><em class="serif">trust</em></SquareStop>
+        </h2>
+
+        <div class="services-belief__links">
+          <ArrowLink href="/what-we-believe" label="Read what we believe" />
+          <ArrowLink href="/#how-it-works" label="See how we work" />
+        </div>
+      </div>
+    </section>
+
+    <FinalCta animate={true} />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  [data-services-page] {
+    font-family: var(--f-body);
+    color: var(--ink);
+  }
+
+  [data-services-page] * {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .services-hero {
+    background-color: var(--paper);
+    color: var(--ink);
+    padding-top: clamp(44px, 6vw, 88px);
+    padding-bottom: clamp(48px, 7vw, 96px);
+  }
+
+  .services-hero__inner {
+    justify-items: start;
+  }
+
+  .services-hero__label {
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .services-hero__h1 {
+    margin-top: clamp(14px, 2vw, 22px);
+    max-width: 1120px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(38px, 5.8vw, 84px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    overflow-wrap: break-word;
+  }
+
+  .services-hero__h1 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .services-hero__sub {
+    margin-top: clamp(18px, 2.4vw, 28px);
+    max-width: 680px;
+    font-family: var(--f-body);
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .services-hero__actions {
+    margin-top: clamp(22px, 3vw, 34px);
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .services-hero__jump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--ink);
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .services-hero__jump--primary {
+    background-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .services-hero__jump:hover,
+  .services-hero__jump:focus-visible {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .services-hero__figure {
+    width: 100%;
+    margin: clamp(32px, 4.5vw, 56px) 0 0;
+  }
+
+  .services-hero__frame {
+    width: 100%;
+    border: 1px solid var(--ink);
+    background-color: var(--paper);
+    overflow: hidden;
+  }
+
+  .services-hero__picture {
+    display: block;
+    width: 100%;
+  }
+
+  .services-hero__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .services-hero__caption {
+    margin-top: 12px;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(32, 30, 31, 0.72);
+  }
+
+  @media (min-width: 600px) {
+    .services-hero__actions {
+      width: auto;
+    }
+
+    .services-hero__jump {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .services-hero__label {
+      font-size: 18px;
+    }
+  }
+
+  /* ── BRANDS SLIDER ── */
+  .services-brands {
+    background-color: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid var(--ink);
+    padding-block: clamp(40px, 5.5vw, 68px);
+  }
+
+  /* ── SECTION 2: SHAPE YOUR BRAND ── */
+  .shape-section {
+    position: relative;
+  }
+
+  #shape,
+  #positioning,
+  #name-and-look,
+  #packs,
+  #people,
+  #content,
+  #stores-search-ai,
+  #make-noise {
+    scroll-margin-top: 80px;
+  }
+
+  .shape-head,
+  .people-head {
+    background-color: var(--c1);
+    color: var(--ink);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-block: clamp(44px, 6vw, 80px);
+  }
+
+  .people-head {
+    background-color: var(--c10);
+    border-top: 0;
+  }
+
+  .shape-head__inner,
+  .people-head__inner {
+    justify-items: start;
+  }
+
+  .shape-head__eyebrow,
+  .people-head__eyebrow {
+    font-family: var(--f-mono);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .shape-head__h2,
+  .people-head__h2 {
+    margin-top: clamp(12px, 1.8vw, 20px);
+    max-width: 1000px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(34px, 4.8vw, 68px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .shape-head__h2 em,
+  .people-head__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .shape-head__intro,
+  .people-head__intro {
+    margin-top: clamp(16px, 2vw, 24px);
+    max-width: 68ch;
+    font-family: var(--f-body);
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* Service Bands */
+  .service-band {
+    border-bottom: 1px solid var(--ink);
+    padding-block: clamp(48px, 6.5vw, 88px);
+    color: var(--ink);
+  }
+
+  .service-band--blue {
+    background-color: var(--c1);
+  }
+
+  .service-band--cream {
+    background-color: var(--paper);
+  }
+
+  .service-band--pink {
+    background-color: var(--pink);
+  }
+
+  .service-band--yellow {
+    background-color: var(--c10);
+  }
+
+  .service-band--plum {
+    background-color: var(--c2);
+    color: var(--paper);
+  }
+
+  .service-band--plum .service-band__step,
+  .service-band--plum .service-band__title,
+  .service-band--plum .service-band__lead,
+  .service-band--plum .service-band__story,
+  .service-band--plum .service-band__list-item,
+  .service-band--plum .service-band__fit {
+    color: var(--paper);
+  }
+
+  .service-band--plum .service-band__label {
+    color: rgba(244, 239, 232, 0.72);
+  }
+
+  .service-band--plum .service-band__details {
+    border-top-color: rgba(244, 239, 232, 0.25);
+  }
+
+  .service-band__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .service-band__copy {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .service-band__step {
+    font-family: var(--f-mono);
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .service-band__title {
+    margin-top: 10px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(30px, 3.8vw, 54px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .service-band__lead {
+    margin-top: clamp(14px, 1.8vw, 20px);
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(20px, 1.9vw, 26px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .service-band__story {
+    margin-top: 12px;
+    max-width: 56ch;
+    font-family: var(--f-body);
+    font-size: clamp(17px, 1.35vw, 19px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .service-band__details {
+    width: 100%;
+    margin-top: clamp(24px, 3vw, 34px);
+    padding-top: clamp(20px, 2.4vw, 26px);
+    border-top: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(20px, 2.5vw, 32px);
+  }
+
+  .service-band__block {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .service-band__label {
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.65);
+  }
+
+  .service-band__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .service-band__list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: var(--f-body);
+    font-size: clamp(16px, 1.25vw, 18px);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .service-band__tick {
+    flex: none;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .service-band__fit {
+    font-family: var(--f-body);
+    font-size: clamp(16px, 1.25vw, 18px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .service-band__media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .service-band__img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+
+  @media (min-width: 768px) {
+    .service-band__details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .service-band__img {
+      max-width: 340px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .service-band__layout {
+      grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+      gap: clamp(32px, 4.5vw, 64px);
+    }
+
+    .service-band__img {
+      max-width: 460px;
+    }
+  }
+
+  /* ── SECTION 4: WE MAKE SOME NOISE FOR YOU ── */
+  .noise-section {
+    background-color: var(--accent);
+    color: var(--ink);
+    padding-block: clamp(48px, 6.5vw, 84px);
+  }
+
+  .noise-section__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(18px, 2.6vw, 28px);
+  }
+
+  .noise-section__head {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .noise-section__eyebrow {
+    font-family: var(--f-mono);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .noise-section__h2 {
+    margin-top: clamp(10px, 1.5vw, 16px);
+    max-width: 18ch;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(34px, 4.8vw, 68px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .noise-section__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .noise-section__body {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 3.2vw, 44px);
+    align-items: start;
+  }
+
+  .noise-section__copy {
+    max-width: 46ch;
+    display: grid;
+    gap: 12px;
+    font-family: var(--f-body);
+    font-size: clamp(17px, 1.45vw, 21px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .noise-section__example strong {
+    font-weight: 700;
+  }
+
+  .noise-section__media {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .noise-section__img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+  }
+
+  .noise-section__right {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .noise-card {
+    width: 100%;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    padding: clamp(24px, 3vw, 38px);
+    border: 1px solid var(--ink);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .noise-card__label {
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.65);
+  }
+
+  .noise-card__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+
+  .noise-card__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: var(--f-body);
+    font-size: clamp(17px, 1.35vw, 20px);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .noise-card__tick {
+    flex: none;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 768px) {
+    .noise-section__body {
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+      gap: clamp(28px, 3.6vw, 48px);
+    }
+
+    .noise-section__img {
+      max-width: 280px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .noise-section__layout {
+      grid-template-columns: minmax(0, 1.36fr) minmax(0, 0.64fr);
+      column-gap: clamp(36px, 4.4vw, 64px);
+      row-gap: clamp(16px, 1.8vw, 22px);
+      align-items: start;
+    }
+
+    .noise-section__head {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .noise-section__body {
+      grid-column: 1;
+      grid-row: 2;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+      gap: clamp(28px, 3.4vw, 48px);
+    }
+
+    .noise-section__media {
+      padding-inline: clamp(4px, 0.8vw, 12px);
+    }
+
+    .noise-section__img {
+      max-width: 290px;
+    }
+
+    .noise-section__right {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: stretch;
+      border-left: 1px solid var(--ink);
+      padding-left: clamp(32px, 4vw, 56px);
+    }
+  }
+
+  /* ── SECTION 5: WHAT WE BELIEVE ── */
+  .services-belief {
+    background-color: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-block: clamp(56px, 7.5vw, 88px);
+  }
+
+  .services-belief__inner {
+    justify-items: start;
+  }
+
+  .services-belief__eyebrow {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .services-belief__quote {
+    margin: clamp(14px, 1.8vw, 20px) 0 0;
+    max-width: 1100px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(32px, 4.2vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .services-belief__quote em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .services-belief__links {
+    margin-top: clamp(22px, 2.8vw, 30px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 32px;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { motion } from '../scripts/motion';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const page = document.querySelector<HTMLElement>('[data-services-page]');
+  const reveals = page
+    ? Array.from(page.querySelectorAll<HTMLElement>('[data-services-reveal]'))
+    : [];
+
+  if (page && reveals.length > 0) {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      reveals.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              once: true,
+            },
+          },
+        );
+      });
+    });
+  }
+</script>

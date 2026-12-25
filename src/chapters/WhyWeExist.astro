@@ -1,0 +1,253 @@
+---
+/**
+ * About page section: "Why we exist" (#why-we-exist), placed right after "And the AI?".
+ * Background #f8d867 (--c10 yellow), #201e1f (--ink) text, 3 equal columns on desktop,
+ * stacked on phones, with a fast staggered rise-in on scroll (disabled for reduced motion).
+ */
+import SquareStop from '../components/SquareStop.astro';
+
+interface ExistPoint {
+  num: string;
+  title: string;
+  lines: string[];
+}
+
+const points: ExistPoint[] = [
+  {
+    num: '01',
+    title: 'Nobody knows them',
+    lines: [
+      'People can’t find them.',
+      'And when they do, they’re not sure they can trust them.',
+    ],
+  },
+  {
+    num: '02',
+    title: 'Nothing is connected',
+    lines: [
+      'One person builds the website. Another runs Instagram.',
+      'Someone else runs the ads.',
+      'Nobody looks at the whole brand, so buyers slip away.',
+    ],
+  },
+  {
+    num: '03',
+    title: 'They’re missing from the answers',
+    lines: [
+      'People ask Google and ChatGPT before they buy.',
+      'New brands often don’t show up there.',
+    ],
+  },
+];
+---
+
+<section
+  id="why-we-exist"
+  class="exist surface"
+  data-theme="yellow"
+  data-surface
+  aria-labelledby="why-we-exist-heading"
+  tabindex="-1"
+>
+  <div class="grid exist__inner">
+    <p class="exist__eyebrow">Why we exist</p>
+
+    <h2 id="why-we-exist-heading" class="exist__h2">
+      Why do good products lose to <em class="serif">famous</em> ones?
+    </h2>
+
+    <ol class="exist__grid" data-exist-grid>
+      {
+        points.map((point) => (
+          <li class="exist__item" data-exist-item>
+            <p class="exist__num">{point.num}</p>
+            <h3 class="exist__title">{point.title}</h3>
+            <div class="exist__lines">
+              {point.lines.map((line) => (
+                <p class="exist__line">{line}</p>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="exist__closing">
+      We exist so new brands get the same <em class="serif">trust</em> big brands already{' '}
+      <SquareStop tone="ink">have</SquareStop>
+    </p>
+  </div>
+</section>
+
+<style>
+  .exist {
+    background-color: #f8d867;
+    color: #201e1f;
+    font-family: var(--f-body);
+    padding-block: 56px;
+  }
+
+  .exist__inner {
+    justify-items: start;
+  }
+
+  .exist__eyebrow {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .exist__h2 {
+    margin-top: 14px;
+    max-width: 1000px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(38px, 6.4vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: #201e1f;
+  }
+
+  .exist__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .exist__grid {
+    width: 100%;
+    margin: clamp(32px, 5vw, 56px) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .exist__item {
+    border-top: 1px solid #201e1f;
+    padding-top: 18px;
+    border-radius: 0;
+  }
+
+  .exist__num {
+    font-family: var(--f-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #201e1f;
+  }
+
+  .exist__title {
+    margin-top: 10px;
+    font-family: var(--f-display);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #201e1f;
+  }
+
+  .exist__lines {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .exist__line {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #201e1f;
+  }
+
+  .exist__closing {
+    margin-top: 44px;
+    max-width: 1050px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(28px, 4.2vw, 50px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: #201e1f;
+  }
+
+  .exist__closing em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  @media (min-width: 1024px) {
+    .exist {
+      padding-block: 120px;
+    }
+
+    .exist__eyebrow {
+      font-size: 18px;
+    }
+
+    .exist__h2 {
+      font-size: clamp(54px, 5.4vw, 76px);
+    }
+
+    .exist__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .exist__item {
+      padding-top: 24px;
+    }
+
+    .exist__num {
+      font-size: 20px;
+    }
+
+    .exist__title {
+      font-size: 30px;
+    }
+
+    .exist__line {
+      font-size: 18px;
+    }
+
+    .exist__closing {
+      margin-top: 88px;
+      font-size: clamp(38px, 3.6vw, 50px);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { motion } from '../scripts/motion';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const gridEl = document.querySelector<HTMLElement>('[data-exist-grid]');
+  const items = gridEl ? Array.from(gridEl.querySelectorAll<HTMLElement>('[data-exist-item]')) : [];
+
+  if (gridEl && items.length > 0) {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        items,
+        { opacity: 0, y: 22 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.45,
+          stagger: motion.stagger,
+          ease: motion.ease,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: gridEl,
+            start: 'top 84%',
+            once: true,
+          },
+        },
+      );
+    });
+  }
+</script>

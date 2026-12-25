@@ -1,0 +1,1307 @@
+---
+import Base from '../layouts/Base.astro';
+import SquareStop from '../components/SquareStop.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import FinalCta from '../chapters/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+
+type FilterTag = 'Shopify & CRO' | 'Brand & packaging' | 'Search & trust';
+
+interface CaseStudy {
+  id: string;
+  num: string;
+  client: string;
+  domain?: string;
+  bgClass: 'yellow' | 'blue' | 'cream' | 'pink';
+  theme: 'yellow' | 'blue' | 'paper';
+  status: string;
+  tags: FilterTag[];
+  callout:
+    | {
+        kind: 'outcome';
+        bg: 'cream';
+        label: string;
+        text: string;
+      }
+    | {
+        kind: 'quote';
+        bg: 'yellow' | 'cream';
+        quote: string;
+        author: string;
+      };
+  headlinePrefix: string;
+  headlineEnd: string;
+  category: string;
+  whatTheySell: string;
+  before: string;
+  changed: string[];
+  after: string;
+}
+
+const stamps = [
+  { label: 'Real brands', tilt: '-2deg' },
+  { label: 'Real results', tilt: '2deg' },
+  { label: 'No fluff', tilt: '-1.5deg' },
+];
+
+const filterTabs: Array<'All work' | FilterTag> = [
+  'All work',
+  'Shopify & CRO',
+  'Brand & packaging',
+  'Search & trust',
+];
+
+const caseStudies: CaseStudy[] = [
+  {
+    id: 'psylish',
+    num: '01',
+    client: 'Psylish',
+    bgClass: 'yellow',
+    theme: 'yellow',
+    status: 'Live result · 3x revenue',
+    tags: ['Shopify & CRO', 'Search & trust'],
+    callout: {
+      kind: 'outcome',
+      bg: 'cream',
+      label: 'Key result',
+      text: '3x revenue growth after launch, plus steady buyer leads from existing ad traffic.',
+    },
+    headlinePrefix: '3x revenue growth for a high-ticket jewellery ',
+    headlineEnd: 'store',
+    category: 'Fine and 18K gold-plated jewellery',
+    whatTheySell: 'Earrings, rings, necklaces, bracelets, Oura caps, and gifts',
+    before:
+      'Their website loaded too slowly and was not built to turn visitors into buyers. Ads brought traffic to the store, yet very few shoppers placed an order. Because their pieces carry high prices, buyers needed time before committing. Without a simple way to leave their details, interested visitors left without sharing a contact.',
+    changed: [
+      'Fixed site speed so pages load fast for ad traffic.',
+      'Product page fixes: Rebuilt product pages around trust, placing verified review ratings, lifetime warranty details, and direct WhatsApp support right where buyers decide.',
+      'Cart drawer fixes: Turned the cart drawer into a conversion and lead-capture tool by showing verified buyer reviews and adding a one-step "Email me this cart" form with no account needed.',
+      'Replaced intrusive popups with built-in sections where shoppers easily share their details, including a 10% first-order newsletter signup and The PSYILISH Circle membership in the footer.',
+    ],
+    after:
+      'Revenue grew 3x after launch, and the store now captures far more buyer leads from its existing ad traffic.',
+  },
+  {
+    id: 'pankh-incense',
+    num: '02',
+    client: 'Pankh Incense',
+    domain: 'pankhincense.com',
+    bgClass: 'blue',
+    theme: 'blue',
+    status: 'Ongoing transformation',
+    tags: ['Brand & packaging', 'Shopify & CRO', 'Search & trust'],
+    callout: {
+      kind: 'outcome',
+      bg: 'cream',
+      label: 'What is rolling out',
+      text: 'One unified brand name, new front-of-pack direction, a live Shopify store, and aligned listings across Amazon, Flipkart, and Zepto.',
+    },
+    headlinePrefix: 'Turning a scattered incense brand into one trusted ',
+    headlineEnd: 'name',
+    category: 'Natural, bambooless, and charcoal-free incense',
+    whatTheySell: 'Handcrafted incense sticks, dhoop cones, and festive gift hampers',
+    before:
+      'The brand was split across two names. It was listed as "Pankh By Divine" on Amazon, Flipkart, and Zepto, while using "Pankh Incense" on Instagram and their domain. Clicking their website link led to an inactive Coming Soon page, leaving all orders on third-party marketplaces. Their strongest facts, handcrafted by tribal women, bambooless, and charcoal-free, were buried on secondary banners instead of the front box. Meanwhile, their Instagram read like an internal dispatch diary rather than a fragrance brand, and search results turned up B2B trade directories instead of buyer reviews.',
+    changed: [
+      'Compared their store, packs, and listings against top natural incense brands Help Us Green and Phool.',
+      'Unified the split brand names under Pankh Incense and locked one core brand line around tribal women craftsmanship and charcoal-free, bambooless incense.',
+      'Redesigned front-of-pack visuals and product graphics to replace generic icons with warm ritual photography and clear artisan craft callouts.',
+      'Built a fast, mobile-first Shopify store on pankhincense.com organized by daily pooja, meditation, and gifting, replacing the Coming Soon page.',
+      'Realigned their Instagram profile, Amazon A+ banners, Flipkart titles, and Zepto listings to tell the exact same brand story.',
+      'Set up verified buyer review widgets, creator unboxing campaigns, LinkedIn articles, and daily search and social content to build public proof.',
+    ],
+    after:
+      'This work is currently underway. The unified brand story, updated packaging direction, new Shopify store, and marketplace alignment are rolling out across all channels as daily content and review collection go live.',
+  },
+  {
+    id: 'gem-blessings',
+    num: '03',
+    client: 'Gem Blessings (Udaipur)',
+    bgClass: 'cream',
+    theme: 'paper',
+    status: 'Live store',
+    tags: ['Shopify & CRO'],
+    callout: {
+      kind: 'quote',
+      bg: 'yellow',
+      quote: '“And he actually delivered what was expected from him.”',
+      author: 'Harsh Ranka, Gem Blessings',
+    },
+    headlinePrefix: 'A gemstone store built for ',
+    headlineEnd: 'trust',
+    category: 'Real gemstones',
+    whatTheySell: 'Natural gemstones',
+    before:
+      'Buying a gemstone online is a big step for any customer. Shoppers needed a store where every stone was clear to see and easy to verify before placing an order.',
+    changed: [
+      'Built a dedicated gemstone website designed around buyer trust.',
+      'Structured the store so every stone is clear to see and easy to check before purchase.',
+    ],
+    after:
+      'The new Gem Blessings website is live and working, giving buyers a clear, trustworthy place to inspect and order real gemstones online.',
+  },
+  {
+    id: 'luxury-handicrafts',
+    num: '04',
+    client: 'Luxury Handicrafts IND',
+    bgClass: 'pink',
+    theme: 'paper',
+    status: 'Live result · Month 1 sales lift',
+    tags: ['Shopify & CRO'],
+    callout: {
+      kind: 'quote',
+      bg: 'cream',
+      quote:
+        '“Working with them completely transformed our Shopify store. Sales improved within the first month after launch.”',
+      author: 'Chirag Jain, Luxury Handicrafts IND',
+    },
+    headlinePrefix: 'Higher sales in month one for handmade ',
+    headlineEnd: 'furniture',
+    category: 'Handmade furniture',
+    whatTheySell: 'Handcrafted furniture pieces',
+    before:
+      'Their previous Shopify store needed a full overhaul to properly show off handmade furniture and turn store visitors into buyers.',
+    changed: [
+      'Rebuilt and transformed their Shopify store to better present their handmade furniture.',
+      'Launched the updated store experience for incoming shoppers.',
+    ],
+    after: 'Sales went up in the first month after the new Shopify store opened.',
+  },
+];
+
+const processSteps = [
+  {
+    num: '01',
+    title: 'Positioning',
+    text: 'Find what makes your product true and lock one clear brand line.',
+  },
+  {
+    num: '02',
+    title: 'Communicate',
+    text: 'Align your packaging, Shopify store, and social pages to tell one story.',
+  },
+  {
+    num: '03',
+    title: 'Trust',
+    text: 'Put verified reviews, policies, and real proof right where buyers decide.',
+  },
+  {
+    num: '04',
+    title: 'Volume',
+    text: 'Publish steady search and social content so buyers find you first.',
+  },
+];
+
+interface FounderTestimonial {
+  initials: string;
+  name: string;
+  brand: string;
+  quote: string;
+}
+
+const founderTestimonials: FounderTestimonial[] = [
+  {
+    initials: 'AS',
+    name: 'Ayush Singhal',
+    brand: 'Astra By Ayushi',
+    quote:
+      '“The design and speed optimization made a huge difference. Our conversion rate increased significantly.”',
+  },
+  {
+    initials: 'DN',
+    name: 'Deepam',
+    brand: 'Notique Studio',
+    quote:
+      '“Great communication and high-quality work. Our Shopify store now looks premium.”',
+  },
+  {
+    initials: 'VV',
+    name: 'Vikram',
+    brand: 'Vedascare',
+    quote: '“From mockups to final launch, everything was smooth and well-managed.”',
+  },
+  {
+    initials: 'AS',
+    name: 'Aaraf Shafi',
+    brand: 'DecoratorsBest',
+    quote:
+      '“They optimized our store and improved load speed drastically. Highly recommended.”',
+  },
+];
+---
+
+<Base
+  title="Work | Jupiter AI"
+  description="Real Indian brands we helped find their voice, fix their stores, and grow their sales."
+>
+  <main id="main" tabindex="-1" data-inert-when-menu data-work-page>
+    <!-- SECTION 1: OPENING BLOCK -->
+    <section
+      id="work-hero"
+      class="work-hero surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="work-hero-heading"
+      tabindex="-1"
+    >
+      <div class="grid work-hero__inner">
+        <!-- Top Row -->
+        <div class="work-hero__top">
+          <div class="work-hero__left">
+            <p class="work-hero__eyebrow" data-work-enter>Selected work</p>
+
+            <h1 id="work-hero-heading" class="work-hero__h1" data-work-enter>
+              A few brands we’ve{' '}
+              <em class="serif">
+                helped <SquareStop tone="ink">grow</SquareStop>
+              </em>
+            </h1>
+
+            <ul role="list" class="work-stamps" aria-label="Highlights" data-work-enter>
+              {
+                stamps.map((stamp) => (
+                  <li class="work-stamp" style={`--tilt: ${stamp.tilt}`}>
+                    {stamp.label}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="work-hero__right" data-work-enter>
+            <p class="work-hero__intro">
+              Real Indian brands we helped find their voice, fix their stores, and grow their
+              sales. From fine jewellery to handcrafted incense, built step by step alongside
+              honest founders.
+            </p>
+          </div>
+        </div>
+
+        <!-- Middle Row: Transparent 16:9 Hephaestus Banner -->
+        <div class="work-hero__banner" data-work-enter>
+          <img
+            src="/Workpage/work-hero.png"
+            alt="Hephaestus sculpture with geometric grid blocks and brass compass"
+            width="2688"
+            height="1512"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="work-hero__img"
+          />
+        </div>
+
+        <!-- Bottom Row: Interactive Filter Bar -->
+        <div class="work-filters" role="group" aria-label="Filter case studies by service">
+          {
+            filterTabs.map((tab, idx) => (
+              <button
+                type="button"
+                class:list={['work-filter', idx === 0 && 'is-active']}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                data-work-filter={tab}
+              >
+                {tab}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FEATURED CASE STUDIES -->
+    <div id="work-studies" class="work-studies" data-work-studies>
+      {
+        caseStudies.map((study) => (
+          <article
+            id={study.id}
+            class:list={['study-band', `study-band--${study.bgClass}`, 'surface']}
+            data-theme={study.theme}
+            data-surface
+            data-study-band
+            data-study-tags={study.tags.join('|')}
+            aria-labelledby={`${study.id}-heading`}
+            tabindex="-1"
+          >
+            <div class="grid study-band__inner" data-work-reveal>
+              <div class="study-band__grid">
+                <!-- Left Column (~38%) -->
+                <div class="study-band__left">
+                  <div class="study-band__id-row">
+                    <span class="study-band__num">{study.num}</span>
+                    <div class="study-band__client-wrap">
+                      <h2 class="study-band__client">{study.client}</h2>
+                      {study.domain && <p class="study-band__domain">{study.domain}</p>}
+                    </div>
+                  </div>
+
+                  <p class="study-band__status">{study.status}</p>
+
+                  <p class="study-band__tags">{study.tags.join(' · ')}</p>
+
+                  {study.callout.kind === 'outcome' ? (
+                    <div class:list={['study-callout', `study-callout--${study.callout.bg}`]}>
+                      <p class="study-callout__label">{study.callout.label}</p>
+                      <p class="study-callout__text">{study.callout.text}</p>
+                    </div>
+                  ) : (
+                    <figure class:list={['study-callout', `study-callout--${study.callout.bg}`]}>
+                      <blockquote class="study-callout__quote">{study.callout.quote}</blockquote>
+                      <figcaption class="study-callout__author">{study.callout.author}</figcaption>
+                    </figure>
+                  )}
+                </div>
+
+                <!-- Right Column (~62%) -->
+                <div class="study-band__right">
+                  <h3 id={`${study.id}-heading`} class="study-band__headline">
+                    {study.headlinePrefix}
+                    <SquareStop tone="ink">{study.headlineEnd}</SquareStop>
+                  </h3>
+
+                  <dl class="study-snapshot">
+                    <div class="study-snapshot__row">
+                      <dt class="study-snapshot__term">Category:</dt>
+                      <dd class="study-snapshot__val">{study.category}</dd>
+                    </div>
+                    <div class="study-snapshot__row">
+                      <dt class="study-snapshot__term">What they sell:</dt>
+                      <dd class="study-snapshot__val">{study.whatTheySell}</dd>
+                    </div>
+                  </dl>
+
+                  <div class="study-section">
+                    <h4 class="study-section__label">What buyers saw before</h4>
+                    <p class="study-section__text">{study.before}</p>
+                  </div>
+
+                  <div class="study-section">
+                    <h4 class="study-section__label">What we changed</h4>
+                    <ul role="list" class="study-section__list">
+                      {study.changed.map((item) => (
+                        <li class="study-section__list-item">
+                          <span class="study-section__bullet" aria-hidden="true">
+                            ✓
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="study-section">
+                    <h4 class="study-section__label">What changed after</h4>
+                    <p class="study-section__text">{study.after}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- FROM FOUNDERS TESTIMONIALS -->
+    <section
+      id="work-founders"
+      class="work-founders surface"
+      data-theme="yellow"
+      data-surface
+      aria-labelledby="work-founders-heading"
+      tabindex="-1"
+    >
+      <div class="grid work-founders__inner" data-work-reveal>
+        <div class="work-founders__head">
+          <p class="work-founders__eyebrow">From founders</p>
+          <h2 id="work-founders-heading" class="work-founders__h2">
+            More words from the <em class="serif">people</em> we built{' '}
+            <SquareStop tone="ink">with</SquareStop>
+          </h2>
+        </div>
+
+        <div class="work-founders__grid">
+          {
+            founderTestimonials.map((item) => (
+              <article class="founder-card">
+                <div class="founder-card__top">
+                  <p class="founder-card__stars" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </p>
+                  <blockquote class="founder-card__quote">{item.quote}</blockquote>
+                </div>
+
+                <div class="founder-card__meta">
+                  <span class="founder-card__badge" aria-hidden="true">
+                    {item.initials}
+                  </span>
+                  <div class="founder-card__author">
+                    <p class="founder-card__name">{item.name}</p>
+                    <p class="founder-card__brand">{item.brand}</p>
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HOW EVERY PROJECT RUNS -->
+    <section
+      id="work-process"
+      class="work-process surface"
+      data-theme="paper"
+      data-surface
+      aria-labelledby="work-process-heading"
+      tabindex="-1"
+    >
+      <div class="grid work-process__inner" data-work-reveal>
+        <div class="work-process__head">
+          <div class="work-process__head-copy">
+            <p class="work-process__eyebrow">How we work</p>
+            <h2 id="work-process-heading" class="work-process__h2">
+              How every project <SquareStop tone="ink">runs</SquareStop>
+            </h2>
+          </div>
+
+          <div class="work-process__head-action">
+            <ArrowLink href="/services" label="Explore our services" />
+          </div>
+        </div>
+
+        <ol class="work-process__grid">
+          {
+            processSteps.map((step) => (
+              <li class="process-step">
+                <p class="process-step__num">{step.num}</p>
+                <h3 class="process-step__title">{step.title}</h3>
+                <p class="process-step__text">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FINAL CTA & FOOTER -->
+    <FinalCta animate={true} />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  [data-work-page] {
+    font-family: var(--f-body);
+    color: var(--ink);
+  }
+
+  [data-work-page] * {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* ── SECTION 1: OPENING BLOCK ── */
+  .work-hero {
+    background-color: var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-top: clamp(44px, 6vw, 88px);
+    padding-bottom: clamp(40px, 5.5vw, 72px);
+  }
+
+  .work-hero__inner {
+    row-gap: clamp(28px, 4vw, 48px);
+  }
+
+  .work-hero__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 3.5vw, 48px);
+    align-items: end;
+  }
+
+  .work-hero__left {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .work-hero__eyebrow {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .work-hero__h1 {
+    margin: clamp(12px, 1.8vw, 20px) 0 0;
+    max-width: 14ch;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(40px, 5.8vw, 82px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .work-hero__h1 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .work-stamps {
+    margin: clamp(22px, 2.8vw, 32px) 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 14px;
+  }
+
+  .work-stamp {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border: 1px solid var(--ink);
+    background-color: var(--ink);
+    color: var(--paper);
+    font-family: var(--f-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+    transform: rotate(var(--tilt, 0deg));
+  }
+
+  .work-hero__right {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .work-hero__intro {
+    margin: 0;
+    max-width: 46ch;
+    font-size: clamp(17px, 1.5vw, 22px);
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .work-hero__banner {
+    width: 100%;
+    padding-block: clamp(8px, 1.5vw, 20px);
+  }
+
+  .work-hero__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+  }
+
+  .work-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .work-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    padding: 0 20px;
+    border: 1px solid var(--ink);
+    background-color: transparent;
+    color: var(--ink);
+    font-family: var(--f-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .work-filter:hover,
+  .work-filter:focus-visible {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .work-filter.is-active {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  /* ── SECTION 2: CASE STUDY BANDS ── */
+  .study-band {
+    border-bottom: 1px solid var(--ink);
+    padding-block: clamp(48px, 6.5vw, 88px);
+    scroll-margin-top: 80px;
+  }
+
+  .study-band[hidden] {
+    display: none;
+  }
+
+  .study-band--yellow {
+    background-color: var(--c10);
+  }
+
+  .study-band--blue {
+    background-color: var(--c1);
+  }
+
+  .study-band--cream {
+    background-color: var(--paper);
+  }
+
+  .study-band--pink {
+    background-color: var(--pink);
+  }
+
+  .study-band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 48px);
+    align-items: start;
+  }
+
+  .study-band__left {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 16px;
+  }
+
+  .study-band__id-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .study-band__num {
+    font-family: var(--f-mono);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .study-band__client-wrap {
+    display: grid;
+    gap: 4px;
+  }
+
+  .study-band__client {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(24px, 2.2vw, 32px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .study-band__domain {
+    margin: 0;
+    font-family: var(--f-mono);
+    font-size: 16px;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.78);
+  }
+
+  .study-band__status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border: 1px solid var(--ink);
+    background-color: var(--paper);
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .study-band__tags {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgba(32, 30, 31, 0.78);
+  }
+
+  .study-callout {
+    width: 100%;
+    margin: 8px 0 0;
+    padding: clamp(20px, 2.4vw, 28px);
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    display: grid;
+    gap: 10px;
+  }
+
+  .study-callout--cream {
+    background-color: var(--paper);
+  }
+
+  .study-callout--yellow {
+    background-color: var(--c10);
+  }
+
+  .study-callout__label {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: rgba(32, 30, 31, 0.65);
+  }
+
+  .study-callout__text {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .study-callout__quote {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: clamp(19px, 1.55vw, 23px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .study-callout__author {
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .study-band__right {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 28px);
+    align-content: start;
+  }
+
+  .study-band__headline {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    color: var(--ink);
+  }
+
+  .study-snapshot {
+    margin: 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    display: grid;
+    gap: 10px;
+  }
+
+  .study-snapshot__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .study-snapshot__term {
+    font-weight: 700;
+  }
+
+  .study-snapshot__val {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .study-section {
+    display: grid;
+    gap: 10px;
+  }
+
+  .study-section__label {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.72);
+  }
+
+  .study-section__text {
+    margin: 0;
+    max-width: 66ch;
+    font-size: clamp(17px, 1.3vw, 19px);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .study-section__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    max-width: 66ch;
+  }
+
+  .study-section__list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: clamp(17px, 1.3vw, 19px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .study-section__bullet {
+    flex: none;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  /* ── FROM FOUNDERS TESTIMONIALS ── */
+  .work-founders {
+    background-color: var(--c10);
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-block: clamp(56px, 7.5vw, 96px);
+  }
+
+  .work-founders__inner {
+    row-gap: clamp(24px, 3vw, 36px);
+  }
+
+  .work-founders__head {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+
+  .work-founders__eyebrow {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .work-founders__h2 {
+    margin: 0;
+    max-width: 960px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(32px, 4.2vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .work-founders__h2 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .work-founders__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--ink);
+  }
+
+  .founder-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(20px, 2.4vw, 28px);
+    min-width: 0;
+  }
+
+  .founder-card + .founder-card {
+    border-top: 1px solid var(--ink);
+  }
+
+  .founder-card__top {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+
+  .founder-card__stars {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+
+  .founder-card__quote {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .founder-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .founder-card__badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ink);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-display);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .founder-card__author {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .founder-card__name {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .founder-card__brand {
+    margin: 0;
+    font-family: var(--f-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.78);
+  }
+
+  /* ── SECTION 3: HOW EVERY PROJECT RUNS ── */
+  .work-process {
+    background-color: var(--paper);
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-block: clamp(56px, 7.5vw, 96px);
+  }
+
+  .work-process__inner {
+    row-gap: clamp(24px, 3vw, 36px);
+  }
+
+  .work-process__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .work-process__head-copy {
+    display: grid;
+    gap: 10px;
+  }
+
+  .work-process__eyebrow {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .work-process__h2 {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(32px, 4.2vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .work-process__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--ink);
+  }
+
+  .process-step {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: clamp(20px, 2.4vw, 28px);
+  }
+
+  .process-step + .process-step {
+    border-top: 1px solid var(--ink);
+  }
+
+  .process-step__num {
+    margin: 0;
+    font-family: var(--f-mono);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .process-step__title {
+    margin: 4px 0 0;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(22px, 1.9vw, 26px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .process-step__text {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  @media (min-width: 768px) {
+    .work-hero__eyebrow {
+      font-size: 18px;
+    }
+
+    .work-process__head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .work-process__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .work-founders__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .founder-card + .founder-card {
+      border-top: 0;
+    }
+
+    .founder-card:nth-child(even) {
+      border-left: 1px solid var(--ink);
+    }
+
+    .founder-card:nth-child(n + 3) {
+      border-top: 1px solid var(--ink);
+    }
+
+    .process-step + .process-step {
+      border-top: 0;
+    }
+
+    .process-step:nth-child(even) {
+      border-left: 1px solid var(--ink);
+    }
+
+    .process-step:nth-child(n + 3) {
+      border-top: 1px solid var(--ink);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .work-hero__top {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(32px, 4.5vw, 64px);
+    }
+
+    .study-band__grid {
+      grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .study-band__left {
+      padding-right: clamp(28px, 3.6vw, 48px);
+    }
+
+    .study-band__right {
+      padding-left: clamp(28px, 3.6vw, 48px);
+      border-left: 1px solid var(--ink);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .work-process__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .work-founders__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .founder-card:nth-child(n + 3) {
+      border-top: 0;
+    }
+
+    .founder-card:nth-child(even) {
+      border-left: 0;
+    }
+
+    .founder-card + .founder-card {
+      border-left: 1px solid var(--ink);
+    }
+
+    .process-step:nth-child(n + 3) {
+      border-top: 0;
+    }
+
+    .process-step:nth-child(even) {
+      border-left: 0;
+    }
+
+    .process-step + .process-step {
+      border-left: 1px solid var(--ink);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { motion, prefersReducedMotion } from '../scripts/motion';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const page = document.querySelector<HTMLElement>('[data-work-page]');
+  if (page) {
+    // 1. Category filter tabs
+    const filterButtons = Array.from(
+      page.querySelectorAll<HTMLButtonElement>('[data-work-filter]'),
+    );
+    const studyBands = Array.from(page.querySelectorAll<HTMLElement>('[data-study-band]'));
+
+    const applyFilter = (selected: string) => {
+      const reduced = prefersReducedMotion();
+
+      filterButtons.forEach((btn) => {
+        const active = btn.dataset.workFilter === selected;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const shownBands: HTMLElement[] = [];
+
+      studyBands.forEach((band) => {
+        const tags = (band.dataset.studyTags ?? '').split('|');
+        const matches = selected === 'All work' || tags.includes(selected);
+        band.hidden = !matches;
+        if (matches) {
+          shownBands.push(band);
+          const inner = band.querySelector<HTMLElement>('[data-work-reveal]');
+          if (inner) gsap.set(inner, { opacity: 1, y: 0 });
+        }
+      });
+
+      if (!reduced && shownBands.length > 0) {
+        gsap.fromTo(
+          shownBands,
+          { opacity: 0.35 },
+          {
+            opacity: 1,
+            duration: motion.fast,
+            ease: motion.ease,
+            clearProps: 'opacity',
+          },
+        );
+      }
+
+      ScrollTrigger.refresh();
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.workFilter ?? 'All work';
+        applyFilter(filter);
+      });
+    });
+
+    // 2. Gentle entrance & ScrollTrigger reveals (disabled under prefers-reduced-motion)
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const enterEls = Array.from(page.querySelectorAll<HTMLElement>('[data-work-enter]'));
+      if (enterEls.length > 0) {
+        gsap.fromTo(
+          enterEls,
+          { opacity: 0, y: 16 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            stagger: motion.stagger,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+          },
+        );
+      }
+
+      const revealEls = Array.from(page.querySelectorAll<HTMLElement>('[data-work-reveal]'));
+      revealEls.forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 90%',
+              once: true,
+            },
+          },
+        );
+      });
+    });
+  }
+</script>

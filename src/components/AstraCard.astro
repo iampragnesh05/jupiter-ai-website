@@ -1,0 +1,198 @@
+---
+/**
+ * Preserved Astra By Ayushi case study card (retained per request, not rendered on homepage).
+ */
+import astraShowcase from '../assets/client-proof/astra.webp';
+---
+
+<article class="proof-card proof-card--astra">
+  <div class="proof-card__copy">
+    <div class="proof-card__logo-slot" aria-hidden="true"></div>
+
+    <header class="proof__client-head">
+      <p class="proof__client-name">Astra By Ayushi</p>
+      <p class="proof__client-meta">Women’s clothing, New Delhi</p>
+    </header>
+
+    <h3 class="proof-card__headline">From a boutique to an online brand</h3>
+    <p class="proof-card__body">
+      She had a boutique. She wanted people to find her online too. So we set up
+      everything she needed.
+    </p>
+
+    <ul class="proof-tags" role="list" aria-label="Services for Astra By Ayushi">
+      <li class="proof-tags__item">Website</li>
+      <li class="proof-tags__item">Product photos</li>
+      <li class="proof-tags__item">Instagram</li>
+      <li class="proof-tags__item">Influencers</li>
+    </ul>
+
+    <figure class="proof-card__quote-wrap">
+      <blockquote class="proof-card__quote">
+        “The design and speed optimization made a huge difference. Our conversion rate
+        increased significantly.”
+      </blockquote>
+      <figcaption class="proof-card__by">Ayush Singhal, Astra By Ayushi</figcaption>
+      <a
+        class="proof-card__link"
+        href="https://www.astrabyayushi.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        See the website <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </figure>
+  </div>
+
+  <div class="proof-card__media proof-card__media--pink">
+    <img
+      src={astraShowcase.src}
+      width={astraShowcase.width}
+      height={astraShowcase.height}
+      alt="Astra By Ayushi product photography and Instagram showcase on phone"
+      loading="lazy"
+      decoding="async"
+      class="proof__img"
+    />
+  </div>
+</article>
+
+<style>
+  .proof-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--ink);
+  }
+
+  .proof-card__media {
+    order: -1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: #ffabc8;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .proof__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .proof-card__copy {
+    display: grid;
+    align-content: start;
+    gap: clamp(14px, 1.6vw, 22px);
+    padding: clamp(20px, 2.8vw, 40px);
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .proof-card__logo-slot {
+    height: 48px;
+  }
+
+  .proof__client-head {
+    display: grid;
+    gap: 2px;
+  }
+
+  .proof__client-name {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(19px, 1.45vw, 22px);
+    line-height: 1.2;
+  }
+
+  .proof__client-meta {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .proof-card__headline {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(26px, 2.5vw, 38px);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+
+  .proof-card__body {
+    font-size: clamp(16px, 1.25vw, 19px);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .proof-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proof-tags__item {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    background-color: var(--paper);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .proof-card__quote-wrap {
+    margin: clamp(4px, 0.8vw, 10px) 0 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .proof-card__quote {
+    margin: 0;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: clamp(20px, 1.74vw, 25px);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+  }
+
+  .proof-card__by {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .proof-card__link {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .proof-card__link:hover,
+  .proof-card__link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 768px) {
+    .proof-card--astra {
+      grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    }
+
+    .proof-card--astra .proof-card__media {
+      order: 0;
+      border-bottom: 0;
+      border-left: 1px solid var(--ink);
+    }
+  }
+</style>

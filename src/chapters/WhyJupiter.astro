@@ -1,0 +1,763 @@
+---
+/**
+ * About page "Why Jupiter AI?" pinned scroll story + "And the AI?" plum block.
+ * - Desktop (>= 1024px, motion enabled): single pinned stage via GSAP ScrollTrigger
+ *   (compatible with Lenis via src/scripts/motion.ts), scrubbing 4 frames over 400vh
+ *   (4 screens of scrolling) before unpinning into #and-the-ai.
+ * - Phone/tablet (< 1024px) or prefers-reduced-motion: 4 stacked >=100svh panels,
+ *   no pinning; gentle enter fade+rise on scroll when motion is enabled.
+ */
+import SquareStop from '../components/SquareStop.astro';
+
+interface MeaningFrame {
+  index: number;
+  counter: string;
+  theme: 'yellow' | 'blue' | 'pink';
+  bg: string;
+  titlePrefix: string;
+  titleEnd: string;
+  line1: string;
+  line2: string;
+  img1200: string;
+  img600: string;
+  alt: string;
+}
+
+const frames: MeaningFrame[] = [
+  {
+    index: 1,
+    counter: '1 / 3',
+    theme: 'yellow',
+    bg: '#f8d867',
+    titlePrefix: 'The ',
+    titleEnd: 'teacher',
+    line1: 'In Indian tradition, Jupiter represents Brihaspati, the teacher of the gods.',
+    line2:
+      'We believe in sharing knowledge, not keeping it to ourselves. So we teach you as we work.',
+    img1200: '/aboutus/about-teacher-compass-on-colour-1200.webp',
+    img600: '/aboutus/about-teacher-compass-on-colour-600.webp',
+    alt: 'Antique brass compass on an old map',
+  },
+  {
+    index: 2,
+    counter: '2 / 3',
+    theme: 'blue',
+    bg: '#5d9dc5',
+    titlePrefix: 'The strong ',
+    titleEnd: 'one',
+    line1: 'Jupiter’s immense gravitational pull influences objects across our solar system.',
+    line2:
+      'We take responsibility for the hard work, bringing technology, strategy and execution together to help your business move forward.',
+    img1200: '/aboutus/about-strong-orrery-on-colour-1200.webp',
+    img600: '/aboutus/about-strong-orrery-on-colour-600.webp',
+    alt: 'Brass orrery with Jupiter and three moons',
+  },
+  {
+    index: 3,
+    counter: '3 / 3',
+    theme: 'pink',
+    bg: '#ffabc8',
+    titlePrefix: 'The ',
+    titleEnd: 'king',
+    line1: 'To the Romans, Jupiter was the king of the gods.',
+    line2:
+      'We share that ambition for the brands we work with: to build businesses people trust, remember and look up to.',
+    img1200: '/aboutus/about-king-eagle-on-colour-1200.webp',
+    img600: '/aboutus/about-king-eagle-on-colour-600.webp',
+    alt: 'Marble eagle sculpture on a plinth',
+  },
+];
+---
+
+<section
+  id="why-jupiter"
+  class="why surface"
+  data-theme="paper"
+  data-surface
+  data-why-section
+  aria-labelledby="why-jupiter-heading"
+  tabindex="-1"
+>
+  <div class="why-stage" data-why-stage>
+    <!-- Frame 0: Start (#f4efe8) -->
+    <article class="why-frame why-frame--0" data-why-frame="0">
+      <div class="grid why-frame__grid why-frame__grid--0">
+        <div class="why-start__copy" data-why-copy="0">
+          <p class="why-start__eyebrow">Why Jupiter AI?</p>
+          <h1 id="why-jupiter-heading" class="why-start__h1">
+            A big name for brands that start{' '}
+            <SquareStop tone="accent"><em class="serif">small</em></SquareStop>
+          </h1>
+          <p class="why-start__line">Jupiter means three things to us.</p>
+          <p class="why-start__scroll" aria-hidden="true">Scroll ↓</p>
+        </div>
+      </div>
+
+      <div class="why-start__media">
+        <img
+          src="/aboutus/about-hero-jupiter-2400.webp"
+          srcset="/aboutus/about-hero-jupiter-1200.webp 1200w, /aboutus/about-hero-jupiter-2400.webp 2400w"
+          sizes="(max-width: 1023.98px) 100vw, 65vw"
+          width="2400"
+          height="1350"
+          alt="The planet Jupiter"
+          decoding="async"
+          fetchpriority="high"
+          class="why-start__planet"
+          data-why-media="0"
+        />
+      </div>
+    </article>
+
+    <!-- Frames 1–3: Meaning panels -->
+    {
+      frames.map((frame) => (
+        <article
+          class={`why-frame why-frame--${frame.index}`}
+          data-why-frame={String(frame.index)}
+        >
+          <div class="why-meaning__layout">
+            <div class="why-meaning__media">
+              <img
+                src={frame.img1200}
+                srcset={`${frame.img600} 600w, ${frame.img1200} 1200w`}
+                sizes="(max-width: 1023.98px) min(420px, 100vw), min(820px, 50vw)"
+                width="1200"
+                height="1200"
+                alt={frame.alt}
+                loading="lazy"
+                decoding="async"
+                class="why-meaning__img"
+                data-why-media={String(frame.index)}
+              />
+            </div>
+
+            <div class="why-meaning__copy" data-why-copy={String(frame.index)}>
+              <p class="why-meaning__counter">{frame.counter}</p>
+              <h2 class="why-meaning__title">
+                {frame.titlePrefix}
+                <SquareStop tone="ink">{frame.titleEnd}</SquareStop>
+              </h2>
+              <p class="why-meaning__line1">{frame.line1}</p>
+              <p class="why-meaning__line2">{frame.line2}</p>
+
+              <div class="why-progress" aria-hidden="true">
+                {[1, 2, 3].map((step) => (
+                  <span
+                    class:list={[
+                      'why-progress__bar',
+                      step === frame.index && 'is-active',
+                    ]}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<section
+  id="and-the-ai"
+  class="about-ai surface"
+  data-theme="cobalt"
+  data-surface
+  aria-labelledby="about-ai-heading"
+  tabindex="-1"
+>
+  <div class="grid about-ai__inner">
+    <div class="about-ai__content">
+      <h2 id="about-ai-heading" class="about-ai__h2">And the AI?</h2>
+
+      <div class="about-ai__copy">
+        <p>AI is changing how businesses grow and how people discover brands.</p>
+        <p>
+          Today, we help brands become more visible in AI-powered search and conversations.
+        </p>
+        <p>
+          We’re also working towards a bigger vision: building intelligent tools that help
+          emerging brands compete, grow and operate smarter.
+        </p>
+      </div>
+
+      <p class="about-ai__closing">
+        Big ambitions deserve <em class="serif">intelligent</em><br />
+        execution<span class="why-dot">.</span>
+      </p>
+
+      <div class="about-ai__actions">
+        <a class="about-ai__cta" href="/contact">Book a free call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why {
+    position: relative;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    overflow-x: clip;
+  }
+
+  .why-stage {
+    position: relative;
+  }
+
+  /* ================= STACKED PANELS (Phone, Tablet < 1024px, & Reduced Motion) ================= */
+  .why-frame {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(40px, 7svh, 72px);
+    overflow: hidden;
+  }
+
+  .why-frame--0 {
+    background-color: #f4efe8;
+    justify-content: center;
+    gap: clamp(24px, 4svh, 40px);
+    padding-bottom: clamp(24px, 4svh, 40px);
+  }
+
+  .why-frame--1 {
+    background-color: #f8d867;
+  }
+
+  .why-frame--2 {
+    background-color: #5d9dc5;
+  }
+
+  .why-frame--3 {
+    background-color: #ffabc8;
+  }
+
+  /* Frame 0 */
+  .why-frame__grid--0 {
+    position: relative;
+    z-index: 2;
+  }
+
+  .why-start__copy {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+  }
+
+  .why-start__eyebrow {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .why-start__h1 {
+    margin-top: clamp(14px, 2svh, 22px);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(42px, 10.2vw, 68px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .why-start__h1 em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .why-start__line {
+    margin-top: clamp(16px, 2.5svh, 24px);
+    font-size: clamp(18px, 4.4vw, 22px);
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .why-start__scroll {
+    display: none;
+  }
+
+  .why-start__media {
+    width: 100%;
+    margin-top: clamp(20px, 4svh, 40px);
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .why-start__planet {
+    display: block;
+    width: clamp(360px, 118vw, 640px);
+    max-width: none;
+    height: auto;
+    margin-right: -8%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 36%);
+  }
+
+  /* Frames 1–3 (Stacked) */
+  .why-meaning__layout {
+    width: 100%;
+    padding-inline: var(--pad);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(20px, 4svh, 36px);
+    align-items: center;
+  }
+
+  .why-meaning__media {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .why-meaning__img {
+    display: block;
+    width: min(420px, 100%, 44svh);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .why-meaning__copy {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    max-width: 540px;
+  }
+
+  .why-meaning__counter {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: rgba(32, 30, 31, 0.6);
+  }
+
+  .why-meaning__title {
+    margin-top: 10px;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(44px, 11vw, 56px);
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .why-meaning__line1 {
+    margin-top: clamp(14px, 2.2svh, 20px);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: rgba(32, 30, 31, 0.7);
+  }
+
+  .why-meaning__line2 {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  .why-progress {
+    margin-top: clamp(20px, 3svh, 28px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .why-progress__bar {
+    display: block;
+    width: 14px;
+    height: 6px;
+    background-color: var(--ink);
+    opacity: 0.3;
+  }
+
+  .why-progress__bar.is-active {
+    width: 44px;
+    opacity: 1;
+  }
+
+  /* ================= DESKTOP PINNED STAGE (>= 1024px, motion enabled) ================= */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .why-stage {
+      height: calc(100svh - 80px);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .why-frame {
+      position: absolute;
+      inset: 0;
+      min-height: 0;
+      height: 100%;
+      padding-block: 0;
+      background-color: transparent;
+      pointer-events: none;
+    }
+
+    .why-frame--0 {
+      z-index: 2;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .why-frame--1,
+    .why-frame--2,
+    .why-frame--3 {
+      z-index: 3;
+    }
+
+    .why-start__copy {
+      max-width: min(760px, 54vw);
+    }
+
+    .why-start__h1 {
+      font-size: clamp(58px, 6.4vw, 92px);
+      line-height: 0.96;
+    }
+
+    .why-start__line {
+      font-size: 22px;
+    }
+
+    .why-start__scroll {
+      display: block;
+      margin-top: 60px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: rgba(32, 30, 31, 0.5);
+    }
+
+    .why-start__media {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: calc(-0.18 * (100svh - 80px));
+      width: auto;
+      height: 100%;
+      margin-top: 0;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .why-start__planet {
+      width: auto;
+      height: 100%;
+      max-width: none;
+      margin-right: 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+    }
+
+    /* Frames 1–3 Desktop layout */
+    .why-meaning__layout {
+      position: relative;
+      height: 100%;
+      padding-inline: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .why-meaning__media {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pad);
+      width: calc(55% - var(--pad));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .why-meaning__img {
+      width: min(820px, 50vw, calc(100svh - 96px));
+      height: min(820px, 50vw, calc(100svh - 96px));
+      max-width: none;
+    }
+
+    .why-meaning__copy {
+      margin-left: 57%;
+      width: min(540px, calc(43% - var(--pad)));
+      max-width: 540px;
+    }
+
+    .why-meaning__title {
+      font-size: clamp(64px, 7.2vw, 104px);
+      line-height: 0.94;
+    }
+
+    .why-meaning__line1 {
+      font-size: 19px;
+      margin-top: clamp(16px, 2.2svh, 24px);
+    }
+
+    .why-meaning__line2 {
+      font-size: 24px;
+      margin-top: clamp(12px, 1.6svh, 18px);
+    }
+
+    .why-progress {
+      margin-top: clamp(22px, 3svh, 34px);
+    }
+  }
+
+  /* Reduced motion on desktop: keep stacked panel widths comfortable */
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+    .why-start__copy {
+      max-width: 760px;
+    }
+
+    .why-meaning__layout {
+      max-width: 1360px;
+      margin-inline: auto;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+    }
+
+    .why-meaning__img {
+      width: min(540px, 100%);
+    }
+  }
+
+  /* ================= LOWER DEEP PLUM SECTION: AND THE AI? (unchanged) ================= */
+  .why-dot {
+    color: var(--accent);
+  }
+
+  .about-ai {
+    background-color: var(--c2);
+    color: var(--paper);
+    padding-block: clamp(56px, 8vw, 112px);
+  }
+
+  .about-ai__content {
+    display: grid;
+    justify-items: start;
+    gap: clamp(20px, 2.4vw, 28px);
+  }
+
+  .about-ai__h2 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(34px, 3.8vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+  }
+
+  .about-ai__copy {
+    display: grid;
+    gap: 16px;
+    max-width: 56ch;
+    font-family: var(--f-body);
+    font-size: clamp(16px, 1.3vw, 19px);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--paper);
+  }
+
+  .about-ai__closing {
+    margin-top: clamp(8px, 1.2vw, 16px);
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--paper);
+  }
+
+  .about-ai__closing em {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .about-ai__actions {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .about-ai__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 28px;
+    background-color: var(--accent);
+    color: var(--ink);
+    border: 1px solid var(--paper);
+    border-radius: 0;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  .about-ai__cta:hover,
+  .about-ai__cta:focus-visible {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+
+  @media (min-width: 768px) {
+    .about-ai__content {
+      grid-column: 1 / span 8;
+    }
+
+    .about-ai__actions,
+    .about-ai__cta {
+      width: auto;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { motion } from '../scripts/motion';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('[data-why-section]');
+  const stage = section?.querySelector<HTMLElement>('[data-why-stage]');
+
+  if (section && stage) {
+    const media = (i: number) => section.querySelector<HTMLElement>(`[data-why-media="${i}"]`);
+    const copy = (i: number) => section.querySelector<HTMLElement>(`[data-why-copy="${i}"]`);
+    const frame = (i: number) => section.querySelector<HTMLElement>(`[data-why-frame="${i}"]`);
+
+    const mm = gsap.matchMedia();
+
+    /* Desktop (>= 1024px) with motion: 4-frame pinned scroll story over 400vh */
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      const m0 = media(0);
+      const m1 = media(1);
+      const m2 = media(2);
+      const m3 = media(3);
+      const c0 = copy(0);
+      const c1 = copy(1);
+      const c2 = copy(2);
+      const c3 = copy(3);
+      const f0 = frame(0);
+      const f1 = frame(1);
+      const f2 = frame(2);
+      const f3 = frame(3);
+
+      gsap.set(section, { backgroundColor: '#f4efe8' });
+      gsap.set([m0, c0], { opacity: 1, y: 0 });
+      gsap.set([m1, m2, m3, c1, c2, c3], { opacity: 0, y: 40 });
+      gsap.set(m2, { rotation: 0 });
+
+      const setFrameInteraction = (p: number) => {
+        const active = p < 0.21 ? 0 : p < 0.46 ? 1 : p < 0.71 ? 2 : 3;
+        if (f0) f0.style.pointerEvents = active === 0 ? 'auto' : 'none';
+        if (f1) f1.style.pointerEvents = active === 1 ? 'auto' : 'none';
+        if (f2) f2.style.pointerEvents = active === 2 ? 'auto' : 'none';
+        if (f3) f3.style.pointerEvents = active === 3 ? 'auto' : 'none';
+      };
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+          start: 'top 80px',
+          end: () => `+=${Math.round(window.innerHeight * 4)}`,
+          pin: true,
+          scrub: 0.35,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => setFrameInteraction(self.progress),
+        },
+      });
+
+      /* 0 -> 65: Frame 0 hold; 65 -> 100: crossfade + swap 0 -> 1 */
+      tl.fromTo(
+        section,
+        { backgroundColor: '#f4efe8' },
+        { backgroundColor: '#f8d867', duration: 35, ease: 'none', immediateRender: false },
+        65,
+      )
+        .to([m0, c0], { opacity: 0, y: -40, duration: 19, ease: 'power1.in' }, 65)
+        .to(m1, { opacity: 1, y: 0, duration: 20, ease: 'power2.out' }, 74)
+        .to(c1, { opacity: 1, y: 0, duration: 20, ease: 'power2.out' }, 80)
+
+        /* 100 -> 165: Frame 1 hold; 165 -> 200: crossfade + swap 1 -> 2 */
+        .fromTo(
+          section,
+          { backgroundColor: '#f8d867' },
+          { backgroundColor: '#5d9dc5', duration: 35, ease: 'none', immediateRender: false },
+          165,
+        )
+        .to([m1, c1], { opacity: 0, y: -40, duration: 19, ease: 'power1.in' }, 165)
+        .to(m2, { opacity: 1, y: 0, duration: 20, ease: 'power2.out' }, 174)
+        .to(c2, { opacity: 1, y: 0, duration: 20, ease: 'power2.out' }, 180)
+
+        /* Frame 2 only: subtle ~4deg rotation while active */
+        .fromTo(m2, { rotation: -2 }, { rotation: 2, duration: 110, ease: 'none' }, 174)
+
+        /* 200 -> 265: Frame 2 hold; 265 -> 300: crossfade + swap 2 -> 3 */
+        .fromTo(
+          section,
+          { backgroundColor: '#5d9dc5' },
+          { backgroundColor: '#ffabc8', duration: 35, ease: 'none', immediateRender: false },
+          265,
+        )
+        .to([m2, c2], { opacity: 0, y: -40, duration: 19, ease: 'power1.in' }, 265)
+        .to(m3, { opacity: 1, y: 0, duration: 20, ease: 'power2.out' }, 274)
+        .to(c3, { opacity: 1, y: 0, duration: 20, ease: 'power2.out' }, 280)
+
+        /* 300 -> 400: Frame 3 hold before unpinning into #and-the-ai */
+        .to({}, { duration: 100 }, 300);
+
+      setFrameInteraction(0);
+
+      return () => {
+        gsap.set(section, { clearProps: 'backgroundColor' });
+        gsap.set([m0, m1, m2, m3, c0, c1, c2, c3], { clearProps: 'all' });
+        [f0, f1, f2, f3].forEach((el) => el?.style.removeProperty('pointer-events'));
+      };
+    });
+
+    /* Phone & Tablet (< 1024px) with motion: gentle fade + rise per stacked panel */
+    mm.add('(max-width: 1023.98px) and (prefers-reduced-motion: no-preference)', () => {
+      [1, 2, 3].forEach((i) => {
+        const panel = frame(i);
+        const img = media(i);
+        const txt = copy(i);
+        if (!panel || (!img && !txt)) return;
+
+        const targets = [img, txt].filter((el): el is HTMLElement => Boolean(el));
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: motion.normal,
+            stagger: motion.stagger,
+            ease: motion.ease,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: panel,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        );
+      });
+    });
+  }
+</script>

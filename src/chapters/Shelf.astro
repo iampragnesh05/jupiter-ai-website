@@ -467,11 +467,13 @@
       let holdTimer: number | undefined;
       let hasPlayed = false;
 
-      const isFullyVisible = (el: HTMLElement) => {
+      const getVisibleRatio = (el: HTMLElement) => {
         const r = el.getBoundingClientRect();
-        const hdr = document.querySelector<HTMLElement>('header')?.getBoundingClientRect().bottom ?? 80;
+        if (r.height <= 0) return 0;
         const vh = window.innerHeight || 900;
-        return r.top >= hdr - 6 && r.bottom <= vh + 6;
+        const top = Math.max(r.top, 40);
+        const bottom = Math.min(r.bottom, vh);
+        return Math.max(0, bottom - top) / r.height;
       };
 
       const playChange = () => {
@@ -504,18 +506,36 @@
 
       const checkVisibility = () => {
         if (hasPlayed) return;
-        if (isFullyVisible(h2) && isFullyVisible(pouch)) {
+        const vh = window.innerHeight || 900;
+        const sr = section.getBoundingClientRect();
+
+        // Scrolled past #shelf (anchor jump or fast scroll): ensure branded state applies immediately
+        if (sr.bottom < 120) {
+          if (holdTimer !== undefined) {
+            window.clearTimeout(holdTimer);
+            holdTimer = undefined;
+          }
+          playChange();
+          return;
+        }
+
+        const inViewport = sr.top < vh && sr.bottom > 0;
+        if (!inViewport) {
+          if (holdTimer !== undefined) {
+            window.clearTimeout(holdTimer);
+            holdTimer = undefined;
+          }
+          return;
+        }
+
+        const pouchRatio = getVisibleRatio(pouch);
+        if (pouchRatio >= 0.45) {
           if (holdTimer === undefined) {
             holdTimer = window.setTimeout(() => {
               holdTimer = undefined;
-              if (isFullyVisible(h2) || isFullyVisible(pouch)) {
-                playChange();
-              }
+              playChange();
             }, 600);
           }
-        } else if (holdTimer !== undefined) {
-          window.clearTimeout(holdTimer);
-          holdTimer = undefined;
         }
       };
 

@@ -1,4 +1,9 @@
 ---
+/**
+ * Part 2 of page ending: Cream Footer (#f4efe8) with 1px --ink top border,
+ * 4 columns on desktop (stacked with inline Follow links on phones),
+ * copyright bottom bar, and full-width decorative Jupiter AI watermark SVG.
+ */
 import { contact } from '../data/site';
 import { getRecognitionFor } from '../data/recognition';
 
@@ -7,153 +12,331 @@ const supportItems = recItems.filter((item) => item.type === 'support');
 const pressItems = recItems.filter((item) => item.type === 'press');
 ---
 
-<footer class="site-footer surface" data-theme="green" data-surface data-inert-when-menu>
-  <div class="grid site-footer__inner">
-    <h2 class="site-footer__title">Let’s find what’s costing you sales.</h2>
+<footer class="footer surface" data-theme="paper" data-surface>
+  <div class="grid footer__inner">
+    <div class="footer__cols">
+      <div class="footer__col footer__col--brand">
+        <img
+          src="/logo/svg/jupiter-wordmark-ink.svg"
+          alt="Jupiter AI"
+          width="765"
+          height="188"
+          loading="lazy"
+          decoding="async"
+          class="footer__logo"
+        />
+        <p class="footer__tagline">
+          We help new B2C brands look good, get found and feel safe to buy.
+        </p>
 
-    <div class="site-footer__info">
-      <address>
-        <ul role="list" class="site-footer__contacts">
+        {(supportItems.length > 0 || pressItems.length > 0) && (
+          <div class="footer__recognition">
+            {supportItems.length > 0 && (
+              <p class="footer__rec-line">
+                Supported by{' '}
+                {supportItems.map((item, idx) => (
+                  <>
+                    {idx > 0 && ' and '}
+                    {item.name}
+                  </>
+                ))}
+                .
+              </p>
+            )}
+            {pressItems.map((item) => (
+              <p class="footer__rec-line">
+                {item.detail ? `${item.detail} ` : ''}
+                {item.name}.
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <nav class="footer__col" aria-label="Footer pages">
+        <p class="footer__label">Pages</p>
+        <ul role="list" class="footer__list">
+          <li><a class="footer__link" href="/#how-it-works">How it works</a></li>
+          <li><a class="footer__link" href="/#proof">Our work</a></li>
+          <li><a class="footer__link" href="/about">About</a></li>
+          <li><a class="footer__link" href="/who-we-help">Who we help</a></li>
+          <li><a class="footer__link" href="/what-we-believe">What we believe</a></li>
+          <li><a class="footer__link" href="/#pricing">Questions</a></li>
+          <li><a class="footer__link" href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__label">Contact</p>
+        <ul role="list" class="footer__list">
           <li>
-            <a href={contact.whatsapp.href} target="_blank" rel="noopener noreferrer">
-              WhatsApp {contact.whatsapp.display}<span class="visually-hidden"> (opens in a new tab)</span>
+            <a
+              class="footer__link footer__link--underline"
+              href={contact.whatsapp.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp&#160;<span class="footer__nowrap">{contact.whatsapp.display}</span><span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </li>
           <li>
-            <a href={contact.email.href}>{contact.email.display}</a>
+            <a class="footer__link footer__link--underline" href={contact.email.href}>
+              {contact.email.display}
+            </a>
+          </li>
+          <li>
+            <a class="footer__link footer__link--underline" href="/contact">
+              Book a free call
+            </a>
+          </li>
+          <li class="footer__plain">Udaipur, Rajasthan</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__label">Follow</p>
+        <ul role="list" class="footer__list footer__list--follow">
+          <li>
+            <a
+              class="footer__link"
+              href="https://www.instagram.com/jupiteraiofficial/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer__link"
+              href="https://www.linkedin.com/company/jupiterai/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="footer__link"
+              href="https://x.com/JupiterAI_"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              X <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </li>
         </ul>
-      </address>
-      {(supportItems.length > 0 || pressItems.length > 0) && (
-        <div class="site-footer__recognition">
-          {supportItems.length > 0 && (
-            <p class="site-footer__rec-line">
-              <span class="site-footer__rec-prefix">Supported by</span>{' '}
-              <span class="site-footer__rec-names">
-                {supportItems.map((item, idx) => (
-                  <>
-                    {idx > 0 && <span aria-hidden="true"> · </span>}
-                    {item.href ? (
-                      <a href={item.href}>{item.name}</a>
-                    ) : (
-                      <span>{item.name}</span>
-                    )}
-                  </>
-                ))}
-              </span>
-            </p>
-          )}
-          {pressItems.map((item) => (
-            <p class="site-footer__rec-line">
-              {item.detail && <span class="site-footer__rec-prefix">{item.detail}</span>}{' '}
-              <span class="site-footer__rec-names">
-                {item.href ? (
-                  <a href={item.href}>{item.name}</a>
-                ) : (
-                  <span>{item.name}</span>
-                )}
-              </span>
-            </p>
-          ))}
-        </div>
-      )}
-      <p class="mono">© 2026 Jupiter AI</p>
+      </div>
     </div>
 
-    <img
-      class="site-footer__mark"
-      src="/logo/svg/footer-watermark-green.svg"
-      alt=""
-      width="762"
-      height="137"
-      loading="lazy"
-    />
+    <div class="footer__bar">
+      <div class="footer__legal">
+        <span>© 2026 Jupiter AI</span>
+        <span>A brand of KalpanaQ Labs LLP</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__watermark" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="25 13 765 188" class="footer__watermark-svg">
+      <path
+        fill="#e6ddd0"
+        d="M44.8,105.16c1.51,8.92,2.1,16.66,9.35,22.92,12.26,10.58,37.55,8.81,44.99-6.72,4.24-8.86,3.89-28.33,4.15-38.6.52-21.11-.45-42.3-.03-63.41h18v92.63c-5.54,54.65-96.74,49.04-93.19-3.83.04-.65.04-2.66.13-3.08 M220.24,58.49v91.8h-18.99v-10.83c-3,3.78-6.91,6.75-11.75,8.91-4.83,2.17-9.97,3.25-15.41,3.25-7.22,0-13.69-1.5-19.41-4.5-5.72-3-10.22-7.44-13.5-13.33-3.28-5.89-4.92-13-4.92-21.33v-53.98h18.83v51.15c0,8.22,2.05,14.52,6.16,18.91,4.11,4.39,9.72,6.58,16.83,6.58s12.75-2.19,16.91-6.58c4.17-4.39,6.25-10.69,6.25-18.91v-51.15h18.99Z M270.39,59.92c5.55-2.89,11.83-4.33,18.83-4.33,8,0,15.3,1.97,21.91,5.92,6.61,3.94,11.8,9.47,15.58,16.58,3.77,7.11,5.67,15.27,5.67,24.49s-1.89,17.47-5.67,24.74c-3.78,7.28-8.97,12.94-15.58,16.99-6.61,4.06-13.91,6.08-21.91,6.08-7,0-13.22-1.42-18.66-4.25-5.44-2.83-9.89-6.36-13.33-10.58v56.98h-18.99V57.09h18.99v13.5c3.22-4.22,7.61-7.77,13.16-10.66ZM309.12,86.16c-2.61-4.61-6.06-8.11-10.33-10.5-4.28-2.39-8.86-3.58-13.75-3.58s-9.3,1.22-13.58,3.67c-4.28,2.44-7.72,6-10.33,10.66-2.61,4.67-3.92,10.16-3.92,16.5s1.3,11.86,3.92,16.58c2.61,4.72,6.05,8.3,10.33,10.75,4.27,2.44,8.8,3.67,13.58,3.67s9.47-1.25,13.75-3.75c4.27-2.5,7.72-6.14,10.33-10.91,2.61-4.77,3.92-10.33,3.92-16.66s-1.31-11.8-3.92-16.41Z M349.78,58.42v91.8h18.99V58.42h-18.99Z M414.31,74.16v50.82c0,3.44.8,5.92,2.42,7.41,1.61,1.5,4.36,2.25,8.25,2.25h11.66v15.83h-15c-8.55,0-15.11-2-19.66-6-4.56-4-6.83-10.5-6.83-19.49v-50.82h-10.83v-15.5h10.83v-22.83h19.16v22.83h22.33v15.5h-22.33Z M536.96,109.9h-70.14c.55,7.33,3.27,13.22,8.16,17.66,4.89,4.44,10.88,6.67,17.99,6.67,10.22,0,17.44-4.28,21.66-12.83h20.49c-2.78,8.44-7.8,15.36-15.08,20.74-7.28,5.39-16.3,8.08-27.07,8.08-8.78,0-16.64-1.97-23.58-5.91-6.94-3.94-12.39-9.5-16.33-16.66-3.94-7.16-5.91-15.47-5.91-24.91s1.92-17.74,5.75-24.91c3.83-7.16,9.22-12.69,16.16-16.58,6.94-3.89,14.91-5.83,23.91-5.83s16.38,1.89,23.16,5.67c6.77,3.78,12.05,9.08,15.83,15.91,3.77,6.83,5.67,14.69,5.67,23.58,0,3.44-.22,6.56-.67,9.33ZM517.8,94.57c-.11-7-2.61-12.61-7.5-16.83-4.89-4.22-10.94-6.33-18.16-6.33-6.56,0-12.16,2.08-16.83,6.25-4.67,4.17-7.44,9.8-8.33,16.91h50.82Z M583.69,61.07c4.61-2.61,10.08-3.92,16.41-3.92v19.66h-4.83c-7.44,0-13.08,1.89-16.91,5.67-3.83,3.78-5.75,10.33-5.75,19.66v48.32h-18.99V58.65h18.99v13.33c2.77-4.67,6.47-8.3,11.08-10.91Z M788.04,22.51v128.29h-18.99V22.51h18.99Z M714.25,46.64c-1.67-4.95-3.35-9.33-5.01-12.89-3.2-6.84-7.46-16.69-15.28-7.52l-52.35,124.27h17.62l12.61-29.63,55.69-.23h.08s.3.79.8,2.08l.11.27,7.4,17.48,4.23,10.01h16.89l-42.79-103.84ZM677.73,106.25s21.46-54.19,22-54.73l22.23,54.73h-44.23Z"
+      />
+      <path
+        fill="#fc4109"
+        d="M379.68 24.92C381.49 32.21 373.84 40.39 362.59 43.2C351.34 46 340.74 42.37 338.92 35.08C337.11 27.79 344.76 19.61 356.01 16.8C367.26 14 377.86 17.63 379.68 24.92Z"
+      />
+    </svg>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    padding-top: var(--top);
+  .footer {
+    position: relative;
+    z-index: 2;
+    background-color: var(--paper);
+    color: var(--ink);
+    border-top: 1px solid var(--ink);
+    padding-top: clamp(40px, 5vw, 64px);
+    font-family: var(--f-body);
+    overflow: hidden;
   }
 
-  .site-footer__inner {
-    row-gap: var(--gap-m);
+  .footer__inner {
+    row-gap: clamp(28px, 3.6vw, 44px);
   }
 
-  .site-footer__title {
-    font-family: var(--f-display);
-    font-size: var(--fs-head);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.02em;
-  }
-
-  .site-footer__info {
+  .footer__cols {
     display: grid;
-    gap: var(--gap-s);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 40px);
+    align-items: start;
+  }
+
+  .footer__col {
+    display: grid;
+    gap: 10px;
     align-content: start;
-    font-style: normal;
   }
 
-  .site-footer__info address {
-    font-style: normal;
+  .footer__logo {
+    display: block;
+    width: auto;
+    height: 36px;
+    max-width: 170px;
   }
 
-  .site-footer__contacts {
-    display: grid;
-    margin: 0;
+  .footer__tagline {
+    margin: 4px 0 0;
+    max-width: 30ch;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--ink);
   }
 
-  .site-footer__contacts a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap);
-    text-underline-offset: 0.2em;
-  }
-
-  .site-footer__recognition {
+  .footer__recognition {
+    margin-top: 6px;
     display: grid;
     gap: 2px;
-    font-size: 14px;
+    color: rgba(32, 30, 31, 0.7);
+  }
+
+  .footer__rec-line {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
     line-height: 1.4;
   }
 
-  .site-footer__rec-line {
+  .footer__label {
     margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: rgba(32, 30, 31, 0.55);
   }
 
-  .site-footer__rec-prefix {
-    font-family: var(--f-mono);
-    font-size: 14px;
+  .footer__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2px;
   }
 
-  .site-footer__rec-names {
-    font-family: var(--f-body);
-    font-weight: 500;
+  .footer__list--follow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
   }
 
-  .site-footer__rec-names a {
-    text-underline-offset: 0.2em;
+  .footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink);
+    text-decoration: none;
   }
 
-  /* Full content width, sitting on the footer's bottom edge */
-  .site-footer__mark {
+  .footer__link--underline {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer__link:hover,
+  .footer__link:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .footer__nowrap {
+    white-space: nowrap;
+  }
+
+  .footer__plain {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .footer__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: clamp(18px, 2vw, 24px);
+    border-top: 1px solid var(--ink);
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* Decorative full-width watermark running off the bottom slightly */
+  .footer__watermark {
+    margin-top: clamp(24px, 4vw, 48px);
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .footer__watermark-svg {
+    display: block;
     width: 100%;
     height: auto;
-    margin-top: var(--gap-l);
+    margin-bottom: -4.2%;
   }
 
   @media (min-width: 768px) {
-    .site-footer__title {
-      grid-column: 1 / span 7;
+    .footer__cols {
+      grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 3vw, 48px);
     }
 
-    .site-footer__info {
-      grid-column: 9 / -1;
+    .footer__rec-line {
+      font-size: 14px;
     }
 
-    .site-footer__mark {
-      grid-column: 1 / -1;
+    .footer__label {
+      font-size: 14px;
+    }
+
+    .footer__list--follow {
+      display: grid;
+      gap: 2px;
+    }
+
+    .footer__legal {
+      flex-direction: row;
+      gap: 32px;
+      font-size: 15px;
     }
   }
 </style>
+
+<script>
+  const footer = document.querySelector<HTMLElement>('.footer');
+  footer?.querySelectorAll<HTMLAnchorElement>('[data-no-jump]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (link.getAttribute('href') === '#') e.preventDefault();
+    });
+  });
+</script>
